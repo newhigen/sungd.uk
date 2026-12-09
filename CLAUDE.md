@@ -1,6 +1,6 @@
 # sungd.uk
 
-대표 사이트. 소개(첫 화면), 이력서(/cv), 활동(/activity). Astro.
+대표 사이트. 홈(경력, 만든 도구, 노트), 소개(/about), 이력서(/cv), 활동(/activity). Astro.
 
 ## 실행
 
@@ -13,7 +13,8 @@ npm run cv-pdf    # 이력서 PDF 다시 굽기 (public/cv/sungduk-cho-cv.pdf)
 ## 어디를 고치나
 
 ```
-src/pages/index.astro    첫 화면 (소개)
+src/components/Home.astro   홈. 내용은 src/data/home.ts (경력, 학력, 만든 도구, 노트)
+src/components/About.astro  소개 글 (/about, /en/about)
 public/cv/               이력서 — 손으로 관리하는 HTML. 영문은 cv/en/
 public/activity/         활동. 영문은 activity/en/
 ```
