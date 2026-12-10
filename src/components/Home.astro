@@ -109,12 +109,8 @@ const term = {
     .hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; margin-top: 64px; }
     .hero > div { flex: 1; min-width: 0; }
     .hero h1 { font-size: 34px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 14px; }
-    .av { width: 120px; height: 120px; border-radius: 22px; object-fit: cover; flex: none; }
-    .tm { background: #101318; border-radius: 10px; overflow: hidden; width: 100%; max-width: 560px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); cursor: text; }
-    .tb { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: #1a1e25; }
-    .tb i { width: 9px; height: 9px; border-radius: 50%; background: #3a3f48; }
-    .tb span { margin-left: 8px; font: 500 11px var(--mono); color: #8a93a3; }
-    .tm pre { padding: 12px 14px 14px; font: 13px/1.65 var(--mono); color: #d6dbe4; white-space: pre-wrap; word-break: keep-all; max-height: 470px; overflow: auto; }
+    .tm { background: #101318; border-radius: 10px; overflow: hidden; width: 100%; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); cursor: text; }
+    .tm pre { padding: 14px 16px 16px; font: 13px/1.65 var(--mono); color: #d6dbe4; white-space: pre-wrap; word-break: keep-all; max-height: 470px; overflow: auto; }
     .tm .p { color: #7fd1a6; } .tm .h { color: #86A8FF; } .tm .d { color: #7d8696; } .tm .me { color: #fff; } .tm .e { color: #ff8a8a; }
     .tm a { color: #86A8FF; text-decoration: underline; text-underline-offset: 2px; }
     .tm .col { display: inline-block; width: 15ch; } .tm .col2 { display: inline-block; width: 20ch; }
@@ -168,9 +164,8 @@ const term = {
       .nav nav { gap: 11px; font-size: 12px; }
       .nav nav .hide-m, .kb { display: none; }
       .lk { gap: 10px; } .lk svg { width: 15px; height: 15px; }
-      .hero { margin-top: 28px; position: relative; }
+      .hero { margin-top: 28px; }
       .hero h1 { font-size: 26px; }
-      .av { position: absolute; right: 12px; top: -10px; z-index: 2; width: 80px; height: 80px; border-radius: 18px; border: 3px solid #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
       .tm pre { font-size: 12px; }
       .xr, .nr { grid-template-columns: 1fr; gap: 0; }
       .tg { grid-template-columns: 1fr 1fr; }
@@ -204,14 +199,12 @@ const term = {
       <div>
         <h1>{t.name}</h1>
         <div class="tm" id="tm">
-          <div class="tb"><i></i><i></i><i></i><span>~/sungd.uk</span></div>
           <pre id="tx" aria-live="polite"><noscript>{t.intro}</noscript></pre>
         </div>
         <div class="chips">
           {['help', 'ls tools', 'career', en ? 'sudo coffee' : 'sudo 커피'].map((c) => <button type="button" data-c={c}>{c}</button>)}
         </div>
       </div>
-      <img class="av" src="/avatar.jpg?v=4" alt={t.name} />
     </section>
 
     <div class="sec"><h2>$ cat experience</h2><a href={t.cv}>FULL CV →</a></div>
@@ -275,7 +268,7 @@ const term = {
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     async function typeCmd(c) {
-      const e = line('<span class=p>❯ </span><span></span>'); const s = e.lastChild;
+      const e = line('<span class=p>$ </span><span></span>'); const s = e.lastChild;
       if (reduce) { s.textContent = c; return; }
       for (const ch of c) { s.textContent += ch; await wait(34); }
       await wait(220);
@@ -305,11 +298,11 @@ const term = {
     }
     const hist = []; let hi = 0;
     function prompt() {
-      const e = line('<span class=p>❯ </span><input class=in spellcheck=false autocomplete=off autocapitalize=off>');
+      const e = line('<span class=p>$ </span><input class=in spellcheck=false autocomplete=off autocapitalize=off>');
       const i = e.querySelector('input'); i.setAttribute('aria-label', S.guide);
       i.onkeydown = (ev) => {
         if (ev.key === 'Enter') {
-          const c = i.value; e.innerHTML = '<span class=p>❯ </span>' + esc(c); hist.push(c); hi = hist.length;
+          const c = i.value; e.innerHTML = '<span class=p>$ </span>' + esc(c); hist.push(c); hi = hist.length;
           const o = run(c); if (o !== null) { if (o) line(o); line('&nbsp;'); } prompt();
           if (ev.isTrusted) tx.querySelector('input.in').focus({ preventScroll: true });
         } else if (ev.key === 'ArrowUp') { hi = Math.max(0, hi - 1); i.value = hist[hi] || ''; ev.preventDefault(); }
