@@ -29,7 +29,6 @@ const term = {
   steps: [
     ['whoami', `<b class=me>${t.name}</b>, AI Engineer @ OncoVisio`],
     ['cat about.md', en ? 'I build medical imaging AI into products,<br>and build the tools I use at work.' : '의료영상 AI를 제품으로 만들고,<br>일하면서 쓰는 도구를 직접 만듭니다.'],
-    ['ls tools | wc -l', `<span class=h>${TOOLS_TOTAL}</span>`],
   ],
   tools: ALL_TOOLS.map((x) => ({ n: L(x.name), u: `${DEV}/${x.slug}/` })),
   notes: NOTES.map((n) => ({ n: n.title, u: `${DEV}/notes/${n.slug}/` })),
@@ -166,7 +165,7 @@ const term = {
       .lk { gap: 10px; } .lk svg { width: 15px; height: 15px; }
       .hero { margin-top: 28px; position: relative; }
       .hero h1 { font-size: 26px; }
-      .av { position: absolute; right: 0; top: -6px; width: 52px; height: 52px; border-radius: 14px; }
+      .av { position: absolute; right: 12px; top: -10px; z-index: 2; width: 80px; height: 80px; border-radius: 18px; border: 3px solid #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
       .tm pre { font-size: 12px; }
       .xr, .nr { grid-template-columns: 1fr; gap: 0; }
       .tg { grid-template-columns: 1fr 1fr; }
