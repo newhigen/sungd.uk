@@ -17,17 +17,17 @@ export const PLAT_LABEL: Record<Plat, string> = {
 
 export const EXPERIENCE = [
   {
-    from: '2026-11', logo: null, period: { ko: '2026. 11 – 현재', en: 'Nov 2026 – Present' }, duration: null,
+    from: '2026-11', to: null, logo: null, period: { ko: '2026. 11 – 현재', en: 'Nov 2026 – Present' }, duration: null,
     role: 'AI Engineer', org: { ko: 'OncoVisio', en: 'OncoVisio' },
     line: { ko: '첫 AI 엔지니어로 agentic AI 플랫폼과 ML 파이프라인을 만듭니다', en: 'First AI engineer, building an agentic AI platform and ML pipelines' },
   },
   {
-    from: '2022-03', logo: 'vuno', period: { ko: '2022. 3 – 2026. 11', en: 'Mar 2022 – Nov 2026' }, duration: { ko: '4년 9개월', en: '4 yrs 9 mos' },
+    from: '2022-03', to: '2026-11', logo: 'vuno', period: { ko: '2022. 3 – 2026. 11', en: 'Mar 2022 – Nov 2026' }, duration: { ko: '4년 9개월', en: '4 yrs 9 mos' },
     role: 'ML Engineer', org: { ko: '뷰노', en: 'VUNO' },
     line: { ko: '흉부 X-ray와 폐 CT 소견 모델을 연구부터 제품 탑재까지 맡았습니다', en: 'Took chest X-ray and lung CT finding models from research to product' },
   },
   {
-    from: '2019-06', logo: 'korea', period: { ko: '2019. 6 – 2022. 2', en: 'Jun 2019 – Feb 2022' }, duration: { ko: '2년 9개월', en: '2 yrs 9 mos' },
+    from: '2019-06', to: '2022-02', logo: 'korea', period: { ko: '2019. 6 – 2022. 2', en: 'Jun 2019 – Feb 2022' }, duration: { ko: '2년 9개월', en: '2 yrs 9 mos' },
     role: 'Graduate Researcher', org: { ko: 'HVCL @ 고려대', en: 'HVCL @ Korea Univ.' },
     line: { ko: '의사의 라벨링 비용을 줄이는 Interactive segmentation을 연구했습니다', en: "Researched interactive segmentation to cut physicians' labeling cost" },
   },

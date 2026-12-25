@@ -133,7 +133,7 @@ const pal = {
 
     .dt { font: 400 13px/24px var(--mono); color: var(--warm); letter-spacing: .04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .lg { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -2px; margin-right: 5px; object-fit: contain; }
-    .row { display: grid; grid-template-columns: 118px 1fr; gap: 20px; padding: 14px 0; align-items: baseline; }
+    .row { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 14px 0; align-items: baseline; }
     .ti { font-size: 17px; font-weight: 650; line-height: 24px; }
     .ti .dc { font: 500 12px var(--sans); color: var(--t4); margin-left: 8px; white-space: nowrap; }
     .ds { font-size: 15px; color: var(--t3); line-height: 1.6; margin-top: 4px; }
@@ -152,6 +152,7 @@ const pal = {
 
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
     .mini { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 10px 0; font-size: 15px; align-items: baseline; }
+    .mini.ed { grid-template-columns: 92px 1fr; }
     .mini .dt { font-size: 12px; }
     .mini small { display: block; color: var(--t4); font-size: 13px; }
     a.mini:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
@@ -225,7 +226,7 @@ const pal = {
     <div class="sec"><h2>$ cat experience</h2><a href={t.cv}>FULL CV →</a></div>
     {EXPERIENCE.map((x) => (
       <div class="row">
-        <span class="dt">{x.from}</span>
+        <span class="dt">{x.from} – {x.to ?? (en ? 'Present' : '현재')}</span>
         <div>
           <div class="ti">{x.role}, {x.logo && <img class="lg" src={`/orgs/${x.logo}.png`} alt="" />}{L(x.org)}{x.duration && <span class="dc">{L(x.duration)}</span>}</div>
           <div class="ds">{L(x.line)}</div>
@@ -264,7 +265,7 @@ const pal = {
       <div>
         <div class="sec"><h2>$ cat education</h2></div>
         {EDUCATION.map((e) => (
-          <div class="mini"><span class="dt">{e.period.slice(0, 4)}</span><span><img class="lg" src={`/orgs/${e.logo}.png`} alt="" />{L(e.degree)}<small>{L(e.school)}</small></span></div>
+          <div class="mini ed"><span class="dt">{e.period}</span><span><img class="lg" src={`/orgs/${e.logo}.png`} alt="" />{L(e.degree)}<small>{L(e.school)}</small></span></div>
         ))}
       </div>
     </div>
