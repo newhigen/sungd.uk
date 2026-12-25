@@ -28,7 +28,7 @@ export const EXPERIENCE = [
   },
   {
     from: '2019-06', to: '2022-02', logo: 'korea', period: { ko: '2019. 6 – 2022. 2', en: 'Jun 2019 – Feb 2022' }, duration: { ko: '2년 9개월', en: '2 yrs 9 mos' },
-    role: 'Graduate Researcher', org: { ko: 'HVCL @ 고려대', en: 'HVCL @ Korea Univ.' },
+    role: 'Graduate Researcher', org: { ko: '고성능비주얼컴퓨팅 연구실', en: 'High-performance Visual Computing Lab' },
     line: { ko: '의사의 라벨링 비용을 줄이는 Interactive segmentation을 연구했습니다', en: "Researched interactive segmentation to cut physicians' labeling cost" },
   },
 ];
