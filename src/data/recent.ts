@@ -1,7 +1,7 @@
 // 홈 첫 화면 오른쪽 「최근 한 일」. 빌드 때 공개 저장소마다 가장 최근 커밋 하나를 읽는다(배포는 매일 아침 다시 돈다).
 // 못 읽으면 FALLBACK 을 쓴다.
 const REPOS: [string, string][] = [
-  ['sungd.uk', 'sungd.uk'], ['dev.sungd.uk', 'dev'], ['ai.sungd.uk', 'ai'], ['writing.sungd.uk', 'writing'], ['books.sungd.uk', 'books'],
+  ['sungd.uk', 'sungd.uk'], ['dev.sungd.uk', 'dev'], ['ai.sungd.uk', 'ai'], ['writing.sungd.uk', 'writing'],
 ];
 // 새로 생긴 것(feat)과 접두어 없는 커밋만 보인다. 의존성, 검사, 고침 같은 안쪽 일은 뺀다
 const KEEP = (m: string) => /^feat(\(.+?\))?!?:/.test(m) || (!/^\w+(\(.+?\))?!?:/.test(m) && !/^Merge /.test(m));
@@ -13,7 +13,6 @@ const FALLBACK: Entry[] = [
   { date: '12-25', title: '12월에 읽은 『어떤 물질의 사랑』을 독서 기록에 더한다', site: 'writing', url: 'https://writing.sungd.uk/' },
   { date: '12-25', title: '첫 화면을 왼쪽 소개와 오른쪽 터미널로 다시 짠다', site: 'sungd.uk', url: 'https://sungd.uk/' },
   { date: '12-12', title: '카공을 들어 보고 써 볼 수 있는 소개 페이지를 연다', site: 'dev', url: 'https://dev.sungd.uk/' },
-  { date: '09-25', title: '폰을 바짝 조이고 제목을 고딕으로 바꾼다', site: 'books', url: 'https://books.sungd.uk/' },
 ];
 
 export async function recent(): Promise<Entry[]> {
