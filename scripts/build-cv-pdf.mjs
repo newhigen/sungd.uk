@@ -22,6 +22,8 @@ const page = await browser.newPage();
 for (const [url, out] of [['/cv/', 'public/cv/sungduk-cho-cv.pdf'], ['/cv/en/', 'public/cv/en/sungduk-cho-cv-en.pdf']]) {
   await page.goto(base + url, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
+  // PDF 제목은 탭 제목(cv — sungd.uk) 대신 이름과 직함으로 남긴다
+  await page.evaluate(() => { document.title = document.querySelector('meta[property="og:title"]').content; });
   await page.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true });
   console.log('✓', out);
 }
