@@ -1,4 +1,5 @@
 // 홈 첫 화면에 쓰는 경력, 학력, 만든 도구, 노트. 도구의 본문은 dev.sungd.uk 에 있다
+// logo 는 public/orgs/<logo>.png
 type T = { ko: string; en: string };
 export type Plat = 'android' | 'chrome' | 'apple' | 'python' | 'claude' | 'term' | 'web';
 
@@ -16,25 +17,25 @@ export const PLAT_LABEL: Record<Plat, string> = {
 
 export const EXPERIENCE = [
   {
-    period: { ko: '2026. 11 – 현재', en: 'Nov 2026 – Present' }, duration: null,
+    from: '2026-11', logo: null, period: { ko: '2026. 11 – 현재', en: 'Nov 2026 – Present' }, duration: null,
     role: 'AI Engineer', org: { ko: 'OncoVisio', en: 'OncoVisio' },
     line: { ko: '첫 AI 엔지니어로 agentic AI 플랫폼과 ML 파이프라인을 만듭니다', en: 'First AI engineer, building an agentic AI platform and ML pipelines' },
   },
   {
-    period: { ko: '2022. 3 – 2026. 11', en: 'Mar 2022 – Nov 2026' }, duration: { ko: '4년 9개월', en: '4 yrs 9 mos' },
+    from: '2022-03', logo: 'vuno', period: { ko: '2022. 3 – 2026. 11', en: 'Mar 2022 – Nov 2026' }, duration: { ko: '4년 9개월', en: '4 yrs 9 mos' },
     role: 'ML Engineer', org: { ko: '뷰노', en: 'VUNO' },
     line: { ko: '흉부 X-ray와 폐 CT 소견 모델을 연구부터 제품 탑재까지 맡았습니다', en: 'Took chest X-ray and lung CT finding models from research to product' },
   },
   {
-    period: { ko: '2019. 6 – 2022. 2', en: 'Jun 2019 – Feb 2022' }, duration: { ko: '2년 9개월', en: '2 yrs 9 mos' },
+    from: '2019-06', logo: 'korea', period: { ko: '2019. 6 – 2022. 2', en: 'Jun 2019 – Feb 2022' }, duration: { ko: '2년 9개월', en: '2 yrs 9 mos' },
     role: 'Graduate Researcher', org: { ko: 'HVCL @ 고려대', en: 'HVCL @ Korea Univ.' },
     line: { ko: '의사의 라벨링 비용을 줄이는 Interactive segmentation을 연구했습니다', en: "Researched interactive segmentation to cut physicians' labeling cost" },
   },
 ];
 
 export const EDUCATION = [
-  { period: '2020 – 2022', degree: { ko: '컴퓨터과학 석사', en: 'M.E. in Computer Science' }, school: { ko: '고려대학교', en: 'Korea University' } },
-  { period: '2015 – 2020', degree: { ko: '컴퓨터공학 학사', en: 'B.S. in Computer Science' }, school: { ko: '울산과학기술원', en: 'UNIST' } },
+  { period: '2020 – 2022', logo: 'korea', degree: { ko: '컴퓨터과학 석사', en: 'M.E. in Computer Science' }, school: { ko: '고려대학교', en: 'Korea University' } },
+  { period: '2015 – 2020', logo: 'unist', degree: { ko: '컴퓨터공학 학사', en: 'B.S. in Computer Science' }, school: { ko: '울산과학기술원', en: 'UNIST' } },
 ];
 
 export const TOOLS_TOTAL = 37;
