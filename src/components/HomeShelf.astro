@@ -1,5 +1,5 @@
 ---
-// 홈 맨 아래 판. 달마다 커밋 잔디 위에 읽은 책을 꽂고, 아래에 그달 만들기 시작한 도구를 매단다. 폰은 같은 그림을 작게 보이고, 달을 누르면 그달 책과 도구를 목록으로 띄운다.
+// 홈 맨 아래 판. 달마다 커밋 잔디 위에 읽은 책을 꽂고, 아래에 그달 만들기 시작한 도구를 매단다. 폰은 같은 그림을 작게 보인다. 달을 누르면 그달 책과 도구를 목록으로 띄운다.
 import { getCollection } from 'astro:content';
 import ToolIcon from './ToolIcon.astro';
 import { shelf } from '../data/shelf';
@@ -24,7 +24,6 @@ const months = [...new Set(data?.days.map((x) => x[0].slice(0, 7)))].slice(-12).
   return { m: +ym.slice(5), l, off, n: Math.ceil((l.length + off) / 7), c: sum(l), b: of(+ym.slice(0, 4), +ym.slice(5)), t: tools.filter((x) => x.y === +ym.slice(0, 4) && x.m === +ym.slice(5)) };
 });
 const most = Math.max(...months.map((x) => x.t.length));
-const head = (m: number, n: number, k: number, c: number) => (en ? `${EN[m - 1]}, ${n || 'no'} book${n === 1 ? '' : 's'}` : n ? `${m}월 ${n}권` : `${m}월에 읽은 책 없음`) + (k ? (en ? `, ${k} tool${k === 1 ? '' : 's'}` : `, 도구 ${k}개`) : '') + (total ? `, ${num(c)}` : '');
 const cols = months.reduce((a, m) => a + m.n, 0);
 // GitHub Octicons (mark-github, book, tools)
 const GH = 'M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656c0-.781.281-1.625.75-2.188c-.203-.515-.172-1.609.063-2.062c.625-.078 1.468.25 1.968.703c.594-.187 1.219-.281 1.985-.281c.765 0 1.39.094 1.953.265c.484-.437 1.344-.765 1.969-.687c.218.422.25 1.515.046 2.047c.5.593.766 1.39.766 2.203c0 1.922-1.453 3.375-3.547 3.64c.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03C16 3.61 12.406 0 7.984 0C3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156c-1.031 0-1.64-.562-2.078-1.609c-.172-.422-.36-.672-.719-.719c-.187-.015-.25-.093-.25-.187c0-.188.313-.328.625-.328c.453 0 .844.281 1.25.86c.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656';
@@ -34,7 +33,7 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
 {data && (
   <div class="pn">
     <div class="sec"><h2><i>$</i> git log <b>--all</b></h2><span class="hs-l"><a class="hs-gh" href="https://github.com/newhigen" target="_blank" rel="noopener noreferrer" title={total ? `${num(total)} in the last year` : undefined}>{total ? <>code {total.toLocaleString('en')}<span class="hs-yr">/yr</span> →</> : 'GitHub →'}</a><a href="https://writing.sungd.uk/books/" target="_blank" rel="noopener noreferrer">books {data.total} →</a></span></div>
-    <div class="hs">
+    <div class="hs" data-no={en ? 'None' : '없음'}>
       <div class="hs-w">
         <div class="hs-nm" aria-hidden="true">
           <span class="hs-nb"><svg viewBox="0 0 16 16"><path d={BK} /></svg>books</span>
@@ -43,7 +42,7 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
         </div>
         <div class="hs-pc" style={`--tc:${cols}`} role="group" aria-label={en ? 'Commits, books read and tools started over the last twelve months' : '최근 열두 달의 커밋과 읽은 책, 만든 도구'}>
           {months.map((m) => (
-            <div class="hs-mo" style={`--n:${m.n}`} data-h={head(m.m, m.b.length, m.t.length, m.c)} data-c={total ? num(m.c) : undefined}>
+            <div class="hs-mo" style={`--n:${m.n}`} data-h={en ? EN[m.m - 1] : `${m.m}월`} data-c={total ? num(m.c) : undefined}>
               <span class="hs-c">{m.b.map((b) => <i style={`background:${b.c};height:${(17 + Math.min(b.p, 520) / 520 * 17).toFixed(1)}px`} data-t={b.t} />)}</span>
               <span class="hs-g">{m.l.map(([, k], i) => <i class={`k${k}`} style={i ? undefined : `grid-row:${m.off + 1}`} />)}</span>
               <span class="hs-m">{m.m}</span>
@@ -57,40 +56,57 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
 )}
 
 <script>
-  // 손가락으로 누르면 가장 가까운 달을 골라 그달 책과 도구를 목록으로 띄운다. 책등은 3px, 도구는 11px 이라 하나씩은 못 누른다
+  // 누르면 가장 가까운 달을 골라 그달 책과 도구를 띄운다. 폰에서 책등은 3px, 도구는 11px 이라 하나씩은 못 누른다. 마우스로 도구를 누르면 그 도구 글로 간다
   const hs = document.querySelector<HTMLElement>('.hs'), pc = hs?.querySelector<HTMLElement>('.hs-pc');
   if (hs && pc) {
     const pop = document.createElement('div');
     pop.className = 'hs-pop';
     pop.setAttribute('role', 'status');
     pc.parentElement!.append(pop);
+    const add = (to: Element, tag: string, cls: string, text = '') => {
+      const e = document.createElement(tag);
+      e.className = cls;
+      e.textContent = text;
+      to.append(e);
+      return e;
+    };
+    // 묶음 하나. 이름과 개수, 없으면 「없음」
+    const group = (name: string, n: number) => {
+      const h = add(pop, 'p', 'hs-ph', ` ${n}`);
+      h.prepend(Object.assign(document.createElement('b'), { textContent: name }));
+      if (!n) add(pop, 'p', 'hs-no', hs.dataset.no);
+    };
     let on: HTMLElement | undefined;
-    addEventListener('click', (e) => {
-      if ((e as PointerEvent).pointerType === 'mouse') return;
-      let next: HTMLElement | undefined;
-      if (pc.contains(e.target as Node)) {
-        e.preventDefault();
-        const far = (m: Element) => { const b = m.getBoundingClientRect(); return Math.abs(e.clientX - (b.left + b.right) / 2); };
-        next = [...pc.querySelectorAll<HTMLElement>('.hs-mo')].reduce((a, b) => (far(b) < far(a) ? b : a));
-      }
+    const open = (next?: HTMLElement) => {
       on?.classList.remove('on');
       on = next === on ? undefined : next;
       hs.classList.toggle('hs-tap', !!on);
       if (!on) return;
       on.classList.add('on');
-      const b = document.createElement('b');
-      b.textContent = on.dataset.h!;
-      pop.replaceChildren(b, ...[...on.querySelectorAll<HTMLElement>('.hs-c i')].map((x) => {
-        const row = document.createElement('span'), bar = document.createElement('i');
-        bar.style.background = x.style.background;
-        row.append(bar, x.dataset.t!);
-        return row;
-      }));
-      const made = on.querySelector('.hs-a')?.cloneNode(true) as HTMLElement | undefined;
+      pop.replaceChildren();
+      const top = add(pop, 'p', 'hs-pt', on.dataset.h);
+      if (on.dataset.c) add(top, 'small', '', `+${on.dataset.c.split(' ')[0]}`);
+      const books = on.querySelectorAll<HTMLElement>('.hs-c i'), made = on.querySelector('.hs-a')?.cloneNode(true) as HTMLElement | undefined;
+      group('books', books.length);
+      books.forEach((x) => {
+        const row = add(pop, 'p', 'hs-pb', x.dataset.t);
+        add(row, 'i', '').style.background = x.style.background;
+      });
+      group('tools', made?.childElementCount ?? 0);
       made?.querySelectorAll('a').forEach((x) => x.append(x.dataset.t!));
       if (made) pop.append(made);
       const w = pc.parentElement!.getBoundingClientRect(), m = on.getBoundingClientRect();
       pop.style.left = `${Math.max(0, Math.min(w.width - pop.offsetWidth, (m.left + m.right) / 2 - w.left - pop.offsetWidth / 2))}px`;
+      pop.scrollIntoView({ block: 'nearest' });
+    };
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') open(); });
+    addEventListener('click', (e) => {
+      const at = e.target as Element;
+      if (pop.contains(at) || ((e as PointerEvent).pointerType === 'mouse' && at.closest('.hs-pc a'))) return;
+      if (!pc.contains(at)) return open();
+      e.preventDefault();
+      const far = (m: Element) => { const b = m.getBoundingClientRect(); return Math.abs(e.clientX - (b.left + b.right) / 2); };
+      open([...pc.querySelectorAll<HTMLElement>('.hs-mo')].reduce((a, b) => (far(b) < far(a) ? b : a)));
     });
   }
 </script>
@@ -130,7 +146,8 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
 
   /* 달에 올리면 그 달만 또렷하게. 책과 도구에는 이름, 잔디에는 그달의 컨트리뷰션 수. 그달 책을 가리지 않게 책 위에 띄운다 */
   @media (hover: hover) {
-    .hs-pc:has(.hs-mo:hover) .hs-mo:not(:hover) { opacity: .22; }
+    .hs-pc { cursor: pointer; }
+    .hs:not(.hs-tap) .hs-pc:has(.hs-mo:hover) .hs-mo:not(:hover) { opacity: .22; }
     .hs-mo:hover { position: relative; z-index: 2; }
     .hs-mo:hover .hs-m { color: var(--t1); font-weight: 600; }
     .hs-pc :is(i, a):hover::after, .hs-mo[data-c]:has(.hs-g:hover)::after { content: attr(data-t); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); z-index: 3; padding: 3px 8px; border-radius: 6px; background: var(--t1); color: #fff; font: 12px/1.4 var(--sans); white-space: nowrap; }
@@ -145,16 +162,23 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
     @keyframes hs-tip { from { opacity: 0; translate: 0 4px; } }
   }
 
-  /* 폰에서 누른 달의 책과 도구 목록 */
-  .hs-pop { display: none; position: absolute; bottom: calc(100% + 4px); z-index: 3; width: max-content; max-width: min(270px, 100%); padding: 8px 11px 9px; border-radius: 9px; background: var(--t1); color: #fff; font: 12px/1.45 var(--sans); }
+  /* 누른 달의 책과 도구 목록 */
+  .hs-pop { display: none; position: absolute; bottom: calc(100% + 6px); z-index: 3; width: min(300px, 100%); padding: 12px 14px 13px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(23, 23, 23, .07), 0 10px 30px rgba(20, 30, 50, .18); font: 13px/21px var(--sans); color: var(--t1); scroll-margin: 12px; }
   .hs-tap .hs-pop { display: block; }
-  .hs-pop b { font-weight: 600; }
-  .hs-pop span { display: flex; gap: 7px; margin-top: 3px; }
-  .hs-pop i { flex: none; width: 4px; height: 11px; margin-top: 3px; border-radius: 1px; box-shadow: 0 0 0 .5px rgba(255, 255, 255, .4); }
-  .hs-pop .hs-a { display: flex; flex-wrap: wrap; gap: 0 12px; width: auto; margin: 5px 0 0; transform: none; }
-  .hs-pop .hs-a a { display: flex; align-items: center; gap: 5px; padding: 3px 0; color: inherit; }
-  .hs-pop .hs-a .sx-ic { margin: 0; }
+  .hs-pop p { margin: 0; }
+  .hs-pop .hs-pt { display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; font-weight: 700; line-height: 22px; }
+  .hs-pt small { font: 400 12px/20px var(--mono); color: #1F883D; }
+  .hs-pop .hs-ph { margin: 11px 0 5px; font: 500 11.5px/16px var(--mono); color: var(--t4); }
+  .hs-ph b { font-weight: 600; color: var(--t1); }
+  .hs-pop .hs-no { font-size: 12.5px; color: var(--t4); }
+  .hs-pb { position: relative; padding-left: 12px; }
+  .hs-pb i { position: absolute; left: 0; top: 4px; width: 4px; height: 13px; border-radius: 1px; box-shadow: inset 0 0 0 .5px rgba(23, 23, 23, .16); }
+  .hs-pop .hs-a { display: flex; flex-wrap: wrap; gap: 5px; width: auto; margin: 0; transform: none; }
+  .hs-pop .hs-a a { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 7px; border-radius: 8px; background: var(--bg); font-size: 12.5px; color: var(--t2); transition: background .16s; }
+  .hs-pop .hs-a a:hover { background: var(--bg3); }
+  .hs-pop .hs-a .sx-ic { width: 18px; height: 18px; margin: 0; font-size: 14px; }
   .hs-tap .hs-mo:not(.on) { opacity: .22; }
+  .hs-tap .hs-mo:not(.on):hover { opacity: .6; }
   .hs-tap .on .hs-m { color: var(--t1); font-weight: 600; }
   .hs-tap .hs-pc :is(i, a, .hs-mo)::after { display: none; }
 
