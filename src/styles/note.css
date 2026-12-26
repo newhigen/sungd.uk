@@ -1,14 +1,13 @@
 /* 노트 목록과 글 한 편 */
-.sx-sh.first { margin-top: 32px; }
+.nt-list { margin-top: 14px; }
 .nt-list a { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 8px 10px; margin: 0 -10px; border-radius: 8px; font-size: 15px; line-height: 24px; }
 .nt-list a:hover { background: var(--bg2); }
 .nt-list .d, .nt-hd .d { font: 400 12.5px var(--mono); color: var(--t4); font-variant-numeric: tabular-nums; }
 .nt-list .t { font-weight: 500; }
 .nt-list .g { font-size: 12.5px; color: var(--t4); }
-.nt-hd { margin-top: 14px; }
 .nt-hd p { font-size: 13px; color: var(--t4); margin-top: 8px; display: flex; gap: 12px; align-items: baseline; }
 
-.nt-prose { font-size: 15px; line-height: 1.75; color: var(--t1); margin-top: 32px; min-width: 0; }
+.nt-prose { font-size: 15px; line-height: 1.75; color: var(--t1); margin-top: 26px; min-width: 0; }
 .nt-prose > :first-child { margin-top: 0; }
 .nt-prose h1, .nt-prose h2, .nt-prose h3, .nt-prose h4 { letter-spacing: -.015em; line-height: 1.4; scroll-margin-top: 24px; }
 .nt-prose h1 { font-size: 22px; margin: 48px 0 12px; }
@@ -36,11 +35,9 @@
 .nt-prose .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @media (max-width: 760px) {
-  .sx-sh.first { margin-top: 12px; }
   .nt-list a { grid-template-columns: 60px minmax(0, 1fr); gap: 10px; padding: 6px 0; margin: 0; font-size: 13.5px; line-height: 20px; }
   .nt-list .d { font-size: 11.5px; }
   .nt-list .g { display: none; }
-  .nt-hd { margin-top: 8px; }
   .nt-hd p { font-size: 12px; margin-top: 4px; }
   .nt-prose { font-size: 13.5px; line-height: 1.7; margin-top: 20px; }
   .nt-prose h1 { font-size: 18px; margin-top: 34px; }

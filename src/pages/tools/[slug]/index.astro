@@ -5,7 +5,6 @@ import { imageMetadata } from 'astro/assets/utils';
 import { readFile } from 'node:fs/promises';
 import Shell from '../../../layouts/Shell.astro';
 import ToolIcon from '../../../components/ToolIcon.astro';
-import Toc from '../../../components/ShellToc.astro';
 import ToolMotion from '../../../components/ToolMotion.astro';
 import '../../../styles/tool.css';
 
@@ -37,13 +36,6 @@ const log = await Promise.all(d.log.map(async (x) => {
   const shots = await Promise.all(x.shots.map(async (g) => ({ ...g, ...(await size(g.src)) })));
   return { ...x, shots, cut: half(shots) };
 }));
-const toc = [
-  { slug: 'glance', text: '한눈에' },
-  hasScreen && { slug: 'screen', text: '화면' },
-  d.day.length > 0 && { slug: 'day', text: '쓰는 하루' },
-  d.log.length > 0 && { slug: 'log', text: '개발 과정' },
-  d.lessons.length > 0 && { slug: 'lessons', text: '배운 점' },
-].filter((x) => !!x);
 ---
 <Shell title={d.name} description={d.line} image={s?.src} here="tools">
   <ToolMotion slot="head" />
@@ -61,108 +53,102 @@ const toc = [
     </div>
   </header>
 
-  <div class="sx-cols">
-    <div>
-      <h2 class="sx-sh first" id="glance">$ cat readme.md<i># 한눈에</i></h2>
-      <div class="tl-three">
-        {three.map(([k, v]) => <div><span class="k">{k}</span><p>{v.t}{v.s && <small>{v.s}</small>}</p></div>)}
-      </div>
-
-      {hasScreen && <h2 class="sx-sh" id="screen">$ ls screens/<i># 화면</i></h2>}
-      {s && (
-        <div class={s.shape === 'phone' ? 'tl-phone' : 'tl-wide'}>
-          <div class="tl-shot">
-            <div class="tl-clip"><img src={s.src} alt={s.alt} /></div>
-            {s.pins.map((p, i) => <span class="tl-pin" style={`top:${p.y}%${s.shape === 'wide' ? `;left:${p.x ?? 50}%` : ''}`}>{i + 1}</span>)}
-          </div>
-          {s.pins.length > 0 && (
-            <ol class="tl-notes">
-              {s.pins.map((p, i) => <li style={s.shape === 'phone' ? `top:${p.y}%` : ''}><i>{i + 1}</i><div><b>{p.t}</b>{p.s && <span>{p.s}</span>}</div></li>)}
-            </ol>
-          )}
-        </div>
-      )}
-      {s?.caption && <p class="tl-cap">{s.caption}</p>}
-      {d.more.length > 0 && (
-        <div class:list={['tl-more', { big: d.more.length === 2 && s?.shape !== 'phone', one: d.more.length === 1 && s?.shape !== 'phone' }]}>
-          {d.more.map((m) => <figure><img src={m.src} alt={m.label} loading="lazy" /><figcaption>{m.label}</figcaption></figure>)}
-        </div>
-      )}
-
-      {d.day.length > 0 && (
-        <>
-          <h2 class="sx-sh" id="day">$ man {slug}<i># 하루에 이렇게 쓴다</i></h2>
-          <div class:list={['tl-day', { n2: d.day.length === 2 }]}>
-            {d.day.map((c) => (
-              <div class:list={['c', { nofg: !c.img && !c.notice }]}>
-                <div>
-                  <p class="wh">{c.when}{c.time && <span>{c.time}</span>}</p>
-                  <b>{c.t}</b>
-                  {c.s && <p class="s">{c.s}</p>}
-                </div>
-                {(c.img || c.notice) && (
-                  <div class="fg"><div>
-                    {c.img && <img src={c.img} alt="" class:list={[{ fit: c.fit }]} />}
-                    {c.notice && (
-                      <div class="tl-nt">
-                        <p class="a">{d.icon.startsWith('/') ? <img src={d.icon} alt="" /> : <span>{d.icon}</span>}{c.notice.app}<time>{c.notice.time}</time></p>
-                        <p class="t">{c.notice.title}</p>
-                        {c.notice.line && <p class="l">{c.notice.line}</p>}
-                      </div>
-                    )}
-                  </div></div>
-                )}
-              </div>
-            ))}
-          </div>
-          {d.dayNote && <p class="tl-note">{d.dayNote}</p>}
-        </>
-      )}
-
-      {d.log.length === 0 && d.lessons.length > 0 && (
-        <>
-          <h2 class="sx-sh" id="lessons">$ cat lessons.md<i># 배운 점</i></h2>
-          <ol class="tl-big">{d.lessons.map((l) => <li><b>{l.t}</b>{l.s && <span>{l.s}</span>}</li>)}</ol>
-        </>
-      )}
-      {d.log.length === 0 && long && <a class="tl-all" href={`/tools/${slug}/log/`}>$ git log --all<i># 개발기 전체 →</i></a>}
-    </div>
-    <Toc head={`${slug}/`} items={toc} />
+  <h2 class="sx-sh" id="glance"><span>$</span> cat <b>readme.md</b><i># 한눈에</i></h2>
+  <div class="tl-three">
+    {three.map(([k, v]) => <div><span class="k">{k}</span><p>{v.t}{v.s && <small>{v.s}</small>}</p></div>)}
   </div>
 
-  {/* 개발 과정은 목차 아래로 내려 폭을 다 쓴다. 그날의 화면이 오른쪽에 여러 장 선다 */}
-  {d.log.length > 0 && (
-    <div class="tl-full">
-          <h2 class="sx-sh" id="log">$ git log --graph<i># {d.span ?? '이렇게 만들었다'}</i></h2>
-          <div class="tl-axis">
-            {log.map((x) => (
-              <div class="it">
-                <span class="d">{x.d}</span><span class="dot"></span>
-                <div>
-                  <b>{x.t}</b>
-                  <div class="df">
-                    {x.minus && <p class="mi"><i>-</i><span>{x.minus}</span></p>}
-                    <p class="pl"><i>+</i><span>{x.plus}</span></p>
-                  </div>
-                  {x.lesson && <p class="ls"><em>배운 점</em><span>{x.lesson}</span></p>}
-                </div>
-                {x.shots.length > 0 && (
-                  <div class="fg">
-                    {x.shots.map((g, i) => <>{i > 0 && i === x.cut && <i class="fb" />}<figure class={g.size ?? (g.r < .7 ? 'tall' : undefined)} style={g.box}><button type="button" aria-label={`${g.label} 크게 보기`}><img src={g.src} alt={g.label} loading="lazy" /></button><figcaption>{g.label}</figcaption></figure></>)}
+  {hasScreen && <h2 class="sx-sh" id="screen"><span>$</span> ls <b>screens/</b><i># 화면</i></h2>}
+  {s && (
+    <div class={s.shape === 'phone' ? 'tl-phone' : 'tl-wide'}>
+      <div class="tl-shot">
+        <div class="tl-clip"><img src={s.src} alt={s.alt} /></div>
+        {s.pins.map((p, i) => <span class="tl-pin" style={`top:${p.y}%${s.shape === 'wide' ? `;left:${p.x ?? 50}%` : ''}`}>{i + 1}</span>)}
+      </div>
+      {s.pins.length > 0 && (
+        <ol class="tl-notes">
+          {s.pins.map((p, i) => <li style={s.shape === 'phone' ? `top:${p.y}%` : ''}><i>{i + 1}</i><div><b>{p.t}</b>{p.s && <span>{p.s}</span>}</div></li>)}
+        </ol>
+      )}
+    </div>
+  )}
+  {s?.caption && <p class="tl-cap">{s.caption}</p>}
+  {d.more.length > 0 && (
+    <div class:list={['tl-more', { big: d.more.length === 2 && s?.shape !== 'phone', one: d.more.length === 1 && s?.shape !== 'phone' }]}>
+      {d.more.map((m) => <figure><img src={m.src} alt={m.label} loading="lazy" /><figcaption>{m.label}</figcaption></figure>)}
+    </div>
+  )}
+
+  {d.day.length > 0 && (
+    <>
+      <h2 class="sx-sh" id="day"><span>$</span> man <b>{slug}</b><i># 하루에 이렇게 쓴다</i></h2>
+      <div class:list={['tl-day', { n2: d.day.length === 2 }]}>
+        {d.day.map((c) => (
+          <div class:list={['c', { nofg: !c.img && !c.notice }]}>
+            <div>
+              <p class="wh">{c.when}{c.time && <span>{c.time}</span>}</p>
+              <b>{c.t}</b>
+              {c.s && <p class="s">{c.s}</p>}
+            </div>
+            {(c.img || c.notice) && (
+              <div class="fg"><div>
+                {c.img && <img src={c.img} alt="" class:list={[{ fit: c.fit }]} />}
+                {c.notice && (
+                  <div class="tl-nt">
+                    <p class="a">{d.icon.startsWith('/') ? <img src={d.icon} alt="" /> : <span>{d.icon}</span>}{c.notice.app}<time>{c.notice.time}</time></p>
+                    <p class="t">{c.notice.title}</p>
+                    {c.notice.line && <p class="l">{c.notice.line}</p>}
                   </div>
                 )}
-              </div>
-            ))}
+              </div></div>
+            )}
           </div>
+        ))}
+      </div>
+      {d.dayNote && <p class="tl-note">{d.dayNote}</p>}
+    </>
+  )}
+
+  {d.log.length === 0 && d.lessons.length > 0 && (
+    <>
+      <h2 class="sx-sh" id="lessons"><span>$</span> cat <b>lessons.md</b><i># 배운 점</i></h2>
+      <ol class="tl-big">{d.lessons.map((l) => <li><b>{l.t}</b>{l.s && <span>{l.s}</span>}</li>)}</ol>
+    </>
+  )}
+  {d.log.length === 0 && long && <a class="tl-all" href={`/tools/${slug}/log/`}>$ git log --all<i># 개발기 전체 →</i></a>}
+
+  {d.log.length > 0 && (
+    <>
+      <h2 class="sx-sh" id="log"><span>$</span> git log <b>--graph</b><i># {d.span ?? '이렇게 만들었다'}</i></h2>
+      <div class="tl-axis">
+        {log.map((x) => (
+          <div class="it">
+            <span class="d">{x.d}</span><span class="dot"></span>
+            <div>
+              <b>{x.t}</b>
+              <div class="df">
+                {x.minus && <p class="mi"><i>-</i><span>{x.minus}</span></p>}
+                <p class="pl"><i>+</i><span>{x.plus}</span></p>
+              </div>
+              {x.lesson && <p class="ls"><em>배운 점</em><span>{x.lesson}</span></p>}
+            </div>
+            {x.shots.length > 0 && (
+              <div class="fg">
+                {x.shots.map((g, i) => <>{i > 0 && i === x.cut && <i class="fb" />}<figure class={g.size ?? (g.r < .7 ? 'tall' : undefined)} style={g.box}><button type="button" aria-label={`${g.label} 크게 보기`}><img src={g.src} alt={g.label} loading="lazy" /></button><figcaption>{g.label}</figcaption></figure></>)}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
       {d.lessons.length > 0 && (
         <>
-          <h2 class="sx-sh" id="lessons">$ cat lessons.md<i># 배운 점</i></h2>
+          <h2 class="sx-sh" id="lessons"><span>$</span> cat <b>lessons.md</b><i># 배운 점</i></h2>
           <ol class="tl-big">{d.lessons.map((l) => <li><b>{l.t}</b>{l.s && <span>{l.s}</span>}</li>)}</ol>
         </>
       )}
 
       {long && <a class="tl-all" href={`/tools/${slug}/log/`}>$ git log --all<i># 개발기 전체 →</i></a>}
-    </div>
+    </>
   )}
   <dialog class="tl-zoom" aria-label="그림 크게 보기"><img alt="" /><p></p></dialog>
 </Shell>

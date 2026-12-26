@@ -13,7 +13,7 @@ const nOn = all.filter(active).length;
   <ToolMotion slot="head" />
   <div id="tl-list" data-show="all">
     <div class="tl-bar">
-      <h1 class="sx-sh">$ ls tools/<i># 만든 도구 {all.length}</i></h1>
+      <h1 class="sx-sh"><span>$</span> ls <b>tools/</b><i># 만든 도구 {all.length}</i></h1>
       <div class="tl-flt">
         <button type="button" data-f="off">안 쓰는 것 {all.length - nOn}</button>
         <button type="button" data-f="on">사용 중 {nOn}</button>

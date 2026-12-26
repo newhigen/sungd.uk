@@ -1,14 +1,16 @@
-/* 도구(/tools)와 노트(/notes)의 틀. 홈(Home.astro)과 같은 먹색 토큰을 쓴다. 클래스는 모두 sx- 로 시작한다. */
+/* 도구(/tools)와 노트(/notes)의 틀. 홈(home.css)과 같은 색, 폭, 흰 판을 쓴다. 클래스는 모두 sx- 로 시작한다. */
 :root {
   --t1: #171717; --t2: #454545; --t3: #636363; --t4: #6F6F6F;
-  --bg2: #F5F5F4; --bg3: #E8E8E7;
+  --ac: #2860EA;
+  --bg: #F0F3F7; --bg2: #F0F3F7; --bg3: #D7DDE7;
   --sans: "Plus Jakarta Sans", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
   --mono: "Geist Mono", "Pretendard", ui-monospace, monospace;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #fff; color: var(--t1); font-family: var(--sans); line-height: 1.6; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+body { background: var(--bg); color: var(--t1); font-family: var(--sans); line-height: 1.6; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
-.sx-w { max-width: 1048px; margin: 0 auto; padding: 0 24px 48px; }
+.sx-w { max-width: 808px; margin: 0 auto; padding: 0 24px 28px; }
+.sx-p { background: #fff; border-radius: 22px; padding: 26px 28px; }
 
 .sx-pal { position: fixed; inset: 0; background: rgba(10, 12, 16, .35); display: none; align-items: flex-start; justify-content: center; padding-top: 14vh; z-index: 99; }
 .sx-pal.on { display: flex; }
@@ -19,28 +21,21 @@ a { color: inherit; text-decoration: none; }
 .sx-pal li.on a, .sx-pal li a:hover { background: var(--bg2); }
 .sx-pal li span { color: var(--t4); font-size: 12px; }
 
-/* 경로와 절 머리 — $ 명령 # 이름 */
-.sx-crumb { font: 500 12px var(--mono); color: var(--t4); margin-top: 32px; }
+/* 경로와 절 머리 — $ 명령 이름 # 설명. 홈의 절 제목과 같은 모양 */
+.sx-crumb { font: 500 12px var(--mono); color: var(--t4); margin-bottom: 10px; }
 .sx-crumb a:hover { color: var(--t1); }
-.sx-sh { font: 600 12px/20px var(--mono); color: var(--t1); margin: 52px 0 12px; scroll-margin-top: 24px; }
+.sx-sh { font: 400 13px/28px var(--mono); color: var(--t4); margin: 38px 0 10px; scroll-margin-top: 24px; }
+.sx-sh:first-child { margin-top: 0; }
+.sx-sh span { color: var(--ac); }
+.sx-sh b { font-weight: 600; color: var(--t1); }
 .sx-sh i { font: 400 12.5px/20px var(--sans); color: var(--t4); margin-left: 6px; }
 .sx-h1 { font-size: 32px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
 
-/* 본문 + 따라오는 목차 */
-.sx-cols { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 56px; }
-.sx-toc { position: sticky; top: 32px; align-self: start; margin-top: 40px; display: flex; flex-direction: column; max-height: calc(100vh - 64px); overflow-y: auto; }
-.sx-toc span { font: 500 11.5px var(--mono); color: var(--t4); margin-bottom: 6px; }
-.sx-toc a { font-size: 13px; line-height: 19px; color: var(--t4); padding: 4px 0; }
-.sx-toc a.sub { padding-left: 10px; font-size: 12px; }
-.sx-toc a:hover { color: var(--t1); }
-.sx-toc a.on { color: var(--t1); font-weight: 600; }
-
 @media (max-width: 760px) {
-  .sx-w { padding: 0 18px 32px; --nv-x: 0; }
-  .sx-crumb { font-size: 11.5px; margin-top: 10px; }
-  .sx-sh { font-size: 11.5px; margin: 34px 0 6px; }
+  .sx-w { padding: 0 10px 16px; }
+  .sx-p { border-radius: 18px; padding: 18px 12px; }
+  .sx-crumb { font-size: 11.5px; }
+  .sx-sh { font-size: 12px; margin-top: 28px; }
   .sx-sh i { font-size: 12px; }
   .sx-h1 { font-size: 24px; }
-  .sx-cols { display: block; }
-  .sx-toc { display: none; }
 }

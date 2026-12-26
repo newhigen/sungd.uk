@@ -1,9 +1,8 @@
 /* 갈래와 도구 카드 — 도구 목록과 홈이 같이 쓴다 */
-.tl-gr { display: grid; grid-template-columns: 137px 1fr; gap: 20px; padding: 18px 0; align-items: start; }
+.tl-gr { display: grid; grid-template-columns: 117px minmax(0, 1fr); gap: 20px; align-items: start; }
 .tl-gl b { display: block; font: 600 14px/1.5 var(--sans); }
-.tl-gl span { display: block; font-size: 12.5px; color: var(--t4); margin-top: 6px; line-height: 1.6; }
-.tl-tg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.tl-gr.c2 .tl-tg { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* 본문이 좁은 홈 */
+.tl-gl span { display: block; font-size: 12px; color: var(--t4); margin-top: 3px; line-height: 1.6; }
+.tl-tg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .tl-tg > a { display: flex; gap: 11px; align-items: flex-start; padding: 11px 12px; border-radius: 12px; background: var(--bg2); }
 .tl-tg > a:hover { background: var(--bg3); }
 .tl-tg .sx-ic { width: 36px; height: 36px; font-size: 18px; }
@@ -22,9 +21,9 @@
 [data-show="on"] .tl-rest, [data-show="off"] .tl-tg > a { display: none; }
 
 @media (max-width: 760px) {
-  .tl-gr { grid-template-columns: 1fr; gap: 8px; padding: 12px 0; }
+  .tl-gr { grid-template-columns: 1fr; gap: 8px; }
   .tl-gl b, .tl-gl span { display: inline; font-size: 12px; }
-  .tl-gl span { margin-left: 6px; }
+  .tl-gl span { margin: 0 0 0 6px; }
   .tl-tg { grid-template-columns: 1fr 1fr; gap: 6px; }
   .tl-tg > a { padding: 9px; gap: 8px; border-radius: 10px; }
   .tl-tg .sx-ic { width: 28px; height: 28px; font-size: 14px; }

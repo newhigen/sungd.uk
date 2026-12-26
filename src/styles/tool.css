@@ -1,20 +1,20 @@
 /* 도구 목록과 한 편. 짜임은 2026-12-25 시안(~/dev/_drafts/sungd.uk/tools-merge/structure.html)에서 정했다. */
 
 /* ── 목록 ── */
-.tl-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+.tl-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .tl-bar .sx-sh { margin: 0; }
+#tl-list .tl-gr { margin-top: 22px; }
 .tl-flt { display: flex; gap: 4px; }
 .tl-flt button { height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--bg2); font: 500 12px var(--sans); color: var(--t2); display: inline-flex; align-items: center; cursor: pointer; }
 .tl-flt button.on { background: var(--t1); color: #fff; }
 
 /* ── 한 편 머리 ── */
-.tl-hd { display: flex; gap: 16px; align-items: center; margin-top: 18px; }
+.tl-hd { display: flex; gap: 16px; align-items: center; }
 .tl-hd .sx-ic { width: 56px; height: 56px; font-size: 28px; }
 .tl-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; margin-top: 5px; color: var(--t3); font-size: 13.5px; }
 .tl-meta .m { font: 400 12.5px var(--mono); }
 .tl-meta a { color: var(--t1); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--bg3); }
 .tl-meta a:hover { text-decoration-color: currentColor; }
-.sx-sh.first { margin-top: 40px; }
 
 /* ── 한눈에: 문제, 한 것, 결과 ── */
 .tl-three { max-width: 760px; }
@@ -35,7 +35,7 @@
 .tl-notes b { display: block; font-size: 15px; line-height: 22px; font-weight: 600; }
 .tl-notes div span { display: block; font-size: 13.5px; color: var(--t3); line-height: 1.55; margin-top: 1px; }
 /* 폰 화면: 그림 왼쪽, 주석은 가리키는 높이에 */
-.tl-phone { display: grid; grid-template-columns: 320px 1fr; gap: 40px; }
+.tl-phone { display: grid; grid-template-columns: 280px 1fr; gap: 40px; }
 .tl-phone .tl-clip { border-radius: 20px; }
 .tl-phone .tl-pin { left: 100%; }
 .tl-phone .tl-notes { position: relative; }
@@ -72,9 +72,7 @@
 .tl-nt .l { font-size: 13px; line-height: 19px; color: var(--t2); }
 
 /* ── 개발 과정: 세로 축, 날마다 diff ── */
-/* 목차 아래로 내려 폭을 다 쓴다. 창이 넓으면 오른쪽으로 더 나간다 */
-.tl-full { margin-right: calc(-1 * clamp(0px, (100vw - 1048px) / 2 - 24px, 220px)); }
-.tl-axis .it { display: grid; grid-template-columns: 44px 12px minmax(0, 340px) minmax(0, 1fr); gap: 0 16px; padding: 13px 0; position: relative; align-items: baseline; }
+.tl-axis .it { display: grid; grid-template-columns: 44px 12px minmax(0, 1fr); gap: 0 16px; padding: 13px 0; position: relative; align-items: baseline; }
 .tl-axis { position: relative; }
 .tl-axis .it::before { content: ""; position: absolute; left: 65px; top: 0; bottom: 0; width: 2px; background: var(--bg3); }
 .tl-axis .it:first-child::before { top: 24px; }
@@ -93,7 +91,7 @@
 .tl-axis .pl i { color: #1E7A48; }
 .tl-axis .ls { display: flex; gap: 8px; align-items: baseline; font-size: 14px; line-height: 21px; margin-top: 7px; max-width: 520px; }
 .tl-axis .ls em { font: 600 12px/20px var(--sans); color: #1E4FD8; background: #EFF3FF; border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
-.tl-axis .fg { align-self: start; display: flex; flex-wrap: wrap; gap: 14px; padding: 4px 0 2px 16px; }
+.tl-axis .fg { grid-column: 3; display: flex; flex-wrap: wrap; gap: 14px; padding: 12px 0 2px; }
 .tl-axis figure { flex: var(--r) 1 calc(var(--r) * 130px); max-width: min(calc(var(--r) * var(--h, 220px)), 480px, var(--w)); min-width: 0; }
 .tl-axis figure button { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; width: 100%; }
 .tl-axis .fg img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: top; border-radius: 10px; box-shadow: 0 0 0 1px var(--bg3); }
@@ -104,11 +102,6 @@
 .tl-axis .fg .icon img { border-radius: 23%; box-shadow: none; }
 .tl-axis .fb { flex: 0 0 100%; height: 0; margin: -7px 0; }
 .tl-axis figcaption { font-size: 12px; line-height: 17px; color: var(--t3); margin-top: 6px; }
-@media (min-width: 1360px) { .tl-axis .fg { --h: 260px; } }
-@media (min-width: 761px) and (max-width: 1000px) {
-  .tl-axis .it { grid-template-columns: 44px 12px minmax(0, 1fr); }
-  .tl-axis .fg { grid-column: 3; padding: 12px 0 2px; }
-}
 .tl-zoom { margin: auto; padding: 0; border: 0; background: none; max-width: 94vw; max-height: 94vh; cursor: zoom-out; outline: 0; }
 .tl-zoom::backdrop { background: rgba(20, 20, 20, .82); }
 .tl-zoom img { display: block; margin: 0 auto; max-width: 94vw; max-height: calc(94vh - 36px); width: auto; height: auto; border-radius: 12px; }
@@ -121,13 +114,12 @@
 .tl-all i { font: 400 12.5px/20px var(--sans); color: var(--t3); }
 
 @media (max-width: 760px) {
-  .tl-bar { margin-top: 12px; }
+  #tl-list .tl-gr { margin-top: 18px; }
   .tl-flt button { height: 26px; padding: 0 10px; font-size: 11.5px; }
-  .tl-hd { gap: 12px; margin-top: 10px; }
+  .tl-hd { gap: 12px; }
   .tl-hd .sx-ic { width: 44px; height: 44px; font-size: 22px; }
   .tl-meta { font-size: 12.5px; gap: 0 9px; margin-top: 2px; }
   .tl-meta .m { font-size: 11.5px; }
-  .sx-sh.first { margin-top: 22px; }
   .tl-three > div { grid-template-columns: 38px 1fr; gap: 8px; padding: 6px 0; }
   .tl-three .k { font-size: 12px; line-height: 22px; }
   .tl-three p { font-size: 15px; line-height: 22px; }
@@ -168,10 +160,10 @@
   .tl-axis .df i { font-size: 12px; line-height: 18px; }
   .tl-axis .ls { font-size: 12.5px; line-height: 18px; gap: 6px; margin-top: 5px; }
   .tl-axis .ls em { font-size: 10.5px; line-height: 17px; padding: 0 6px 1px; }
-  .tl-full { margin-right: -16px; }
-  .tl-axis .it > div:nth-child(3) { padding-right: 16px; }
+  .tl-axis { margin-right: -12px; }
+  .tl-axis .it > div:nth-child(3) { padding-right: 12px; }
   /* 폰에서는 한 줄로 밀어 본다 */
-  .tl-axis .fg { grid-column: 3; flex-wrap: nowrap; overflow-x: auto; gap: 10px; padding: 9px 16px 4px 1px; scrollbar-width: none; }
+  .tl-axis .fg { flex-wrap: nowrap; overflow-x: auto; gap: 10px; padding: 9px 12px 4px 1px; scrollbar-width: none; }
   .tl-axis figure { flex: none; width: min(calc(var(--r) * 170px), 250px, var(--w)); max-width: none; }
   .tl-axis figure.tall { width: calc(var(--r) * 240px); }
   .tl-axis figure.small { flex: none; width: min(calc(var(--r) * 120px), 220px); max-width: none; }
