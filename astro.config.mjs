@@ -29,7 +29,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       // public/ 아래 정적 페이지라 Astro 라우트로 안 잡힌다
-      customPages: ['https://sungd.uk/cv/', 'https://sungd.uk/cv/en/', 'https://sungd.uk/kagong/'],
+      customPages: ['https://sungd.uk/kagong/'],
     }),
   ],
   markdown: {
