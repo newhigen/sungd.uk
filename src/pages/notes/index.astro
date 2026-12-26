@@ -6,7 +6,7 @@ const all = (await getCollection('notes')).sort((a, b) => +b.data.pubDate - +a.d
 const fmt = (d: Date) => d.toISOString().slice(2, 10).replaceAll('-', '.');
 ---
 <Shell title="notes" description={`개발하며 남긴 기술 메모 ${all.length}편`} here="notes">
-  <h1 class="sx-sh first">$ ls -t notes/<i># 개발하며 남긴 메모 {all.length}</i></h1>
+  <h1 class="sx-sh"><span>$</span> ls -t <b>notes/</b><i># 개발하며 남긴 메모 {all.length}</i></h1>
   <div class="nt-list">
     {all.map((n) => (
       <a href={`/notes/${n.id}/`}><span class="d">{fmt(n.data.pubDate)}</span><span class="t">{n.data.title}</span><span class="g">{n.data.tags.join(', ')}</span></a>

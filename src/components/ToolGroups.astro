@@ -5,8 +5,8 @@ import { GROUPS } from '../data/toolGroups';
 import '../styles/tool-cards.css';
 
 interface Item { id: string; group: string; status: string; icon: string; pad?: boolean; name: string; line: string; short: string }
-interface Props { tools: Item[]; lang?: 'ko' | 'en'; cols?: 2 | 3 }
-const { tools, lang = 'ko', cols = 3 } = Astro.props;
+interface Props { tools: Item[]; lang?: 'ko' | 'en'; tip?: boolean }   // tip: 설명이 안 보이는 홈에서는 올리면 띄운다
+const { tools, lang = 'ko', tip } = Astro.props;
 const EN: Record<string, string> = { 완료: 'Done', 보류: 'Paused', 종료: 'Retired' };
 const groups = GROUPS.map((g) => {
   const list = tools.filter((t) => t.group === g.id);
@@ -14,11 +14,11 @@ const groups = GROUPS.map((g) => {
 }).filter((g) => g.on.length + g.rest.length);
 ---
 {groups.map((g) => (
-  <section class:list={['tl-gr', { c2: cols === 2 }]}>
+  <section class="tl-gr">
     <div class="tl-gl"><b>{g.name[lang]}</b><span>{g.sub[lang]}</span></div>
     <div class="tl-tg">
       {g.on.map((t) => (
-        <a href={`/tools/${t.id}/`} title={cols === 2 ? t.short : undefined}>
+        <a href={`/tools/${t.id}/`} title={tip ? t.short : undefined}>
           <ToolIcon icon={t.icon} pad={t.pad} />
           <span><b>{t.name}</b><span class="ln">{t.short}</span></span>
         </a>

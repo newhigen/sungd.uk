@@ -23,10 +23,10 @@ const alt = en ? paths.ko : paths.en;
 const activity = en ? ['Activity', '/activity/en/'] : ['활동', '/activity/'];
 
 // ⌘K 찾기가 쓰는 자료
-const names = Object.fromEntries((await getCollection('tools')).map((x) => [x.id, x.data.name]));
+const names = Object.fromEntries((await getCollection('tools')).map((x) => [x.id, en ? x.data.nameEn : x.data.name]));
 const notes = (await getCollection('notes')).sort((a, b) => +b.data.pubDate - +a.data.pubDate);
 const pal = {
-  tools: HOME_TOOLS.map((x) => ({ n: (en && x.name) || names[x.slug], u: `/tools/${x.slug}/` })),
+  tools: HOME_TOOLS.map((x) => ({ n: names[x.slug], u: `/tools/${x.slug}/` })),
   notes: notes.map((n) => ({ n: en ? n.data.titleEn : n.data.title, u: `/notes/${n.id}/` })),
   pages: [en ? ['CV', '/cv/en/'] : ['이력서', '/cv/'], en ? ['About', '/en/about/'] : ['소개', '/about/'], activity],
   en,

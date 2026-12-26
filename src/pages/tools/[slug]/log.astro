@@ -4,7 +4,6 @@ import { getCollection, getEntry, render } from 'astro:content';
 import '../../../legacy/styles/site.css';
 import Shell from '../../../layouts/Shell.astro';
 import ToolIcon from '../../../components/ToolIcon.astro';
-import Toc from '../../../components/ShellToc.astro';
 import '../../../styles/tool.css';
 import '../../../styles/log.css';
 
@@ -19,12 +18,8 @@ export async function getStaticPaths() {
 const { entry, why, making } = Astro.props;
 const slug = entry.id;
 const parts = [];
-if (why) parts.push({ id: 'why', cmd: 'cat why.md', name: '왜 만들었나', tag: why.data.tagline, ...(await render(why)) });
-if (making) parts.push({ id: 'making', cmd: 'git log --all', name: '개발기', tag: making.data.tagline, ...(await render(making)) });
-const toc = parts.flatMap((p) => [
-  { slug: p.id, text: p.name },
-  ...p.headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text, depth: 3 })),
-]);
+if (why) parts.push({ id: 'why', cmd: ['cat', 'why.md'], name: '왜 만들었나', tag: why.data.tagline, ...(await render(why)) });
+if (making) parts.push({ id: 'making', cmd: ['git log', '--all'], name: '개발기', tag: making.data.tagline, ...(await render(making)) });
 ---
 <Shell title={`${entry.data.name} 개발기`} description={making?.data.tagline ?? why?.data.tagline ?? entry.data.line} here="tools">
   <p class="sx-crumb"><a href="/tools/">~/tools</a>/<a href={`/tools/${slug}/`}>{slug}</a>/log</p>
@@ -32,16 +27,13 @@ const toc = parts.flatMap((p) => [
     <ToolIcon icon={entry.data.icon} pad={entry.data.iconPad} />
     <div><h1 class="sx-h1">{entry.data.name} 개발기</h1><div class="tl-meta"><span>만들 때 적은 기록이다</span><a href={`/tools/${slug}/`}>요약 보기</a></div></div>
   </header>
-  <div class="sx-cols">
-    <div class="lg-body">
-      {parts.map((p) => (
-        <section>
-          <h2 class="sx-sh first" id={p.id}>$ {p.cmd}<i># {p.name}</i></h2>
-          <p class="lg-tag">{p.tag}</p>
-          <article class="prose"><p.Content /></article>
-        </section>
-      ))}
-    </div>
-    <Toc head={`${slug}/`} items={toc} />
+  <div class="lg-body">
+    {parts.map((p) => (
+      <section>
+        <h2 class="sx-sh" id={p.id}><span>$</span> {p.cmd[0]} <b>{p.cmd[1]}</b><i># {p.name}</i></h2>
+        <p class="lg-tag">{p.tag}</p>
+        <article class="prose"><p.Content /></article>
+      </section>
+    ))}
   </div>
 </Shell>

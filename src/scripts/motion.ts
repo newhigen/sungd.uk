@@ -7,25 +7,22 @@ const once = (els: Element[], fn: (e: any) => void) => {
 
 // 명령이 쳐지고 결과가 이어 나온다
 function type(h: HTMLElement) {
-  const first = h.firstChild;
-  if (first?.nodeType !== Node.TEXT_NODE) return;
-  const text = first.textContent!.trim();
-  const box = document.createElement('span'), note = h.querySelector('i');
-  box.className = 'fx-type';
-  first.replaceWith(box);
-  if (note) note.style.opacity = '0';
+  // 맨 앞의 `$` 는 두고 명령과 이름을 이어 친다
+  const nodes = [...h.childNodes].filter((c) => c.nodeName !== 'I' && c.nodeName !== 'SPAN').map((c) => (c.firstChild ?? c) as Text), texts = nodes.map((c) => c.data);
+  const keys = texts.flatMap((t, i) => [...t].map((_, k) => () => { nodes[i].data = t.slice(0, k + 1); }));
+  nodes.forEach((c) => { c.data = ''; });
+  h.classList.add('fx-type');
   const out: HTMLElement[] = [];
   for (let e = h.nextElementSibling as HTMLElement | null; e && !e.classList.contains('sx-sh'); e = e.nextElementSibling as HTMLElement | null) {
-    if (e.matches('.tl-axis')) continue;   // 개발 과정은 자라는 선이 드러낸다
+    if (e.matches('.tl-axis, dialog')) continue;   // 개발 과정은 자라는 선이 드러낸다
     out.push(...(e.matches('.tl-three, .tl-day, .tl-big') ? all(':scope > *', e) : [e]));
   }
   const near = out.filter((e) => e.getBoundingClientRect().top < innerHeight * 1.4);
   near.forEach((e) => (e.style.opacity = '0'));
   let n = 0;
   const step = () => {
-    if (n < text.length) { box.textContent = text.slice(0, ++n); setTimeout(step, 26); return; }
-    box.replaceWith(text);
-    if (note) note.style.opacity = '';
+    if (n < keys.length) { keys[n++](); setTimeout(step, 26); return; }
+    h.classList.remove('fx-type');
     near.forEach((e, i) => { e.style.opacity = ''; e.style.animationDelay = `${i * 70}ms`; e.classList.add('fx-print'); });
   };
   setTimeout(step, 120);
