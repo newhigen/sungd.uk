@@ -13,20 +13,29 @@ const months = [...new Set(data?.days.map((x) => x[0].slice(0, 7)))].slice(-12).
   return { m: +ym.slice(5), l, off, n: Math.ceil((l.length + off) / 7), b: of(+ym.slice(0, 4), +ym.slice(5)) };
 });
 const cols = months.reduce((a, m) => a + m.n, 0);
+// GitHub Octicons (mark-github, book)
+const GH = 'M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656c0-.781.281-1.625.75-2.188c-.203-.515-.172-1.609.063-2.062c.625-.078 1.468.25 1.968.703c.594-.187 1.219-.281 1.985-.281c.765 0 1.39.094 1.953.265c.484-.437 1.344-.765 1.969-.687c.218.422.25 1.515.046 2.047c.5.593.766 1.39.766 2.203c0 1.922-1.453 3.375-3.547 3.64c.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03C16 3.61 12.406 0 7.984 0C3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156c-1.031 0-1.64-.562-2.078-1.609c-.172-.422-.36-.672-.719-.719c-.187-.015-.25-.093-.25-.187c0-.188.313-.328.625-.328c.453 0 .844.281 1.25.86c.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656';
+const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324l.004-5.073l-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574M8.755 4.75l-.004 7.322a3.75 3.75 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25';
 const last = data ? Math.max(...data.books.map((b) => b.y)) : 0;
 ---
 {data && (
   <div class="pn">
-    <div class="sec"><h2><i>$</i> git log <b class="hs-p">code/ </b><b>books/</b></h2><a href="https://writing.sungd.uk/books/" target="_blank" rel="noopener noreferrer">all {data.total} →</a></div>
+    <div class="sec"><h2><i>$</i> git log <b>--all</b></h2><span class="hs-l"><a class="hs-gh" href="https://github.com/newhigen" target="_blank" rel="noopener noreferrer">GitHub →</a><a href="https://writing.sungd.uk/books/" target="_blank" rel="noopener noreferrer">books {data.total} →</a></span></div>
     <div class="hs">
-      <div class="hs-pc" style={`--tc:${cols}`} role="img" aria-label={en ? 'Commits and books read over the last twelve months' : '최근 열두 달의 커밋과 읽은 책'}>
-        {months.map((m) => (
-          <div class="hs-mo" style={`--n:${m.n}`}>
-            <span class="hs-c">{m.b.map((b) => <i style={`background:${b.c};height:${(17 + Math.min(b.p, 520) / 520 * 17).toFixed(1)}px`} data-t={b.t} />)}</span>
-            <span class="hs-g">{m.l.map(([d, k], i) => <i class={`k${k}`} style={i ? undefined : `grid-row:${m.off + 1}`} data-t={day(d)} />)}</span>
-            <span class="hs-m">{m.m}</span>
-          </div>
-        ))}
+      <div class="hs-w">
+        <div class="hs-nm" aria-hidden="true">
+          <span class="hs-nb"><svg viewBox="0 0 16 16"><path d={BK} /></svg>books</span>
+          <span><svg viewBox="0 0 16 16"><path d={GH} /></svg>code</span>
+        </div>
+        <div class="hs-pc" style={`--tc:${cols}`} role="img" aria-label={en ? 'Commits and books read over the last twelve months' : '최근 열두 달의 커밋과 읽은 책'}>
+          {months.map((m) => (
+            <div class="hs-mo" style={`--n:${m.n}`}>
+              <span class="hs-c">{m.b.map((b) => <i style={`background:${b.c};height:${(17 + Math.min(b.p, 520) / 520 * 17).toFixed(1)}px`} data-t={b.t} />)}</span>
+              <span class="hs-g">{m.l.map(([d, k], i) => <i class={`k${k}`} style={i ? undefined : `grid-row:${m.off + 1}`} data-t={day(d)} />)}</span>
+              <span class="hs-m">{m.m}</span>
+            </div>
+          ))}
+        </div>
       </div>
       <div class="hs-ph">
         {[last, last - 1, last - 2].map((y) => (
@@ -43,13 +52,23 @@ const last = data ? Math.max(...data.books.map((b) => b.y)) : 0;
   .hs { --k0: #EDF0F5; }
   .hs .k0 { background: var(--k0); } .hs .k1 { background: #ACEEBB; } .hs .k2 { background: #4AC26B; } .hs .k3 { background: #2DA44E; } .hs .k4 { background: #116329; }
   .hs-m, .hs-y { font: 400 11px/16px var(--mono); color: var(--t4); text-align: center; }
+  .hs-l { display: flex; gap: 14px; white-space: nowrap; }
+  .sec .hs-gh { color: #1F883D; }
+  .sec .hs-gh:hover { color: var(--t1); }
+  /* 그림 왼쪽 이름. 책은 책 바닥에, 코드는 잔디 가운데에 맞춘다 */
+  .hs-w { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; }
+  .hs-nm { display: flex; flex-direction: column; }
+  .hs-nm span { display: flex; align-items: center; gap: 6px; font: 500 12px/16px var(--mono); color: var(--t2); }
+  .hs-nm svg { display: block; width: 15px; height: 15px; fill: var(--t1); }
+  .hs-nm .hs-nb { height: 39px; align-items: flex-end; padding-bottom: 3px; }
+  .hs-nm span:last-child { flex: 1; margin-bottom: 21px; }
   /* 칸 크기는 판 폭에서 달 사이(--mg × 11)와 칸 사이(--g)를 뺀 나머지를 나눈 값. 달마다 주 수가 달라도 칸이 같다 */
   .hs-pc { --mg: 9px; --g: 2px; display: flex; gap: var(--mg); container-type: inline-size; }
   .hs-mo { --ce: calc((100cqw - 11 * var(--mg) - (var(--tc) - 12) * var(--g)) / var(--tc)); flex: none; width: calc(var(--n) * var(--ce) + (var(--n) - 1) * var(--g)); transition: opacity .16s; }
   .hs-c { display: flex; align-items: flex-end; justify-content: center; gap: 1px; height: 36px; margin-bottom: 3px; }
   .hs-c i { flex: 1 1 0; max-width: 7px; border-radius: 1.5px; box-shadow: inset 0 0 0 .5px rgba(23, 23, 23, .16); }
-  .hs-g { display: grid; grid: repeat(7, auto) / auto-flow minmax(0, 1fr); gap: var(--g); }
-  .hs-g i { aspect-ratio: 1; border-radius: 2px; }
+  .hs-g { display: grid; grid: repeat(7, var(--ce)) / auto-flow minmax(0, 1fr); gap: var(--g); }
+  .hs-g i { border-radius: 2px; }
   .hs-pc i { position: relative; }
   .hs-pc .hs-m { display: block; margin-top: 5px; }
   .hs-ph { display: none; }
@@ -75,11 +94,13 @@ const last = data ? Math.max(...data.books.map((b) => b.y)) : 0;
   @keyframes hs-fade { from { opacity: 0; } }
 
   @media (max-width: 760px) {
-    .hs-c { display: none; }
-    .hs-pc { --mg: 3.5px; --g: 1px; }
+    .hs-c, .hs-nm .hs-nb { display: none; }
+    .hs-w { grid-template-columns: 29px minmax(0, 1fr) 17px; column-gap: 3px; }
+    .hs-nm span:last-child { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; margin-bottom: 19px; font-size: 10.5px; line-height: 12px; }
+    .hs-pc { --mg: 3px; --g: 1px; }
     .hs-g i { border-radius: 1.2px; }
     .hs-pc .hs-m { margin-top: 3px; font-size: 10px; }
-    .hs-ph { display: grid; margin-top: 16px; grid-template-columns: 29px repeat(12, minmax(0, 1fr)) 17px; gap: 6px 3px; align-items: center; }
+    .hs-ph { display: grid; margin-top: 9px; grid-template-columns: 29px repeat(12, minmax(0, 1fr)) 17px; gap: 6px 3px; align-items: center; }
     .hs-n { height: 28px; border-radius: 5px; background: var(--k0); font: 500 11px/28px var(--mono); text-align: center; color: var(--t2); }
     .hs-n u { text-decoration: none; }
     .hs-n.n1 { background: #DCE6FF; } .hs-n.n2 { background: #B5CAFF; } .hs-n.n3 { background: #86A8FF; color: #171717; } .hs-n.n4 { background: #2860EA; color: #fff; }
