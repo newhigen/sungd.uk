@@ -1,0 +1,144 @@
+name: 생각 비서
+nameEn: Memo Agent
+line: 떠오른 생각을 폰과 워치로 던져 넣으면, 닮은 옛 메모와 이어 돌려준다
+short: 넣은 생각이 돌아온다
+kind: 안드로이드와 워치 앱
+since: '2026. 10'
+status: 사용 중
+group: ai
+icon: /p/memo-agent/icon.svg
+problem:
+  t: 적어 둔 생각을 다시 안 봤다
+  s: 넣어도 돌아오는 게 없었다. 첫 판은 2주 동안 11번 넣고 두 달을 안 썼다.
+did:
+  t: 넣은 생각을 닮은 옛 메모와 이었다
+  s: 글이나 말로 넣으면 PC가 받아써서 분류하고, 닮은 옛 메모를 찾아 붙인다. 어디에 둘지는 묻지 않는다.
+result:
+  t: 아침과 저녁에 한 장씩 돌아온다
+  s: 알림을 누르면 옛 메모와 새 생각이 한 줄에 서고, 그 자리에서 이어 적는다.
+screen:
+  src: /p/memo-agent/now.webp
+  alt: 생각 비서의 줄 화면 시안. 위에 정리 대기, 가운데 옛 메모와 어제 넣은 생각, 아래에 이어 적는 칸
+  shape: phone
+  caption: 화면 시안에 예시 메모를 넣었다
+  pins:
+    - { y: 17, t: 정리할 것은 맨 위에, s: 하루 몇 장씩 골라 비운다 }
+    - { y: 35, t: 닮은 옛 메모, s: 넣을 때 한 번 찾아 둔다 }
+    - { y: 56, t: 어제 넣은 생각, s: 말로 넣었으면 받아쓴 글과 요지가 같이 있다 }
+    - { y: 73, t: 오늘 이어 적는 칸, s: 여기 적으면 그 옛 메모에 이어진다 }
+    - { y: 91, t: 넣기와 녹음은 늘 오른쪽 아래 }
+day:
+  - when: 걷다가 떠올랐을 때
+    t: 시계 단추를 누르고 말한다
+    s: 폰이 녹음을 받아 올리고 PC가 글로 옮긴다
+    img: /p/memo-agent/log/day-watch.webp
+    fit: true
+  - when: 다음 날 아침
+    time: 07:00
+    t: 어제 생각이 옛 메모와 같이 온다
+    s: 넣은 게 없는 날엔 옛 메모 한 편이 온다
+    notice: { app: 생각 비서, time: '07:00', title: 어제 생각과 이어진 옛 메모, line: '「창가 자리가 먼저 차는 이유」 ↔ 「오래 앉게 되는 의자는 등 뒤가 막혀 있다」' }
+  - when: 저녁
+    time: 18:30
+    t: 정리할 것을 몇 장 고른다
+    s: 다듬기, 합치기, 그냥 둠 가운데 하나
+    img: /p/memo-agent/log/day-evening.webp
+dayNote: 메모는 모두 예시다.
+span: 10월에 만들고, 12월에 다시 쓰게 고쳤다. 화면은 그때 그린 시안에 예시 메모를 넣은 것이다
+log:
+  - d: 10/10
+    t: 넣는 곳은 하나
+    minus: 앞으로 쌓이는 메모를 정리해 주는 것이 없었다
+    plus: 폰과 워치에서 넣으면 컴퓨터가 받아써서 분류한다
+    shots:
+      - { src: /p/memo-agent/log/first.webp, label: 다시 그린 첫 화면 }
+      - { src: /p/memo-agent/log/icon-1010.webp, label: 첫 아이콘, size: icon }
+  - d: 10/10
+    t: 깃털 펜 아이콘
+    minus: 말풍선 그림이 투박했다
+    plus: 후보 열여섯을 견줘 깃털 펜을 골랐다
+    lesson: 마이크를 그리면 모르는 사람은 녹음기로 읽는다
+    shots:
+      - { src: /p/memo-agent/log/icon-1010b.webp, label: 깃털 펜, size: icon }
+  - d: 10/10
+    t: 넣는 걸음 줄이기
+    minus: 앱을 열어야 넣을 수 있었다
+    plus: 시계 단추로 바로 녹음하고, 폰은 말하는 대로 적는다
+    lesson: 확인 창이 다음 녹음까지 떠 있으면 확인이 없는 것과 같다
+    shots:
+      - { src: /p/memo-agent/log/watch.webp, label: 시계 단추와 녹음 }
+      - { src: /p/memo-agent/log/talk.webp, label: 말하는 대로 적는 폰 }
+  - d: 10/10
+    t: 토요일 한 주 묶음
+    plus: 한 주 동안 넣은 것을 한 장씩 고르게 했다
+    shots:
+      - { src: /p/memo-agent/log/week.webp, label: 이번 주 탭 }
+  - d: 12/25
+    t: 두 달을 안 썼다
+    minus: 묶음이 10월에 넣은 13장을 매주 다시 내밀었다
+    plus: 안 쓴 까닭마다 시안을 그려 「넣은 게 돌아오게」를 골랐다
+    lesson: 넣어도 돌아오는 게 없으면 안 쓰게 된다
+    shots:
+      - { src: /p/memo-agent/log/backlog.webp, label: 밀린 13장 }
+      - { src: /p/memo-agent/log/revive-ideas.webp, label: 고치는 방향 셋 }
+  - d: 12/25
+    t: 깃털과 쪽지
+    minus: 어두운 판의 깃털은 무슨 앱인지 안 읽혔다
+    plus: 깃털에 쪽지를 붙이고 색을 입혔다
+    shots:
+      - { src: /p/memo-agent/log/icon-ideas.webp, label: 고르던 시안 여섯 }
+      - { src: /p/memo-agent/log/icon-1225.webp, label: 깃털과 쪽지, size: icon }
+  - d: 12/25
+    t: 돌아온 생각
+    minus: 넣은 메모는 메모함으로 가고 끝이었다
+    plus: 닮은 옛 메모와 이어 아침과 저녁에 알림으로 보낸다
+    shots:
+      - { src: /p/memo-agent/log/notify.webp, label: 아침 알림 }
+      - { src: /p/memo-agent/log/side-ideas.webp, label: 나란히 보는 시안 넷 }
+      - { src: /p/memo-agent/log/side.webp, label: 고른 시간줄 }
+  - d: 12/25
+    t: 밀린 것은 묻지 않기
+    minus: 안 고른 카드가 매주 그대로 다시 왔다
+    plus: 두 번 묻고도 안 고른 것은 묶음에서 뺐다
+    shots:
+      - { src: /p/memo-agent/log/none.webp, label: 물을 게 없는 주 }
+  - d: 12/25
+    t: 맥에서 Windows PC로
+    minus: 메모와 정리 기록이 맥에만 있었다
+    plus: 받아쓰기와 분류를 집 PC로 옮겼다
+    shots:
+      - { src: /p/memo-agent/log/flow.webp, label: 넣고 돌아오는 길 }
+  - d: 12/25
+    t: 하루 몇 장씩
+    minus: 토요일에 한 번에 다 고르는 탭은 잘 안 열렸다
+    plus: 저녁 알림에서 정리 대기를 한 장씩 비우게 했다
+    lesson: 카드를 밀어 넘기면 잘못 밀린다. 단추로만 고른다
+    shots:
+      - { src: /p/memo-agent/log/evening.webp, label: 저녁 알림 }
+      - { src: /p/memo-agent/log/pick.webp, label: 밀어 넘기던 시안 }
+      - { src: /p/memo-agent/log/saturday.webp, label: 토요일은 셋만 }
+  - d: 12/25
+    t: 첫 화면은 빈 칸 하나
+    minus: 넣기, 넣은 것, 이번 주가 탭 셋으로 갈려 있었다
+    plus: 열면 빈 칸과 키보드만 뜨고, 나머지는 줄 화면에 모았다
+    shots:
+      - { src: /p/memo-agent/log/tabs.webp, label: 탭이 셋이던 때 }
+      - { src: /p/memo-agent/log/plan-ideas.webp, label: 앱 구성 시안 넷 }
+      - { src: /p/memo-agent/log/open.webp, label: 빈 칸 하나 }
+      - { src: /p/memo-agent/now.webp, label: 줄 화면 }
+  - d: 12/26
+    t: 앱을 안 열고 넣기
+    minus: 앱을 열고 화면을 찾는 단계가 넣기를 미루게 했다
+    plus: 홈 위젯, 녹음 알림, 워치 타일에서 바로 넣는다
+    lesson: 갤럭시 잠금화면에는 다른 앱의 위젯을 못 놓는다
+    shots:
+      - { src: /p/memo-agent/log/widget.webp, label: 홈 위젯 }
+      - { src: /p/memo-agent/log/widget-write.webp, label: 위젯에서 적기 }
+      - { src: /p/memo-agent/log/lock.webp, label: 잠금화면 시안 }
+  - d: 12/26
+    t: 공유하고 한 줄
+    minus: 공유로 넣은 링크는 왜 남겼는지가 안 남았다
+    plus: 공유하면 한 줄 칸이 뜨고, 탭 여러 개도 한 메모로 넣는다
+    shots:
+      - { src: /p/memo-agent/log/share-ideas.webp, label: 공유 시안 넷 }
+      - { src: /p/memo-agent/log/share.webp, label: 고른 한 줄 칸 }
