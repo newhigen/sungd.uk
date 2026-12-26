@@ -18,7 +18,7 @@ const groups = GROUPS.map((g) => {
     <div class="tl-gl"><b>{g.name[lang]}</b><span>{g.sub[lang]}</span></div>
     <div class="tl-tg">
       {g.on.map((t) => (
-        <a href={`/tools/${t.id}/`}>
+        <a href={`/tools/${t.id}/`} title={cols === 2 ? t.short : undefined}>
           <ToolIcon icon={t.icon} pad={t.pad} />
           <span><b>{t.name}</b><span class="ln">{t.short}</span></span>
         </a>
