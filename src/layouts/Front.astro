@@ -27,7 +27,7 @@ const names = Object.fromEntries((await getCollection('tools')).map((x) => [x.id
 const notes = (await getCollection('notes')).sort((a, b) => +b.data.pubDate - +a.data.pubDate);
 const pal = {
   tools: HOME_TOOLS.map((x) => ({ n: (en && x.name) || names[x.slug], u: `/tools/${x.slug}/` })),
-  notes: notes.map((n) => ({ n: n.data.title, u: `/notes/${n.id}/` })),
+  notes: notes.map((n) => ({ n: en ? n.data.titleEn : n.data.title, u: `/notes/${n.id}/` })),
   pages: [en ? ['CV', '/cv/en/'] : ['이력서', '/cv/'], en ? ['About', '/en/about/'] : ['소개', '/about/'], activity],
   en,
 };

@@ -1,5 +1,6 @@
 ---
 title: MongoDB의 Data Versioning
+titleEn: Data Versioning in MongoDB
 pubDate: 2025-11-26
 tags:
   - 개발

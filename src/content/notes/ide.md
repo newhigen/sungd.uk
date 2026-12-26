@@ -1,5 +1,6 @@
 ---
 title: IDE
+titleEn: IDE
 pubDate: 2025-11-29
 tags:
   - 개발

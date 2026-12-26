@@ -1,5 +1,6 @@
 ---
 title: GitHub 개인 프로젝트 기본 설정
+titleEn: GitHub Setup for Side Projects
 pubDate: 2025-11-29
 tags:
   - 개발

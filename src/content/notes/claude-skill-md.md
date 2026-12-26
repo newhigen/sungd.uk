@@ -1,5 +1,6 @@
 ---
 title: SKILL.md
+titleEn: SKILL.md
 pubDate: 2026-03-25
 tags:
   - Claude

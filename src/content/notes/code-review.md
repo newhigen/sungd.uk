@@ -1,5 +1,6 @@
 ---
 title: 효과적인 코드 리뷰란
+titleEn: What Makes a Good Code Review
 pubDate: 2025-11-30
 tags:
   - 개발

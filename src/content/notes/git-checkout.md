@@ -1,5 +1,6 @@
 ---
 title: git checkout <branch> -- <path>
+titleEn: git checkout <branch> -- <path>
 pubDate: 2025-11-25
 tags:
   - 개발

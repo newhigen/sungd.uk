@@ -50,7 +50,7 @@ const long = (dir: string) => defineCollection({
 
 const notes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
-  schema: z.object({ title: z.string(), pubDate: z.coerce.date(), tags: z.array(z.string()).default([]) }),
+  schema: z.object({ title: z.string(), titleEn: z.string(), pubDate: z.coerce.date(), tags: z.array(z.string()).default([]) }),
 });
 
 export const collections = { tools, making: long('making'), why: long('why'), notes };

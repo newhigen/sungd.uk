@@ -1,5 +1,6 @@
 ---
 title: 2026 엔지니어링 Conference
+titleEn: 2026 Engineering Conferences
 pubDate: 2026-03-28
 tags:
   - 개발

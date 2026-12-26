@@ -1,5 +1,6 @@
 ---
 title: Claude Code 사용 팁
+titleEn: Claude Code Tips
 pubDate: 2026-03-29
 tags:
   - Claude

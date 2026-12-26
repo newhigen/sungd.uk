@@ -1,5 +1,6 @@
 ---
 title: 2027 엔지니어링 Conference
+titleEn: 2027 Engineering Conferences
 pubDate: 2026-12-10
 tags:
   - 개발
