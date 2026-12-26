@@ -16,7 +16,7 @@ const tools = defineCollection({
     until: z.string().optional(),           // 끝난 도구만
     status: z.enum(['사용 중', '완료', '보류', '종료']),
     ended: z.string().optional(),           // 보류하거나 그만 쓰는 까닭 한 줄
-    group: z.enum(['session', 'ai', 'sound', 'day', 'health', 'reading', 'money', 'career']),
+    group: z.enum(['session', 'ai', 'sound', 'day', 'health', 'device', 'reading', 'money', 'career']),
     icon: z.string(),                       // 이모지, 또는 public 안 그림 경로
     iconPad: z.boolean().default(false),    // 흰 여백이 든 앱 아이콘
     link: z.strictObject({ href: z.string(), label: z.string() }).optional(),
