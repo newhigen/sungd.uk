@@ -8,10 +8,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: #fff; color: var(--t1); font-family: var(--sans); line-height: 1.6; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
-.sx-w { max-width: 1048px; margin: 0 auto; padding: 0 24px; }
-
-.sx-foot { display: flex; justify-content: flex-end; gap: 14px; margin-top: 80px; padding: 24px 0 48px; color: var(--t4); font-size: 12px; font-weight: 500; }
-.sx-foot a:hover { color: var(--t1); }
+.sx-w { max-width: 1048px; margin: 0 auto; padding: 0 24px 48px; }
 
 .sx-pal { position: fixed; inset: 0; background: rgba(10, 12, 16, .35); display: none; align-items: flex-start; justify-content: center; padding-top: 14vh; z-index: 99; }
 .sx-pal.on { display: flex; }
@@ -39,12 +36,11 @@ a { color: inherit; text-decoration: none; }
 .sx-toc a.on { color: var(--t1); font-weight: 600; }
 
 @media (max-width: 760px) {
-  .sx-w { padding: 0 18px; --nv-x: 0; }
+  .sx-w { padding: 0 18px 32px; --nv-x: 0; }
   .sx-crumb { font-size: 11.5px; margin-top: 10px; }
   .sx-sh { font-size: 11.5px; margin: 34px 0 6px; }
   .sx-sh i { font-size: 12px; }
   .sx-h1 { font-size: 24px; }
   .sx-cols { display: block; }
   .sx-toc { display: none; }
-  .sx-foot { margin-top: 44px; font-size: 11.5px; }
 }

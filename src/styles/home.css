@@ -9,7 +9,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: var(--bg); color: var(--t1); font-family: var(--sans); line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
-.w { max-width: 808px; margin: 0 auto; padding: 0 24px; }
+.w { max-width: 808px; margin: 0 auto; padding: 0 24px 28px; }
 
 .hero { display: grid; grid-template-columns: 1fr 357px; gap: 36px; align-items: start; margin-top: 8px; padding: 30px 28px; background: #fff; border-radius: 22px; }
 .hero h1 { font-size: 32px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
@@ -98,9 +98,6 @@ a.mini:hover span:last-child { text-decoration: underline; text-underline-offset
 .pn .tl-tg b { font-size: 13px; font-weight: 500; line-height: 1; color: var(--t2); }
 .pn .tl-tg .sx-ic { width: 22px; height: 22px; font-size: 12px; background: none; }
 
-footer { display: flex; justify-content: flex-end; gap: 14px; align-items: baseline; margin-top: 56px; padding: 24px 0 48px; color: var(--t4); font-size: 12px; font-weight: 500; }
-footer a:hover { color: var(--t1); }
-
 .pal { position: fixed; inset: 0; background: rgba(10, 12, 16, .35); display: none; align-items: flex-start; justify-content: center; padding-top: 14vh; z-index: 9; }
 .pal.on { display: flex; }
 .pal > div { width: min(560px, 92vw); background: #fff; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .25); overflow: hidden; }
@@ -127,9 +124,9 @@ a, button { transition: color .15s, background-color .15s, transform .2s cubic-b
 .hm-cur::after { content: ""; display: inline-block; width: .5em; height: 1em; margin-left: 3px; vertical-align: -.14em; background: currentColor; }
 
 @media (max-width: 760px) {
-  .w { padding: 0 10px; }
+  .w { padding: 0 10px 16px; }
   .dt, .mini .dt { font-size: 11.5px; }
-  /* 로그는 첫 화면에서 빼 맨 아래(footer 위)로 보낸다 */
+  /* 로그는 첫 화면에서 빼 맨 아래로 보낸다 */
   .w { display: flex; flex-direction: column; }
   .hero { display: contents; }
   .hero > div:first-child { position: relative; margin-top: 4px; }
@@ -156,7 +153,6 @@ a, button { transition: color .15s, background-color .15s, transform .2s cubic-b
   .log .lh + .lr { padding-top: 0; margin-top: -4px; }
   .log .lr:has(+ .l2) { padding-bottom: 6px; }
   .log .l2 { display: none; }
-  footer { order: 2; margin-top: 20px; font-size: 11.5px; }
   .sec { margin-bottom: 16px; }
   /* 폰은 갈래마다 셋까지 */
   .sec:has(+ .tl-gr) { margin-bottom: 12px; }
