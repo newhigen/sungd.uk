@@ -11,12 +11,14 @@ const show = (l: HTMLElement[], gap: number) => l.forEach((e, i) => {
 });
 
 function type(e: HTMLElement, ms: number, done: () => void) {
-  const node = e.lastChild as Text, text = node.data;
+  // 맨 앞의 `$` 는 두고 나머지 글자만 친다. 명령과 이름은 굵기가 달라 마디가 나뉜다
+  const nodes = [...e.childNodes].filter((c) => c.nodeName !== 'I').map((c) => (c.firstChild ?? c) as Text), texts = nodes.map((c) => c.data);
+  const keys = texts.flatMap((t, i) => [...t].map((_, k) => () => { nodes[i].data = t.slice(0, k + 1); }));
   let n = 0;
-  node.data = '';
+  nodes.forEach((c) => { c.data = ''; });
   e.classList.add('hm-cur');
   const step = () => {
-    if (n < text.length) { node.data = text.slice(0, ++n); setTimeout(step, ms); return; }
+    if (n < keys.length) { keys[n++](); setTimeout(step, ms); return; }
     setTimeout(() => { e.classList.remove('hm-cur'); done(); }, 140);
   };
   setTimeout(step, ms);
