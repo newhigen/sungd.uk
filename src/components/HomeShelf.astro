@@ -115,6 +115,12 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
     .hs-mo:nth-last-child(-n + 2)::after, .hs-mo:nth-last-child(-n + 2) i:hover::after { left: auto; right: 0; transform: none; }
   }
 
+  /* 말풍선은 살짝 올라오며 뜬다 */
+  @media (prefers-reduced-motion: no-preference) {
+    .hs-c i:hover::after, .hs-mo:has(.hs-g:hover)::after, .hs-tap .hs-pop { animation: hs-tip .16s ease-out; }
+    @keyframes hs-tip { from { opacity: 0; translate: 0 4px; } }
+  }
+
   /* 폰에서 누른 달의 책 목록 */
   .hs-pop { display: none; position: absolute; bottom: calc(100% + 4px); z-index: 3; width: max-content; max-width: min(270px, 100%); padding: 8px 11px 9px; border-radius: 9px; background: var(--t1); color: #fff; font: 12px/1.45 var(--sans); }
   .hs-tap .hs-pop { display: block; }
@@ -125,7 +131,7 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
   .hs-tap .on .hs-m { color: var(--t1); font-weight: 600; }
   .hs-tap .hs-pc :is(i, .hs-mo)::after { display: none; }
 
-  /* 한 주씩 켜진다. 빈 칸이 먼저 보이고(hs-wait) 색이 들어오며 그달 책이 꽂힌다(hs-go). --x, --y, --j 는 home-motion.ts */
+  /* 한 주씩 켜진다. 빈 칸이 먼저 보이고(hs-wait) 색이 들어오며 그달 책이 꽂힌다(hs-go). --x, --y, --j 는 front-motion.ts */
   .hs-wait .hs-g i { background: var(--k0); }
   .hs-wait .hs-c i { opacity: 0; }
   .hs-go .hs-g i { animation: hs-lit .5s both calc(var(--x) * 15ms + var(--y) * 12ms); }

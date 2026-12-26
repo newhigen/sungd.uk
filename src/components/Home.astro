@@ -29,12 +29,6 @@ const t = {
   ogTitle={en ? 'Sungduk Cho — AI Engineer' : '조성덕 — AI Engineer'} ogDescription={t.intro}>
   <Fragment slot="head">
     <ToolMotion />
-    <script is:inline>
-      // 뒤로 왔거나 도구 글에서 오면 카드가 이어져야 하니 움직임을 켜지 않는다
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward'
-        && !document.referrer.startsWith(location.origin + '/tools/')) document.documentElement.classList.add('hm-hold');
-    </script>
-    <script>import '../scripts/home-motion.ts';</script>
   </Fragment>
     <section class="hero">
       <div>

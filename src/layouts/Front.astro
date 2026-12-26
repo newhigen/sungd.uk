@@ -73,6 +73,18 @@ const pal = {
     gtag('config', ga);
     gtag('config', 'GT-KT4BFVVJ');
   </script>
+  <script is:inline define:vars={{ home: !here }}>
+    // 움직임을 켤지 정한다. 뒤로 왔으면 끈다. 홈은 처음 한 번과 새로 고칠 때만 켜고, 도구 글에서 왔으면 카드가 이어지게 끈다
+    (() => {
+      const how = performance.getEntriesByType('navigation')[0]?.type;
+      let again = false;
+      try { again = home && sessionStorage.hm; if (home) sessionStorage.hm = 1; } catch (e) {}
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || how === 'back_forward') return;
+      if (home && ((again && how !== 'reload') || document.referrer.startsWith(location.origin + '/tools/'))) return;
+      document.documentElement.classList.add('hm-hold');
+    })();
+  </script>
+  <script>import '../scripts/front-motion.ts';</script>
   <slot name="head" />
 </head>
 <body>
