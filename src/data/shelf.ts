@@ -1,7 +1,7 @@
 // 홈 맨 아래 「커밋 잔디와 읽은 책」. 빌드 때 GitHub 공개 페이지와 writing 저장소의 독서 기록을 읽는다.
 // 못 읽으면 지난 배포가 남긴 /shelf.json 을 쓴다.
 export interface Book { t: string; y: number; m: number; p: number; c: string }
-export interface Shelf { total: number; books: Book[]; days: [string, number][] }
+export interface Shelf { total: number; books: Book[]; days: [string, number, number?][] }   // 날짜, 진하기, 컨트리뷰션 수
 
 const get = async (url: string) => {
   const r = await fetch(url);
@@ -23,7 +23,9 @@ async function books() {
 
 async function days() {
   const html = await get('https://github.com/users/newhigen/contributions');
-  const l = [...html.matchAll(/data-date="(\d{4}-\d\d-\d\d)"[^>]*?data-level="(\d)"/g)].map((x): [string, number] => [x[1], +x[2]]);
+  // 개수는 칸마다 딸린 말풍선에만 있다. 「326 contributions on December 12th.」, 없는 날은 No
+  const count = Object.fromEntries([...html.matchAll(/<tool-tip[^>]*? for="([^"]+)"[^>]*>\s*([\d,]+|No) contribution/g)].map((x) => [x[1], +x[2].replace(',', '') || 0]));
+  const l = [...html.matchAll(/data-date="(\d{4}-\d\d-\d\d)" id="([^"]+)" data-level="(\d)"/g)].map((x): [string, number, number?] => [x[1], +x[3], count[x[2]]]);
   if (l.length < 300) throw new Error('커밋 잔디를 못 읽었다');
   return l.sort((a, b) => (a[0] < b[0] ? -1 : 1));
 }
