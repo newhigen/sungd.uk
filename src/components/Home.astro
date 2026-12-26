@@ -142,8 +142,9 @@ const pal = {
     .pn { background: #fff; border-radius: 22px; padding: 26px 28px; margin-top: 14px; }
     .pn > :last-child { padding-bottom: 0; }
     .sec { display: flex; justify-content: space-between; align-items: center; margin: 0 0 22px; }
-    .sec + .row, .sec + .mini, .sec + .tl-gr { padding-top: 0; }
-    .sec + .row, .sec + .mini { margin-top: -5px; }
+    .sec + .mini, .sec + .tl-gr { padding-top: 0; }
+    .sec + .mini { margin-top: -5px; }
+    .sec + .row { margin-top: -2px; }
     /* 절 제목은 기호를 강조색, 명령을 옅게, 이름을 굵게 */
     .sec h2 { font: 400 13px/28px var(--mono); height: 28px; color: var(--t4); }
     .sec h2 i { font-style: normal; color: var(--ac); }
@@ -154,11 +155,23 @@ const pal = {
 
     .dt { font: 400 12px/24px var(--mono); color: var(--t4); letter-spacing: .04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .lg { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -2px; margin-right: 5px; object-fit: contain; }
-    .row { display: grid; grid-template-columns: 137px 1fr; gap: 20px; padding: 12px 0; align-items: baseline; }
-    .row .dt { font-size: 11px; line-height: 20px; }
-    .row .du { display: block; font: 600 14px/22px var(--sans); letter-spacing: 0; color: var(--t1); }
-    .ti { font-size: 16px; font-weight: 650; line-height: 1.42; }
-    .og { font-size: 14px; font-weight: 500; line-height: 1.55; color: var(--t2); }
+    /* 경력은 로고로 잇는 시간줄. 오른쪽 끝 윗줄에 개월, 아랫줄에 연도. 지금 회사는 로고 대신 파란 점 */
+    .row { display: flex; gap: 16px; align-items: baseline; }
+    .rl { flex: none; width: 32px; align-self: stretch; margin-top: -4px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .nd { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; }
+    .nd img { width: 18px; height: 18px; object-fit: contain; border-radius: 4px; display: block; }
+    .nd.cu { background: #DFE8FF; }
+    .nd.cu i { width: 9px; height: 9px; border-radius: 50%; background: var(--ac); }
+    .row:not(:last-child) .rl::after { content: ""; flex: 1; width: 2px; border-radius: 2px; background: var(--bg2); margin-bottom: 8px; }
+    .mn { flex: 1; min-width: 0; padding-bottom: 24px; }
+    .row:last-child .mn { padding-bottom: 0; }
+    .tp { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; height: 24px; }
+    .ti { font-size: 16px; line-height: 24px; min-width: 0; }
+    .ti b { font-weight: 650; }
+    .og { font-size: 14px; font-weight: 500; color: var(--t3); margin-left: 9px; }
+    .wh { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 8px; height: 24px; }
+    .wh .dt { font-size: 11.5px; line-height: 20px; letter-spacing: .02em; }
+    .du { font: 600 13px/20px var(--sans); color: var(--t1); white-space: nowrap; }
     .ds { font-size: 14px; color: var(--t3); line-height: 1.67; margin-top: 4px; }
 
 
@@ -249,11 +262,17 @@ const pal = {
       .pn .tl-tg .sx-ic { width: 20px; height: 20px; font-size: 11px; }
       .sec + .mini.ed { margin-top: -2px; }
       .sec h2, .log .lh span { font: 400 12.5px/26px var(--mono); height: 26px; }
-      .row { grid-template-columns: 1fr; gap: 2px; padding: 9px 0; }
-      .row .du { display: inline; font-size: 13px; margin-right: 9px; }
-      .ti { font-size: 15px; }
-      .og { font-size: 13px; }
-      .ds { font-size: 13px; line-height: 1.62; margin-top: 2px; }
+      .row { gap: 12px; }
+      .mn { padding-bottom: 20px; }
+      .tp, .wh { height: auto; }
+      .tp { gap: 12px; }
+      .wh { gap: 3px; }
+      .wh .dt { font-size: 11px; }
+      .du { font-size: 12.5px; }
+      .ti { font-size: 15px; line-height: 22px; }
+      .ti b { display: block; }
+      .og { font-size: 13px; line-height: 20px; margin-left: 0; }
+      .ds { font-size: 13px; line-height: 1.62; }
       .two { grid-template-columns: 1fr; gap: 0; }
       .mini { grid-template-columns: 72px 1fr; padding: 6px 0; font-size: 13px; }
       a.mini { padding: 4px 0; }
@@ -310,10 +329,12 @@ const pal = {
       <div class="sec"><h2><i>$</i> cat <b>experience</b></h2><a href={t.cv}>cv →</a></div>
       {EXPERIENCE.map((x) => (
         <div class="row">
-          <span class="dt">{x.duration && <span class="du">{L(x.duration)}</span>}{x.from} – {x.to ?? <span class="now">{en ? 'Present' : '현재'}</span>}</span>
-          <div>
-            <div class="ti">{x.role}</div>
-            <div class="og">{x.logo && <img class="lg" src={`/orgs/${x.logo}.png`} alt={x.logo === 'korea' ? (en ? 'Korea University' : '고려대학교') : ''} />}{L(x.org)}</div>
+          <div class="rl"><span class:list={['nd', { cu: !x.logo }]}>{x.logo ? <img src={`/orgs/${x.logo}.png`} alt={x.logo === 'korea' ? (en ? 'Korea University' : '고려대학교') : ''} /> : <i></i>}</span></div>
+          <div class="mn">
+            <div class="tp">
+              <div class="ti"><b>{x.role}</b><span class="og">{L(x.org)}</span></div>
+              <div class="wh">{x.duration && <span class="du">{L(x.duration)}</span>}<span class="dt">{x.from} – {x.to ?? <span class="now">{en ? 'Present' : '현재'}</span>}</span></div>
+            </div>
             <div class="ds">{L(x.line)}</div>
           </div>
         </div>
