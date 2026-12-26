@@ -1,4 +1,4 @@
-// 홈 첫 화면 오른쪽 「최근 한 일」. 빌드 때 공개 저장소마다 가장 최근 커밋 하나를 읽는다(배포는 매일 아침 다시 돈다).
+// 홈 첫 화면 오른쪽 「최근 한 일」. 빌드 때 공개 저장소마다 최근 커밋 둘을 읽는다(배포는 매일 아침 다시 돈다).
 // 못 읽으면 FALLBACK 을 쓴다.
 const REPOS: [string, string][] = [
   ['sungd.uk', 'sungd.uk'], ['ai.sungd.uk', 'ai'], ['writing.sungd.uk', 'writing'],
@@ -6,7 +6,7 @@ const REPOS: [string, string][] = [
 // 새로 생긴 것(feat)과 접두어 없는 커밋만 보인다. 의존성, 검사, 고침 같은 안쪽 일은 뺀다
 const KEEP = (m: string) => /^feat(\(.+?\))?!?:/.test(m) || (!/^\w+(\(.+?\))?!?:/.test(m) && !/^Merge /.test(m));
 
-export interface Entry { date: string; title: string; site: string; url: string }
+export interface Entry { date: string; title: string; site: string; url: string; second?: boolean }
 
 const FALLBACK: Entry[] = [
   { date: '12-25', title: '소식 자동 판단 비용을 절반으로 줄인다', site: 'ai', url: 'https://ai.sungd.uk/' },
@@ -36,9 +36,7 @@ export async function recent(): Promise<Entry[]> {
   }));
   if (!all.length) return FALLBACK;
   const seen = new Set<string>();
-  const sites = new Set<string>();
-  return all.sort((a, b) => b.t - a.t)
-    .filter((e) => !seen.has(e.title) && seen.add(e.title))
-    .filter((e) => !sites.has(e.site) && sites.add(e.site))
-    .map(({ t, ...e }) => e);
+  const news = all.sort((a, b) => b.t - a.t).filter((e) => !seen.has(e.title) && seen.add(e.title));
+  return [...new Set(news.map((e) => e.site))]
+    .flatMap((s) => news.filter((e) => e.site === s).slice(0, 2).map(({ t, ...e }, i) => ({ ...e, second: i > 0 })));
 }

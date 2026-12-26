@@ -24,6 +24,19 @@ function type(e: HTMLElement, ms: number, done: () => void) {
   setTimeout(step, ms);
 }
 
+// 커밋 잔디는 빈 칸을 먼저 보이고, 명령이 쳐지면 왼쪽부터 켠다
+function dim(e: HTMLElement) {
+  let x = 0;
+  e.querySelectorAll<HTMLElement>('.hs-mo').forEach((m) => {
+    const days = m.querySelectorAll<HTMLElement>('.hs-g i'), off = parseInt(days[0].style.gridRow) - 1;
+    days.forEach((d, i) => { d.style.setProperty('--x', `${x + Math.floor((i + off) / 7)}`); d.style.setProperty('--y', `${(i + off) % 7}`); });
+    m.querySelectorAll<HTMLElement>('.hs-c i').forEach((b, j) => { b.style.setProperty('--x', `${x}`); b.style.setProperty('--j', `${j}`); });
+    x += Math.ceil((days.length + off) / 7);
+  });
+  e.querySelectorAll<HTMLElement>('.hs-n').forEach((c, i) => { c.style.setProperty('--x', `${(i % 12) * 3}`); c.style.setProperty('--y', `${Math.floor(i / 12) * 2}`); });
+  e.classList.add('hs-wait');
+}
+
 if (root.classList.contains('hm-hold')) {
   const [name, ...rest] = all('.hero > div:first-child > *');
   hide(rest);
@@ -33,17 +46,21 @@ if (root.classList.contains('hm-hold')) {
   const heads = all(matchMedia('(max-width: 760px)').matches ? '.sec h2, .log .lh span' : '.sec h2');
   const out = new Map(heads.map((h) => {
     const bar = h.parentElement!;
-    return [h as Element, [...bar.parentElement!.children, ...bar.children].filter((e) => e !== bar && e !== h) as HTMLElement[]];
+    return [h as Element, [...bar.parentElement!.children, ...bar.children].filter((e) => e !== bar && e !== h && !e.matches('.hs')) as HTMLElement[]];
   }));
   hide(heads);
   out.forEach(hide);
+  all('.hs').forEach(dim);
   const seen = new IntersectionObserver((es) => es.forEach(({ isIntersecting, target }) => {
     if (!isIntersecting) return;
     seen.unobserve(target);
     target.classList.remove('hm-hid');
-    type(target as HTMLElement, 30, () => show(out.get(target)!, 60));
+    type(target as HTMLElement, 30, () => {
+      show(out.get(target)!, 60);
+      target.closest('.pn')?.querySelector('.hs')?.classList.replace('hs-wait', 'hs-go');
+    });
   }), { rootMargin: '0px 0px -8% 0px' });
   setTimeout(() => heads.forEach((h) => seen.observe(h)), 500);
-  addEventListener('beforeprint', () => all('.hm-hid').forEach((e) => e.classList.remove('hm-hid')));
+  addEventListener('beforeprint', () => all('.hm-hid, .hs-wait').forEach((e) => e.classList.remove('hm-hid', 'hs-wait')));
   root.classList.remove('hm-hold');
 }
