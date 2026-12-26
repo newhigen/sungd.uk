@@ -38,5 +38,15 @@ async function load(): Promise<Shelf | null> {
     return null;
   }
 }
+// 소개 페이지의 표지. 가장 최근에 읽은 책부터. 표지 주소를 못 읽으면 빈 목록이다
+export async function covers(n: number) {
+  const s = await shelf();
+  try {
+    const url: Record<string, string> = JSON.parse(await get(`${RAW}book-covers.json`));
+    return (s?.books ?? []).toReversed().filter((b) => url[b.t]).slice(0, n).map((b) => ({ t: b.t, src: url[b.t].replace('/cover500/', '/cover200/') }));
+  } catch {
+    return [];
+  }
+}
 let once: Promise<Shelf | null> | undefined;
 export const shelf = () => (once ??= load());

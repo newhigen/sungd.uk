@@ -1,5 +1,5 @@
 ---
-// 홈(/)과 이력서(/cv/)가 같이 쓰는 틀. 위 메뉴, ⌘K 찾기, 아래 줄, 글꼴과 색. 한국어와 영문이 같이 쓴다.
+// 홈(/), 소개(/about/), 이력서(/cv/), 활동(/activity/)이 같이 쓰는 틀. 위 메뉴, ⌘K 찾기, 아래 줄, 글꼴과 색. 한국어와 영문이 같이 쓴다.
 import { getCollection } from 'astro:content';
 import { HOME_TOOLS } from '../data/home';
 import Nav from '../components/Nav.astro';
@@ -8,7 +8,7 @@ import '../styles/home.css';
 interface Props {
   lang: string;
   paths: { ko: string; en: string };   // 이 화면의 한국어와 영문 주소
-  here?: 'cv' | 'activity';            // 위 메뉴에서 진하게 보일 곳. 홈은 비운다
+  here?: 'about' | 'cv' | 'activity';  // 위 메뉴에서 진하게 보일 곳. 홈은 비운다
   title: string;
   description: string;
   ogTitle: string;
