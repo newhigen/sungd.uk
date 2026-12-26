@@ -1,0 +1,130 @@
+name: 맥처럼 쓰기
+nameEn: Mac-like
+line: 맥 단축키 표 하나를 기준으로 윈도우, 우분투, 태블릿의 키를 맞춘다
+short: 어디서나 맥 단축키로
+kind: 윈도우, 우분투, 안드로이드 설정
+since: '2026. 10'
+status: 사용 중
+group: device
+icon: 🍎
+problem:
+  t: 컴퓨터를 바꿔 앉으면 단축키가 달라진다
+  s: 맥, 윈도우, 우분투를 오가며 쓰는데 복사, 탭 닫기, 창 배치를 누르는 자리가 다 달랐다.
+did:
+  t: 맥 단축키를 기준으로 나머지를 맞췄다
+  s: 맥 단축키 한 줄에 다른 기계의 키를 나란히 적은 표를 두고, 기계마다 설치 스크립트를 만들었다.
+result:
+  t: 맥 단축키 75줄 가운데 72줄이 윈도우에서도 된다
+  s: 새 컴퓨터에서는 스크립트를 한 번 돌리면 같은 상태가 된다. 나머지 셋은 일부러 안 옮겼다.
+screen:
+  src: /p/mac-like/keys.webp
+  alt: 단축키를 창 배치, 탭과 창, 글 이동, 편집 같은 종류로 묶어 그린 표
+  shape: wide
+  caption: 윈도우에서 누르는 키로 본 화면이다. 우분투는 설정이 따로 있어 아직 이 표에 없다.
+  pins:
+    - { y: 3, x: 44, t: 기계를 고르면 누르는 키가 바뀐다, s: '맥의 cmd 자리는 윈도우의 Alt다' }
+    - { y: 16.5, x: 53.5, t: 어느 기계에서 되는지, s: 'M은 맥, W는 윈도우, U는 우분투' }
+    - { y: 71, x: 21, t: 창 배치는 화면 조각으로, s: '절반, 1/3, 2/3를 글 대신 그림으로 그렸다' }
+    - { y: 83.5, x: 27, t: 글 이동은 커서로, s: '줄 처음, 단어 왼쪽처럼 말로는 헷갈리는 것' }
+day:
+  - when: 맥에서 윈도우로 옮겨 앉아
+    t: 누르던 자리를 그대로 누른다
+    s: '복사, 탭 닫기, 앱 전환, 검색 창이 모두 맥과 같은 자리다'
+    img: /p/mac-like/pc-keys.webp
+    fit: true
+  - when: 창을 나란히 놓을 때
+    t: 화살표나 글자 하나로 놓는다
+    s: '절반부터 1/3, 2/3까지 맥에서 쓰던 키 그대로다'
+    img: /p/mac-like/tiles.webp
+    fit: true
+  - when: 한글인 줄 알고 영문을 쳤을 때
+    t: Shift와 Caps Lock으로 한글로 바꾼다
+    s: 지우고 다시 치지 않는다. 진짜 영어 낱말은 남는다
+    img: /p/mac-like/log/retype.webp
+    fit: true
+span: 10월에 우분투와 윈도우, 12월에 태블릿까지. 표는 그날 것, 우분투 안내는 지금 것
+log:
+  - d: 10/6
+    t: 우분투부터
+    plus: 한글 입력, cmd 자리 단축키, 창 배치, 캡처를 맥에 맞췄다
+    shots:
+      - { src: /p/mac-like/log/ubuntu-windows.webp, label: 창 배치 안내 }
+      - { src: /p/mac-like/log/ubuntu-shot.webp, label: 캡처 흐름 }
+  - d: 10/7
+    t: 다음 날 윈도우
+    plus: 단축키와 창 배치를 옮기고 설치 스크립트 하나로 묶었다
+  - d: 10/7
+    t: Caps Lock은 한/영만
+    minus: 키 바꾸기 도구로는 대문자 고정을 꺼 둘 수 없었다
+    plus: 대문자 고정을 늘 꺼 두고, 켜지면 바로 다시 끈다
+  - d: 10/7
+    t: 단축키는 한곳에
+    minus: 도구 둘에 나눠 두니 관리자 창에서는 안 먹었다
+    plus: 스크립트 하나로 모아 관리자 창에서도 되게 했다
+    lesson: 키보드를 가로채는 도구는 하나만 둔다
+  - d: 10/8
+    t: 키보드마다 다른 배열
+    minus: 맥용 키보드를 꽂으면 cmd와 option이 뒤바뀌었다
+    plus: 우분투는 키보드 이름을 보고 정하고, 윈도우는 시스템 설정에서 바꿨다
+    lesson: 스크립트 안에서 바꾸면 cmd와 L이 화면을 잠갔다
+    shots:
+      - { src: /p/mac-like/log/roles.webp, label: 키보드별 키 역할 }
+  - d: 10/8
+    t: 게임할 때는 멈춘다
+    minus: 게임에서 두 키를 같이 누르자 앱 종료로 바뀌어 꺼졌다
+    plus: 게임이 앞에 있는 동안 단축키를 모두 끈다
+  - d: 10/10
+    t: 기준은 표 하나
+    plus: 맥 단축키 한 줄에 다른 기계의 키를 나란히 적었다
+    shots:
+      - { src: /p/mac-like/log/table.webp, label: 첫 표 }
+  - d: 10/10
+    t: 글 대신 그림으로
+    minus: 표는 글로만 되어 있었다
+    plus: 창 배치는 화면 조각, 글 이동은 커서로 그리고 종류별로 묶었다
+    shots:
+      - { src: /p/mac-like/log/rows-42.webp, label: 종류별 그림 42줄 }
+  - d: 10/11
+    t: 혼자 지우던 백스페이스
+    minus: 손을 뗐는데도 글자가 계속 지워졌다
+    plus: 키보드가 반복 신호를 보내는 동안만 지운다
+    lesson: 키를 떼는 신호는 놓칠 수 있어 그것만 믿지 않는다
+  - d: 10/13
+    t: 숨기기는 진짜로 숨긴다
+    minus: 숨긴 창이 최소화일 뿐이라 앱 전환에 계속 나왔다
+    plus: 창을 목록에서도 빼고, 브라우저와 파일 앱의 키도 맞췄다
+    shots:
+      - { src: /p/mac-like/log/rows-63.webp, label: 63줄로 는 표 }
+  - d: 11/22
+    t: 우분투도 설치 스크립트로
+    minus: 설정이 여기저기 흩어져, 새로 깔면 사흘 치를 다시 해야 했다
+    plus: 한데 모으고 스크립트로 다시 적용한다. 가린 창은 앱 전환에서 뺐다
+    lesson: 바꾼 값만 모아야 다른 기계의 값이 안 딸려 온다
+    shots:
+      - { src: /p/mac-like/log/ubuntu-keys.webp, label: 우분투 단축키 }
+  - d: 11/28
+    t: 빠진 단축키 채우기
+    minus: 창에 따라 한/영이 안 먹는 자판으로 열렸다
+    plus: 입력 언어를 하나로 두고, 맥에서 쓰던 나머지 키를 더했다
+    shots:
+      - { src: /p/mac-like/log/hide-before.webp, label: 탭과 창 전 }
+      - { src: /p/mac-like/log/hide.webp, label: 다른 앱 숨기기 추가 }
+      - { src: /p/mac-like/log/rows-72.webp, label: 72줄 }
+  - d: 11/29
+    t: 잘못 친 글을 한글로
+    minus: 영문 상태인 줄 모르고 친 글이 그대로 남았다
+    plus: 입력창의 글을 낱말마다 가려 한글로 바꾼다
+    lesson: 온전한 한글이 되는 낱말만 바꿔야 진짜 영어가 남는다
+    shots:
+      - { src: /p/mac-like/log/retype.webp, label: 동작 예시 }
+  - d: 12/6
+    t: 태블릿 키보드도
+    plus: 같은 규칙으로 키 54개를 만들어 넣었다
+    shots:
+      - { src: /p/mac-like/log/tablet.webp, label: 태블릿에서 누르는 키 }
+  - d: 12/13
+    t: 캡처한 자리에서 편집
+    minus: 편집 창이 따로 떠서 맥에서보다 번거로웠다
+    plus: 영역을 잡은 자리에서 그리고 Enter로 복사한다
+    shots:
+      - { src: /p/mac-like/log/shot-keys.webp, label: 지금 도구 단축키 }
