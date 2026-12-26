@@ -1,0 +1,64 @@
+name: 연락 주기
+line: 마지막 연락이 뜸해진 사람을 평소 간격에 맞춰 알려 준다
+short: 연락 뜸한 사람 알림
+kind: 맥 도우미와 안드로이드 앱
+since: '2026. 9'
+status: 보류
+group: day
+icon: 📞
+problem:
+  t: 연락이 뜸해진 것을 한참 뒤에야 안다
+  s: 마지막으로 언제 연락했는지는 전화 기록과 메신저, 달력에 따로 흩어져 있다.
+did:
+  t: 누구와 언제만 모아 사람마다 간격을 셌다
+  s: 만남은 달력에서, 전화와 메신저는 폰 알림에서 모은다. 내용은 가져오지 않는다.
+result:
+  t: 모으는 일은 지금도 돌고, 아침 알림은 꺼 두었다
+  s: 앱에 적어 넣지 않아도 기록은 쌓인다. 정작 사람 목록은 거의 열어 보지 않았다.
+screen:
+  src: /p/keep-in-touch/diagram.svg
+  alt: 폰이 알림을 읽어 맥으로 보내고, 맥이 중복을 거르고 뜸한지 세어 알리는 다섯 단계 도식
+  shape: phone
+  caption: 사람 이름이 나오는 화면이라 도식으로 대신한다.
+  pins:
+    - { y: 13, t: 폰은 모으기만 한다, s: 누구와 언제만 읽고 판단은 하지 않는다 }
+    - { y: 45, t: 같은 기록은 한 번만 센다, s: 알림이 두 번 떠도 시각과 보낸 사람으로 거른다 }
+    - { y: 61, t: 기준은 사람마다 다르다, s: '평소 간격의 반을 넘기면 「곧」, 다 넘기면 「밀림」이다' }
+    - { y: 77, t: 지난 이야기를 같이 띄운다, s: 다음에 물어볼 것을 미리 적어 두면 연락할 때 보인다 }
+span: 9월 초 나흘 동안 만들고, 알림은 꺼 두었다. 그림 속 이름은 예시다
+log:
+  - d: 9/2
+    t: 앱은 모으기만
+    minus: 전화 기록은 폰에만 있고 맥에는 달력뿐이었다
+    plus: 폰 앱은 모으기만 하고 판단은 맥이 하게 나눴다
+    shots:
+      - { src: /p/keep-in-touch/log/plan-first.webp, label: 첫 기획서의 화면 }
+      - { src: /p/keep-in-touch/log/channels.webp, label: 어디서 무엇을 읽나 }
+      - { src: /p/keep-in-touch/log/flow.webp, label: 폰과 맥의 몫 }
+  - d: 9/2
+    t: 달력에서 만남 찾기
+    minus: 앱부터 만들면 쓸모가 있을지 알 수 없었다
+    plus: 달력에 적힌 약속만으로 먼저 돌려 봤다
+    shots:
+      - { src: /p/keep-in-touch/log/morning.webp, label: 아침마다 도는 순서 }
+  - d: 9/3
+    t: 기획서를 그림으로
+    plus: 글로 쓴 기획서를 도식과 화면 그림으로 다시 짰다
+    shots:
+      - { src: /p/keep-in-touch/log/plan-phones.webp, label: 앱 화면 시안 }
+      - { src: /p/keep-in-touch/log/weeks.webp, label: 사람마다 지난 여덟 주 }
+  - d: 9/3
+    t: 폰 기록 받기
+    minus: 가장 잦은 연락인 전화와 메신저가 빠져 있었다
+    plus: 폰 앱이 통화와 메신저 기록을 모아 맥으로 보낸다
+    shots:
+      - { src: /p/keep-in-touch/log/icon-0903.webp, label: 앱 첫 아이콘, size: small }
+      - { src: /p/keep-in-touch/log/talk.webp, label: 메신저에서 잡히는 것 }
+  - d: 9/3
+    t: 두 번 붙는 기록
+    minus: 같은 연락이 두 줄로 쌓였다
+    plus: 시각과 보낸 사람이 같으면 한 번만 센다
+  - d: 9/5
+    t: 문자와 통화 권한을 뺌
+    minus: 은행 앱이 이 앱을 스미싱 앱으로 잡았다
+    plus: 알림을 읽는 권한 하나만 남기고, 놓친 것은 손으로 적는다

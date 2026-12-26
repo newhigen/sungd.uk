@@ -1,0 +1,102 @@
+name: 유입 보드
+line: 내 사이트 여섯 곳에 온 사람을 나와 기계를 빼고 한 장에서 본다
+short: 내 사이트에 온 사람 보기
+kind: 웹 대시보드
+since: '2026. 9'
+status: 사용 중
+group: reading
+icon: 📈
+problem:
+  t: 방문 수는 있는데 누가 왔는지 몰랐다
+  s: 사이트마다 통계를 따로 열어야 했고, 그 수에는 내가 들락거린 것이 섞여 있었다.
+did:
+  t: 여섯 사이트를 합치고 방문을 갈래로 나눴다
+  s: '나, 사람 독자, AI와 데이터센터를 가른다. 매일 아침 07:30에 새로 받는다.'
+result:
+  t: 28일 762번 중 사람 독자는 22번이었다
+  s: 622번이 나였다. 합계만 봤으면 많이 읽히는 줄 알았을 것이다.
+screen:
+  src: /p/traffic-board/main.png
+  alt: 유입 보드. 위에 기간과 사이트 고르기, 숫자 다섯, 사이트별 표, 날짜별 막대
+  shape: wide
+  caption: 2026년 9월 1일부터 28일까지다. 회색 73번은 표시를 달기 전이라 누구인지 모른다.
+  pins:
+    - { y: 9.5, x: 11.5, t: 기간과 사이트를 고른다, s: 고르면 아래 모든 칸이 같이 바뀐다 }
+    - { y: 9.5, x: 88.5, t: 사람 독자만 보기, s: 나와 기계를 빼고 남은 것만 센다 }
+    - { y: 18, x: 88.5, t: 먼저 볼 숫자 다섯, s: '조회수, 구글 노출과 클릭, 검색어, 많이 본 곳' }
+    - { y: 31, x: 88.5, t: 사이트마다 한 줄, s: 여섯 곳을 같은 열로 견준다 }
+    - { y: 69, x: 88.5, t: 색이 누구인지다, s: '주황은 나, 초록은 사람 독자, 보라는 AI와 데이터센터' }
+day:
+  - when: 매일 아침
+    time: 07:30
+    t: 어제 자료를 스스로 받는다
+    s: 못 받으면 알림이 오고 화면에 「낡음」이 뜬다
+  - when: 글을 올린 뒤
+    t: 「사람 독자만」으로 바꿔 본다
+    s: 내가 확인하러 들어간 방문은 사라진다
+  - when: 검색에서 왔는지 볼 때
+    t: 무슨 말로 찾았는지 본다
+    s: 검색 결과에 실렸는지도 사이트마다 나온다
+span: 합치는 데 하루, 누구인지 가르는 데 석 주. 옛 화면 그림은 예시 자료다
+log:
+  - d: 9/6
+    t: 여섯 곳을 한 판에
+    minus: 사이트마다 통계 화면을 따로 열었다
+    plus: 여섯 곳을 받아 한 장으로 그렸다
+    lesson: 방문이 없는 날은 자료에 아예 없다. 0으로 채워야 선이 맞는다
+    shots:
+      - { src: /p/traffic-board/log/first.webp, label: 첫 판 }
+  - d: 9/6
+    t: 나라 아래 도시까지
+    plus: 대륙을 누르면 나라가, 한국을 누르면 도시가 펼쳐진다
+    shots:
+      - { src: /p/traffic-board/log/city.webp, label: 펼친 대륙과 도시 }
+  - d: 9/14
+    t: 누가 봤나
+    minus: 수는 보이는데 어디서 온 누구인지 안 보였다
+    plus: 여섯 곳이 같은 통계를 쓰게 묶어 경로를 이었다
+  - d: 9/14
+    t: 지역을 누르면 날짜도
+    plus: 고른 지역만으로 날짜 그래프가 다시 그려진다
+    shots:
+      - { src: /p/traffic-board/log/region.webp, label: 한국만 본 날짜 }
+  - d: 9/21
+    t: 내 작업 화면이 절반
+    minus: 152번 중 75번이 내 컴퓨터에서 띄운 시험 화면이었다
+    plus: 시험 화면은 처음부터 안 세게 했다
+    lesson: 늘었다고 좋아하기 전에 그 수가 무엇을 세는지 본다
+    shots:
+      - { src: /p/traffic-board/log/trust.webp, label: 머문 시간을 더한 판 }
+  - d: 9/21
+    t: 사이트 하나로 좁히기
+    plus: 위쪽 단추로 고르면 모든 칸이 그 사이트만 보인다
+    shots:
+      - { src: /p/traffic-board/log/one.webp, label: 한 곳만 본 판 }
+  - d: 9/23
+    t: 눌러 보지 않아도 읽히게
+    plus: 사이트마다 날짜 흐름을 넣고 날짜 막대를 누구인지로 쌓았다
+    shots:
+      - { src: /p/traffic-board/log/stack.webp, label: 색으로 쌓은 막대 }
+  - d: 9/23
+    t: 네 갈래로 나누기
+    minus: 필터를 켜도 일부 칸만 바뀌었다
+    plus: 방문마다 갈래를 붙이고 모든 칸이 같이 바뀐다
+    lesson: 일부에만 걸리는 필터는 틀린 숫자보다 나쁘다
+    shots:
+      - { src: /p/traffic-board/log/four.webp, label: 네 갈래 }
+      - { src: /p/traffic-board/log/human.webp, label: 사람 독자만 }
+  - d: 9/27
+    t: 이틀 멈춘 것을 찾았다
+    minus: 자동으로 받는 작업이 설치돼 있지 않았다
+    plus: 화면 위의 「낡음」 표시가 알려 줘서 다시 걸었다
+    shots:
+      - { src: /p/traffic-board/log/old.webp, label: 맨 위 낡음 띠 }
+  - d: 9/27
+    t: 맥 Dock에 앱으로
+    plus: 아이콘을 만들어 주소창 없이 따로 열리게 했다
+    shots:
+      - { src: /p/traffic-board/log/icon.webp, label: 막대 셋 아이콘, size: icon }
+  - d: 10/30
+    t: 늘 켜진 컴퓨터로
+    minus: 노트북이 자면 그날 아침 자료를 놓쳤다
+    plus: 집 데스크톱이 매일 받게 옮겼다

@@ -1,0 +1,4 @@
+.sx-ic { width: 48px; height: 48px; border-radius: 22%; flex: none; display: flex; align-items: center; justify-content: center; font-size: 24px; background: var(--bg3); overflow: hidden; }
+.sx-ic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* 흰 여백이 든 앱 아이콘은 키워 나머지와 크기를 맞춘다 */
+.sx-ic.pad img { transform: scale(1.52); }

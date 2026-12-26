@@ -1,13 +1,5 @@
-// 홈 첫 화면에 쓰는 경력, 학력, 만든 도구, 노트. 도구의 본문은 dev.sungd.uk 에 있다
-// logo 는 public/orgs/<logo>.png
+// 홈 첫 화면에 쓰는 경력, 학력, 고른 도구. logo 는 public/orgs/<logo>.png
 type T = { ko: string; en: string };
-
-export interface Tool {
-  slug: string;        // dev.sungd.uk/<slug>/
-  name: T;
-  line: T;
-  icon: string;        // 앱 아이콘(dev.sungd.uk/p/<slug>/icon.png) 이 있으면 'app', 없으면 이모지
-}
 
 export const EXPERIENCE = [
   {
@@ -32,51 +24,25 @@ export const EDUCATION = [
   { period: '2015 – 2020', logo: 'unist', degree: { ko: '컴퓨터공학 학사', en: 'B.S. in Computer Science' }, school: { ko: '울산과학기술원', en: 'UNIST' } },
 ];
 
-export const TOOLS_TOTAL = 37;
-export const NOTES_TOTAL = 12;
-
-const tool = (slug: string, ko: string, en: string, lko: string, len: string, icon: string): Tool =>
-  ({ slug, name: { ko, en }, line: { ko: lko, en: len }, icon });
-
-export const TOOL_GROUPS: { name: T; sub: T; tools: Tool[] }[] = [
-  {
-    name: { ko: 'Claude Code 곁에서', en: 'Beside Claude Code' },
-    sub: { ko: '세션 여럿을 돌리며 생긴 불편을 고친 도구', en: 'Fixes for friction from running many sessions' },
-    tools: [
-      tool('claude-watch', 'Claude 워치', 'Claude Watch', '여러 세션 중 지금 나를 기다리는 것을 한 판에', 'One board for whichever session is waiting on me', '⏳'),
-      tool('now-web', 'Now', 'Now', '지금 밀 것 하나와 전체 그림을 같은 판에', 'The one thing to push now, next to the big picture', '📌'),
-      tool('switchboard', '교환대', 'Switchboard', '한 문장으로 말하면 그 프로젝트 세션을 찾아 일을 넘긴다', 'Say one sentence and it hands the task to the right session', '☎️'),
-      tool('session-tabs', '세션 탭', 'Session Tabs', 'Claude Code 세션 하나를 크롬 탭 그룹 하나로', 'One Claude Code session, one Chrome tab group', '🗂️'),
-      tool('server-console', '맥 서버 콘솔', 'Mac Server Console', '맥에 떠 있는 서버를 전부 보고, 닫아도 되는 것을 고른다', 'See every server on the Mac and pick what can go', '🖥️'),
-      tool('galaxy-voice-bridge', '갤럭시 음성 브리지', 'Galaxy Voice Bridge', '갤럭시를 맥의 무선 받아쓰기 마이크로', 'A Galaxy phone as a wireless dictation mic for the Mac', '🎙️'),
-    ],
-  },
-  {
-    name: { ko: '폰 홈 화면', en: 'Phone home screen' },
-    sub: { ko: '갤럭시에서 날마다 보는 위젯과 앱', en: 'Widgets and apps I look at daily on a Galaxy' },
-    tools: [
-      tool('sleep-now', '오늘 당겨 쓰면', 'Sleep Now', '지금 자면 몇 시에 일어나는지 상태 표시줄에', 'When you would wake if you slept now, in the status bar', 'app'),
-      tool('wallcal', '한달', 'Wallcal', '이번 주와 다음 세 주를 한 판에 보는 위젯', 'This week and the next three on one widget', 'app'),
-      tool('coupons', '쿠폰함', 'Coupons', '기프티콘을 기한 순으로 세우고, 쓸 수 있는 가게 앞에서 알린다', 'Gift coupons by expiry, with a nudge near the store', 'app'),
-      tool('pack-up', '준비물', 'Pack Up', '내일 날씨를 보고 챙길 것을 전날 밤에 알린다', "What to pack for tomorrow's weather, the night before", 'app'),
-    ],
-  },
-  {
-    name: { ko: '돈과 기록', en: 'Money and records' },
-    sub: { ko: '정산, 구직, 독서, 여행을 숫자로 본 것', en: 'Bookkeeping, job hunting, reading and travel in numbers' },
-    tools: [
-      tool('whooing-tools', '가계부 자동 기입', 'Ledger Autofill', '은행 엑셀을 넣으면 복식부기 형식으로 바꿔 준다', 'Turns bank exports into double-entry bookkeeping', '🧾'),
-      tool('career-radar', '커리어 레이더', 'Career Radar', '여러 회사 공고를 겹쳐 늘 나오는 것을 준비 우선순위로', 'Overlays job posts to rank what to prepare first', '🎯'),
-      tool('traffic-board', '유입 보드', 'Traffic Board', '사이트 여섯 곳의 방문을 한 판에 모으고 봇을 걷어낸다', 'Visits to six sites on one board, bots filtered out', '📈'),
-      tool('book-analysis', '독서 성향 분석', 'Reading Profile', '권수 대신 관심이 어느 분야로 옮겨 갔는지를 본다', 'Tracks how interests shifted instead of counting books', '📚'),
-      tool('travel', '여행 계획 대시보드', 'Trip Planner', '시기와 비용, 동선, 체력을 한 화면에 얹어 갈림길마다 견준다', 'Timing, cost, route and stamina on one screen', '🧳'),
-    ],
-  },
-];
-
-export const NOTES = [
-  { slug: 'tablet-dev-with-ngrok', title: '모바일로 로컬 개발 서버 접속하기', date: '2026. 4. 4' },
-  { slug: 'claude-code-tips', title: 'Claude Code 사용 팁', date: '2026. 3. 29' },
-  { slug: 'claude-subagents', title: 'Subagent', date: '2026. 3. 28' },
-  { slug: 'claude-directory-structure', title: '.claude 디렉토리 구조', date: '2026. 3. 28' },
+// 홈에 세울 도구. 한국어 이름과 설명, 갈래, 상태는 src/content/tools/<슬러그>.yaml 에서 읽는다. 여기는 순서와 영문만
+export const HOME_TOOLS = [
+  { slug: 'claude-watch', name: 'Claude Watch', line: 'Tells which open AI session is waiting on me', short: 'Which AI waits on me' },
+  { slug: 'now-web', name: 'Now', line: "Pick and answer AI sessions and today's to-dos on one screen", short: 'Sessions and to-dos' },
+  { slug: 'switchboard', name: 'Switchboard', line: 'Type one sentence and it reaches the session doing that work', short: 'Route work by text' },
+  { slug: 'session-tabs', name: 'Now Chat', line: 'Read and answer terminal AI sessions as chat bubbles', short: 'AI sessions as chat' },
+  { slug: 'server-console', name: 'Mac Server Console', line: 'See every server on the Mac and close what is not needed', short: 'Close idle servers' },
+  { slug: 'galaxy-voice-bridge', name: 'Galaxy Voice Bridge', line: 'Speak into the phone and text lands at the computer cursor', short: 'Phone mic for my PC' },
+  { slug: 'sleep-now', name: 'Sleep Now', line: 'When you would wake if you lay down now, on the phone all night', short: 'When would I wake' },
+  { slug: 'wallcal', name: 'Wallcal', line: 'A home screen calendar that never cuts off at month end', short: 'Three weeks ahead' },
+  { slug: 'coupons', name: 'Coupons', line: 'Screenshot a coupon and get a reminder before it expires', short: 'Before they expire' },
+  { slug: 'pack-up', name: 'Pack Up', line: 'Umbrella or sunscreen in one line, ten days on one screen', short: 'Umbrella today?' },
+  { slug: 'whooing-tools', name: 'Ledger Autofill', line: 'Drafts categories from bank exports and asks only the unclear ones', short: 'Ledger from Excel' },
+  { slug: 'career-radar', name: 'Career Radar', line: 'What one role asks for across many companies, on one page', short: 'What one role needs' },
+  { slug: 'traffic-board', name: 'Traffic Board', line: 'Visits to six sites on one board, minus me and the bots', short: 'Who visits my sites' },
+  { slug: 'book-analysis', name: 'Reading Profile', line: 'How my reading moved between fields over the years', short: 'Where reading went' },
+  { slug: 'travel', name: 'Trip Planner', line: 'Timing, cost, route and stamina on one screen', short: 'Weigh trip options' },
+  { slug: 'kagong', name: 'Kagong', line: 'Makes your music sound like it plays from café speakers', short: 'Music as if in a café' },
+  { slug: 'maccal', name: 'Mac Calendar', line: 'A large week-by-week calendar that never breaks at month end', short: 'Big weekly calendar' },
+  { slug: 'pause-on-mic', name: 'Pause on Mic', line: 'Music stops when I start talking and resumes when I finish', short: 'Pause music to talk' },
+  { slug: 'book-hunt', name: 'Book Hunt', line: 'Compares libraries, stores and e-books for one title', short: 'Where to get a book' },
 ];

@@ -1,0 +1,55 @@
+name: 스위치2 구매 분석
+line: 결론은 왼쪽, 근거는 오른쪽. 상황이 바뀌면 결론 줄만 고친다
+short: 게임기 살지 정하기
+kind: 결정 보드
+since: '2026. 5'
+status: 완료
+group: money
+icon: 🎮
+link: { href: 'https://sungd.uk/dashboards/switch2-price-analysis.html', label: 대시보드 }
+problem:
+  t: 중고로 살지 정가로 살지 감으로 고를 뻔했다
+  s: 시세, 버전, 살 때가 커뮤니티와 뉴스에 흩어져 있었다.
+did:
+  t: 결론을 먼저 적고 근거를 옆에 붙였다
+  s: '적정가, 버전, 살 때, 게임. 줄을 누르면 오른쪽에 시세와 출처가 뜬다.'
+result:
+  t: 가격보다 구할 수 있느냐가 먼저였다
+  s: 출처 29건을 모으는 사이 값이 오르고 물건이 귀해져 결론이 바뀌었다.
+screen:
+  src: /p/switch2-buying/switch2.png
+  alt: 스위치2 구매 분석 보드. 왼쪽에 결론 목록, 오른쪽에 시장 상황과 종합 결론
+  shape: wide
+  caption: 2026년 5월 시세라 지금과 다르다.
+  pins:
+    - { y: 4, x: 50.5, t: 물음마다 탭 하나, s: '구매, 버전, 게임, 출처' }
+    - { y: 20.6, x: 10.6, t: 결론만 모은 줄, s: 여기만 읽어도 살지 말지 정할 수 있다 }
+    - { y: 17, x: 89.8, t: 시장이 바뀌면 위에 띠, s: 앞선 결론을 덮는 소식이 먼저 보인다 }
+    - { y: 34, x: 89.8, t: 한 줄 종합, s: 근거는 이 아래에 표로 이어진다 }
+log:
+  - d: 5/31
+    t: 언제 살지 결론을 고쳤다
+    minus: 정가 아래로 산다는 전제가 값 인상과 품귀로 약해졌다
+    plus: 정가 매물이 보이면 바로 잡는 쪽으로 고쳐 적었다
+    shots:
+      - { src: /p/switch2-buying/log/board.webp, label: 고친 결론 보드 }
+  - d: 6/5
+    t: 중고를 따로 뺐다
+    minus: 꿀팁 탭에 중고 확인과 사용 팁이 뒤섞여 있었다
+    plus: 중고 묶음을 세우고 사기 전 확인 목록을 모았다
+    shots:
+      - { src: /p/switch2-buying/log/used-tab.webp, label: 중고 묶음 }
+  - d: 6/5
+    t: 폰에서도 탭이 다 보인다
+    minus: 폰에서는 결론 탭이 한 번에 하나만 보였다
+    plus: 줄을 바꿔 다 펴고, 내려도 위에 붙어 있게 했다
+    shots:
+      - { src: /p/switch2-buying/log/phone-before.webp, label: 전. 탭 하나만 보임 }
+      - { src: /p/switch2-buying/log/phone-after.webp, label: 후. 여섯 개가 다 }
+lessons:
+  - t: 묻던 것이 틀렸을 수 있다
+    s: 적정가만 따졌는데 정작 갈린 것은 지금 살 수 있느냐였다.
+  - t: 결론과 근거를 갈라 두면 결론만 고친다
+    s: 한 덩어리로 썼으면 값이 오를 때마다 글을 처음부터 다시 썼을 것이다.
+  - t: 시세에는 날짜를 붙인다
+    s: 날짜가 없으면 낡은 값과 새 값이 똑같아 보인다.

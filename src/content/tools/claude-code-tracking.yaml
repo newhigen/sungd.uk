@@ -1,0 +1,129 @@
+name: 오늘 뭐 써볼까
+line: 새로 나온 AI 모델의 점수와 비용을 한 화면에서 견준다
+short: AI 모델 점수와 비용 비교
+kind: 웹사이트
+since: '2026. 5'
+status: 사용 중
+group: ai
+icon: 📰
+link: { href: 'https://ai.sungd.uk', label: ai.sungd.uk }
+problem:
+  t: 바꿀 만한 모델인지 몰랐다
+  s: 새 모델과 기능이 매주 나오는데, 지금 쓰는 것보다 나은 것이 있는지는 한눈에 안 보였다.
+did:
+  t: 점수와 비용을 한 그림에 놓았다
+  s: Claude Code, Codex, Antigravity에서 쓰는 모델을 회사마다 한 줄로 잇는다. 소식은 매시간 모아 AI가 골라 요약한다.
+result:
+  t: 기준 모델을 고르면 나은 쪽이 칠해진다
+  s: 같은 만큼 해내는 데 드는 비용도 모델마다 나온다. 소식은 시간순과 회사별로 볼 수 있다.
+screen:
+  src: /p/claude-code-tracking/models.png
+  alt: 성능 대비 비용 차트와 모델 목록이 나란히 있는 첫 화면
+  shape: wide
+  caption: 12월 25일 화면.
+  pins:
+    - { y: 11.5, x: 74, t: 지금 쓰는 모델을 기준으로, s: 바꾸면 그림과 목록이 함께 바뀐다 }
+    - { y: 36, x: 24, t: 칠한 곳이 더 잘하고 싼 쪽, s: 여기에 점이 들어오면 바꿀 만하다 }
+    - { y: 17, x: 45.5, t: 생각하는 정도로 거르기, s: 같은 정도끼리만 남겨 견준다 }
+    - { y: 63, x: 13, t: 선 하나가 회사 하나, s: 값마다 그 회사에서 가장 잘하는 모델을 잇는다 }
+    - { y: 21, x: 97.7, t: 기준만큼 하려면 얼마, s: 못 미치는 모델은 못 미친다고 적는다 }
+more:
+  - { src: /p/claude-code-tracking/news.png, label: 소식. 같은 흐름을 선으로 잇는다 }
+  - { src: /p/claude-code-tracking/companies.png, label: 회사별. 먼저 볼 것만 색으로 띄운다 }
+span: 5월부터 일곱 달, 기능 목록에서 모델 비교로 바뀌었다. 그림은 그날 사이트를 그대로 다시 띄워 찍었다
+log:
+  - d: 5/28
+    t: 써 볼 기능 고르기
+    minus: 매주 쏟아지는 변경 목록에서 써 볼 것이 안 보였다
+    plus: 써 볼 기능 여섯을 고르고 왜 좋은지 한 줄씩 붙였다
+    shots:
+      - { src: /p/claude-code-tracking/log/first.webp, label: 첫 화면 }
+      - { src: /p/claude-code-tracking/log/stars.webp, label: 다음 날 별점 }
+  - d: 5/30
+    t: 세 도구와 뉴스까지
+    plus: 홈, 도구 셋, 뉴스로 탭을 다섯으로 늘렸다
+    shots:
+      - { src: /p/claude-code-tracking/claude-code-tracking.png, label: 탭 다섯 }
+      - { src: /p/claude-code-tracking/log/edge.webp, label: 이름을 바꾼 밤 }
+  - d: 6/10
+    t: 멈춰 있던 자동 갱신
+    minus: 한 탭만 갱신되고 나머지는 두세 주 멈춰 있었다
+    plus: 수집과 고르기를 모든 탭으로 넓혔다
+    lesson: 모르는 이름이라고 가짜로 단정하지 않고 찾아본다
+  - d: 6/16
+    t: 카드를 줄로
+    plus: 어두운 바탕에 한 줄 목록으로 다시 그렸다
+    shots:
+      - { src: /p/claude-code-tracking/log/dark.webp, label: 어두운 줄 목록 }
+  - d: 8/12
+    t: 뉴스에서 체크리스트로
+    minus: 다섯 화면이 읽을거리일 뿐 할 일은 아니었다
+    plus: 두 화면으로 줄이고 해 본 것을 체크하게 했다
+    shots:
+      - { src: /p/claude-code-tracking/log/check.webp, label: 첫 체크리스트 }
+      - { src: /p/claude-code-tracking/list-0926.png, label: 날짜 칸을 뺀 뒤 }
+  - d: 9/23
+    t: 모델 탭
+    plus: 코딩 모델의 점수와 비용을 한 차트에 놓았다
+    shots:
+      - { src: /p/claude-code-tracking/log/chart1.webp, label: 첫 모델 차트 }
+  - d: 10/2
+    t: 흰 바탕과 코발트
+    minus: 줄 높이와 정렬, 머리 크기가 거칠었다
+    plus: 글꼴과 색을 갈고 크기 층을 다시 맞췄다
+    shots:
+      - { src: /p/claude-code-tracking/log/white.webp, label: 색을 바꾼 목록 }
+  - d: 10/3
+    t: 모델 현황은 매시간
+    minus: 손으로 고치던 차트에 새 모델 셋이 빠져 있었다
+    plus: 나온 날과 점수를 매시간 스스로 받아 온다
+    shots:
+      - { src: /p/claude-code-tracking/log/status.webp, label: 회사별 나온 날 }
+  - d: 10/3
+    t: 홈 한 장
+    minus: 핵심이 탭 넷에 흩어져 하나씩 눌러야 보였다
+    plus: 이번 주 써 볼 것과 새 모델을 첫 화면에 모았다
+    shots:
+      - { src: /p/claude-code-tracking/log/home.webp, label: 두 달 쓴 홈 }
+  - d: 12/12
+    t: 모델만 남기기
+    minus: 기능 목록은 갱신이 2주 멈춰도 알아채지 못했다
+    plus: 홈과 기능 목록을 없애고 모델을 첫 화면에 두었다
+    lesson: 고치기 전에 그 화면을 실제로 보는지부터 묻는다
+    shots:
+      - { src: /p/claude-code-tracking/log/only.webp, label: 모델만 남긴 화면 }
+  - d: 12/12
+    t: 나은 모델이 있나
+    minus: 차트와 표에 같은 이름이 있는데 서로 안 이어졌다
+    plus: 기준을 고르면 더 잘하고 싼 쪽이 칠해지게 했다
+    shots:
+      - { src: /p/claude-code-tracking/log/better.webp, label: 파랗게 칠한 쪽 }
+      - { src: /p/claude-code-tracking/log/tint.webp, label: 도구마다 한 색 }
+  - d: 12/14
+    t: 소식을 누구에게나
+    plus: 혼자 보던 소식 탭을 열고 흐름을 선으로 이었다
+    shots:
+      - { src: /p/claude-code-tracking/log/news.webp, label: 시간순 소식 }
+  - d: 12/16
+    t: 소식을 회사별로
+    minus: 도구의 새 기능이 따로 떨어져 있어 안 보게 됐다
+    plus: 날짜와 회사 칸에 섞고 중요한 것만 색으로 띄웠다
+    shots:
+      - { src: /p/claude-code-tracking/log/co.webp, label: 첫 회사별 칸 }
+      - { src: /p/claude-code-tracking/companies.png, label: 아흐레 뒤 }
+  - d: 12/22
+    t: 회사마다 한 줄
+    minus: 모델마다 그은 선 열넷이 오른쪽 위에서 엉켰다
+    plus: 회사마다 한 줄, 모두 넷으로 줄였다
+    shots:
+      - { src: /p/claude-code-tracking/log/tangle.webp, label: 엉킨 선 }
+      - { src: /p/claude-code-tracking/log/pick-b.webp, label: 앞선 것만 진하게 }
+      - { src: /p/claude-code-tracking/log/pick-d.webp, label: 회사마다 한 칸 }
+      - { src: /p/claude-code-tracking/models.png, label: 고른 안 }
+  - d: 12/25
+    t: 댓글을 찬성과 반대로
+    minus: 어느 쪽 의견이 많은지 눈에 안 들어왔다
+    plus: 찬성, 중립, 반대의 칸 너비를 비율에 맞췄다
+    shots:
+      - { src: /p/claude-code-tracking/log/react-a.webp, label: 막대로 본 시안 }
+      - { src: /p/claude-code-tracking/log/react-d.webp, label: 칸 너비로 본 시안 }

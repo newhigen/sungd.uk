@@ -1,15 +1,21 @@
 ---
 // sungd.uk 홈. 왼쪽 소개와 오른쪽 최근 한 일, 경력, 만든 도구, 노트와 학력을 한 장에. 한국어(/)와 영문(/en/)이 같이 쓴다.
 // 예전 소개 글은 About.astro(/about/)에 있다.
-import { EXPERIENCE, EDUCATION, TOOL_GROUPS, NOTES, TOOLS_TOTAL, NOTES_TOTAL } from '../data/home';
+import { getCollection } from 'astro:content';
+import ToolGroups from './ToolGroups.astro';
+import ToolMotion from './ToolMotion.astro';
+import { EXPERIENCE, EDUCATION, HOME_TOOLS } from '../data/home';
 import { recent } from '../data/recent';
 const LOG = await recent();
 const { lang = 'ko' } = Astro.props;
 const en = lang === 'en';
 const L = (v: { ko: string; en: string }) => (en ? v.en : v.ko);
-// 노트 날짜 '2026. 4. 4' → '26.04.04'
-const nd = (d: string) => d.split('.').map((v, i) => (i ? v.trim().padStart(2, '0') : v.trim().slice(2))).join('.');
-const DEV = 'https://dev.sungd.uk';
+const nd = (d: Date) => d.toISOString().slice(2, 10).replaceAll('-', '.');
+// 아이콘과 전체 개수는 /tools, /notes 와 같은 자료에서 읽는다
+const tools = await getCollection('tools');
+const face = Object.fromEntries(tools.map((x) => [x.id, x.data]));
+const picks = HOME_TOOLS.map(({ slug, ...x }) => ({ ...face[slug], ...(en ? x : {}), id: slug, pad: face[slug].iconPad }));
+const notes = (await getCollection('notes')).sort((a, b) => +b.data.pubDate - +a.data.pubDate);
 const t = {
   name: en ? 'Sungduk Cho' : '조성덕',
   intro: en ? 'I build medical imaging AI into products, and build the tools I use at work.' : '의료영상 AI를 제품으로 만들고, 일하면서 쓰는 도구를 직접 만듭니다.',
@@ -25,10 +31,9 @@ const LINKS = [
 ];
 
 // ⌘K 찾기가 쓰는 자료
-const ALL_TOOLS = TOOL_GROUPS.flatMap((g) => g.tools);
 const pal = {
-  tools: ALL_TOOLS.map((x) => ({ n: L(x.name), u: `${DEV}/${x.slug}/` })),
-  notes: NOTES.map((n) => ({ n: n.title, u: `${DEV}/notes/${n.slug}/` })),
+  tools: picks.map((x) => ({ n: x.name, u: `/tools/${x.id}/` })),
+  notes: notes.map((n) => ({ n: n.data.title, u: `/notes/${n.id}/` })),
   pages: [[en ? 'CV' : '이력서', t.cv], [en ? 'About' : '소개', t.about], [t.activity, t.activityHref]],
   en,
 };
@@ -138,18 +143,6 @@ const pal = {
     .og { font-size: 14px; font-weight: 500; line-height: 1.55; color: var(--t2); }
     .ds { font-size: 14px; color: var(--t3); line-height: 1.67; margin-top: 4px; }
 
-    .gr { display: grid; grid-template-columns: 137px 1fr; gap: 20px; padding: 14px 0; align-items: start; }
-    .gl b { display: block; font: 600 14px/1.5 var(--sans); color: var(--t1); }
-    .gl span { display: block; font-size: 12.5px; color: var(--t4); margin-top: 6px; line-height: 1.6; }
-    /* 도구는 이름만 붙인 앱 격자. 묶음마다 여섯 개까지라 한 줄에 선다 */
-    .tg { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 6px; }
-    .tg a { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
-    .tg a:hover b { text-decoration: underline; text-underline-offset: 3px; }
-    .ic { width: 48px; height: 48px; border-radius: 22%; flex: none; display: flex; align-items: center; justify-content: center; font-size: 24px; background: var(--bg3); overflow: hidden; }
-    .ic img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    /* 흰 여백이 든 앱 아이콘은 키워 나머지와 크기를 맞춘다 */
-    .ic.pad img { transform: scale(1.52); }
-    .tg b { display: block; font-size: 12px; font-weight: 500; line-height: 1.35; }
 
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
     .mini { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 10px 0; font-size: 14px; align-items: baseline; }
@@ -201,22 +194,13 @@ const pal = {
       .ti { font-size: 15px; }
       .og { font-size: 13px; }
       .ds { font-size: 13px; line-height: 1.62; margin-top: 2px; }
-      .gr { grid-template-columns: 1fr; gap: 10px; padding: 8px 0; }
-      .gl { font-size: 13px; line-height: 1.5; }
-      .gl b, .gl span { display: inline; font-size: 11.5px; }
-      .gl b { font: 500 11.5px/1.5 var(--mono); color: var(--t4); }
-      .gl span { margin-left: 6px; }
-      .tg { gap: 12px 0; }
-      .tg a { gap: 5px; }
-      .ic { width: 38px; height: 38px; font-size: 19px; }
-      .tg b { font-size: 10px; line-height: 1.3; }
-      .tg b:lang(en) { letter-spacing: -.02em; }
       .two { grid-template-columns: 1fr; gap: 0; }
       .mini { grid-template-columns: 72px 1fr; padding: 6px 0; font-size: 13px; }
       .mini.ed { grid-template-columns: 89px 1fr; }
       .mini small { font-size: 11.5px; }
     }
   </style>
+  <ToolMotion />
 </head>
 <body>
   <div class="w">
@@ -224,8 +208,8 @@ const pal = {
       <div class="nl">
         <a class="logo" href={en ? '/en/' : '/'}>~/sungd.uk</a>
         <nav>
-          <a href={DEV} target="_blank" rel="noopener noreferrer">tools</a>
-          <a class="hide-m" href={`${DEV}/notes/`} target="_blank" rel="noopener noreferrer">notes</a>
+          <a href="/tools/">tools</a>
+          <a href="/notes/">notes</a>
           <a class="hide-m" href="https://writing.sungd.uk" target="_blank" rel="noopener noreferrer">writing</a>
         </nav>
       </div>
@@ -267,28 +251,14 @@ const pal = {
       </div>
     ))}
 
-    <div class="sec"><h2>$ ls tools/</h2><a href={DEV} target="_blank" rel="noopener noreferrer">ALL {TOOLS_TOTAL} →</a></div>
-    {TOOL_GROUPS.map((g) => (
-      <div class="gr">
-        <div class="gl"><b>{L(g.name)}</b><span>{L(g.sub)}</span></div>
-        <div class="tg">
-          {g.tools.map((x) => (
-            <a href={`${DEV}/${x.slug}/`} title={L(x.line)} target="_blank" rel="noopener noreferrer">
-              {x.icon === 'app'
-                ? <span class:list={["ic", { pad: x.slug !== "coupons" }]}><img src={`${DEV}/p/${x.slug}/icon.png`} alt="" loading="lazy" /></span>
-                : <span class="ic" aria-hidden="true">{x.icon}</span>}
-              <b>{L(x.name)}</b>
-            </a>
-          ))}
-        </div>
-      </div>
-    ))}
+    <div class="sec"><h2>$ ls tools/</h2><a href="/tools/">ALL {tools.length} →</a></div>
+    <ToolGroups cols={2} lang={en ? 'en' : 'ko'} tools={picks} />
 
     <div class="two">
       <div>
-        <div class="sec"><h2>$ ls notes/</h2><a href={`${DEV}/notes/`} target="_blank" rel="noopener noreferrer">ALL {NOTES_TOTAL} →</a></div>
-        {NOTES.map((n) => (
-          <a class="mini" href={`${DEV}/notes/${n.slug}/`} target="_blank" rel="noopener noreferrer"><span class="dt">{nd(n.date)}</span><span>{n.title}</span></a>
+        <div class="sec"><h2>$ ls notes/</h2><a href="/notes/">ALL {notes.length} →</a></div>
+        {notes.slice(0, 4).map((n) => (
+          <a class="mini" href={`/notes/${n.id}/`}><span class="dt">{nd(n.data.pubDate)}</span><span>{n.data.title}</span></a>
         ))}
       </div>
       <div>

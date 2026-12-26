@@ -1,0 +1,81 @@
+name: Claude 대시보드 패치
+line: 고쳐 쓰는 상태줄이 업데이트에도 지워지지 않는다
+short: 업데이트에도 남는 상태줄
+kind: 터미널 상태줄
+since: '2026. 5'
+status: 사용 중
+group: ai
+icon: 🩹
+problem:
+  t: 업데이트마다 고친 것이 사라졌다
+  s: 남이 만든 상태줄 플러그인을 손봐 썼는데, 새 판이 나오면 원본으로 덮여 다시 고쳐야 했다.
+did:
+  t: 고친 것만 따로 모아 다시 입힌다
+  s: 원본은 새 판을 그대로 받고, 스크립트가 깨끗한 원본 위에 내 변경을 얹는다.
+result:
+  t: 터미널 맨 아래 세 줄만 보면 된다
+  s: 왼쪽은 지금 이 세션, 오른쪽은 일하는 폴더다. 할 일이 있을 때만 경고가 뜬다. 맥과 Windows에서 쓴다.
+screen:
+  src: /p/claude-dashboard-patches/diagram.svg
+  alt: 원본을 고치던 방식에서 변경만 따로 두는 방식으로 바뀐 전후 도식
+  shape: phone
+  caption: 상태줄 화면이 아니라 고친 것을 지키는 방식을 그린 도식이다.
+  pins:
+    - { y: 20, t: 전에는 원본을 고쳤다, s: 새 판이 나올 때마다 처음부터 다시 했다 }
+    - { y: 63, t: 바꿀 자리와 내용만 적어 둔다, s: '색, 줄 구성, 경고 문구가 여기 있다' }
+    - { y: 83, t: 늘 깨끗한 원본에 입힌다, s: 이미 고친 파일에 겹쳐 입히지 않는다 }
+span: 5월부터 다섯 달, 지키는 방법을 정한 뒤로는 줄이는 일이었다. 7월 그림은 그날 설명서에 넣은 예시다
+log:
+  - d: 5/30
+    t: 변경을 밖으로
+    minus: 새 판이 나올 때마다 고친 것이 원본으로 덮였다
+    plus: 바꿀 자리와 내용을 따로 적고 스크립트로 입혔다
+    shots:
+      - { src: /p/claude-dashboard-patches/diagram.svg, label: 그전과 지금 }
+  - d: 7/6
+    t: 깨끗한 원본에서
+    minus: 이미 고친 파일에 다시 입혀 변경이 겹쳤다
+    plus: 원본 사본을 남겨 두고 늘 거기서 시작한다
+  - d: 7/12
+    t: 점 여덟 개와 눈금
+    plus: 컨텍스트를 점으로 그리고 정리할 때를 눈금으로 세웠다
+    shots:
+      - { src: /p/claude-dashboard-patches/log/dots.webp, label: 찰수록 바뀌는 색 }
+      - { src: /p/claude-dashboard-patches/log/three.webp, label: 그 무렵 세 줄 }
+  - d: 7/12
+    t: 때가 되면 한 줄 더
+    plus: 정리할 때가 되면 맨 위에 권하는 줄을 띄웠다
+    shots:
+      - { src: /p/claude-dashboard-patches/log/compact.webp, label: 지금 정리하라 }
+      - { src: /p/claude-dashboard-patches/log/worktree.webp, label: 작업 폴더 권하기 }
+  - d: 7/18
+    t: 다섯 줄까지
+    plus: 세션 이름, 저장소, 경로가 줄을 하나씩 얻었다
+    shots:
+      - { src: /p/claude-dashboard-patches/log/five.webp, label: 알림까지 다 뜬 판 }
+  - d: 8/11
+    t: 다섯 줄에서 세 줄로
+    minus: 한도 막대 옆에서 정작 볼 컨텍스트가 묻혔다
+    plus: 다른 화면이 이미 말하는 값과 색을 빼고 세 줄로 줄였다
+    shots:
+      - { src: /p/claude-dashboard-patches/five-lines.png, label: 줄이기 전 다섯 줄 }
+  - d: 8/12
+    t: 여섯 갈래로 그려 보기
+    plus: 세 줄, 한 줄, 숫자만 같은 안을 같은 값으로 견줬다
+    shots:
+      - { src: /p/claude-dashboard-patches/log/ideas.webp, label: 견주던 시안 }
+  - d: 8/12
+    t: 색은 50%부터
+    minus: 컨텍스트가 78% 찰 때까지 회색이라 늦게 알았다
+    plus: 50%부터 노랑, 78% 주황, 90% 빨강으로 바꿨다
+    lesson: 색은 실제로 쓰는 터미널에서 보고 정한다
+    shots:
+      - { src: /p/claude-dashboard-patches/log/bars.webp, label: 막대 시안 }
+  - d: 10/5
+    t: 새 판에 다시 맞추기
+    minus: 플러그인의 새 판에서 바꿀 자리가 달라졌다
+    plus: 자리를 다시 맞추고, 기계마다 색을 따로 둘 수 있게 했다
+  - d: 10/7
+    t: Windows에서도
+    minus: Windows에서는 깨끗한 원본도 고친 것으로 잘못 봤다
+    plus: 줄바꿈과 경로 차이를 맞춰 설치되게 했다

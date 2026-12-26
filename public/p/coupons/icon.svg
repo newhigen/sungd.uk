@@ -1,0 +1,16 @@
+<!-- 쿠폰함 — 겹친 쿠폰 두 장. 런처 XML 은 personal-android-app/color_icon.py 로 뜬다 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#FFF6E0"/>
+  <g transform="rotate(-16 50 50)">
+    <path data-mono="0.45" fill="#FFC83D" d="M25,25 H73 a5,5 0 0 1 5,5 V35.5 a5,5 0 0 0 0,10 V51 a5,5 0 0 1 -5,5 H25 a5,5 0 0 1 -5,-5 V45.5 a5,5 0 0 0 0,-10 V30 a5,5 0 0 1 5,-5 Z"/>
+  </g>
+  <g transform="rotate(6 50 56)">
+    <path fill="#FF7A59" d="M27,41 H75 a5,5 0 0 1 5,5 V52.0 a5,5 0 0 0 0,10 V68 a5,5 0 0 1 -5,5 H27 a5,5 0 0 1 -5,-5 V62.0 a5,5 0 0 0 0,-10 V46 a5,5 0 0 1 5,-5 Z"/>
+    <rect data-mono="0" x="62.9" y="46" width="2.2" height="4" rx="1.1" fill="#FFD3C4"/>
+    <rect data-mono="0" x="62.9" y="52.7" width="2.2" height="4" rx="1.1" fill="#FFD3C4"/>
+    <rect data-mono="0" x="62.9" y="59.3" width="2.2" height="4" rx="1.1" fill="#FFD3C4"/>
+    <rect data-mono="0" x="62.9" y="66" width="2.2" height="4" rx="1.1" fill="#FFD3C4"/>
+    <circle data-mono="0" cx="40" cy="57" r="6.5" fill="#fff"/>
+    <path data-mono="0" d="M37,60 L43,54" stroke="#FF7A59" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>

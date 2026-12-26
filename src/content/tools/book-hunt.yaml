@@ -1,0 +1,115 @@
+name: 이 책, 어디서 구할까
+line: 책 이름 하나로 도서관부터 중고, 새 책, 이북까지 한 화면에서 찾는다
+short: 책 한 권 구할 곳 찾기
+kind: 웹 도구
+since: '2026. 9'
+status: 사용 중
+group: reading
+icon: 🔎
+problem:
+  t: 책 한 권을 구하려고 사이트를 여럿 열었다
+  s: 도서관, 중고 매장, 서점이 다 따로라 같은 제목을 몇 번씩 쳤다.
+did:
+  t: 돈이 덜 드는 곳부터 한 번에 찾는다
+  s: '도서관, 지나는 길의 중고 매장, 온라인 중고, 새 책, 이북 순서로 놓는다.'
+result:
+  t: 제목 한 번으로 어디로 갈지 정한다
+  s: 전국 도서관에서 여섯 곳까지 골라 둘 수 있다.
+screen:
+  src: /p/book-hunt/public.png
+  alt: 데미안을 찾은 화면. 도서관 네 곳 중 세 곳에서 빌릴 수 있고 아래에 서점 다섯 곳
+  shape: phone
+  caption: 도서관은 예시로 고른 곳이다.
+  pins:
+    - { y: 10.5, t: 제목만 치면 된다, s: 후보를 묻지 않고 가장 맞는 책으로 간다 }
+    - { y: 24.5, t: 다른 책이면 바꾼다, s: 옮긴이나 출판사가 다른 판을 고를 때 쓴다 }
+    - { y: 37, t: 답이 먼저, s: 몇 곳에서 빌릴 수 있는지 한 줄로 말한다 }
+    - { y: 52, t: 누르면 그 도서관으로, s: 도서관 홈페이지의 검색 결과가 열린다 }
+    - { y: 77, t: 없으면 서점으로, s: '단추마다 그 책을 찾은 화면으로 간다' }
+day:
+  - when: 읽고 싶은 책이 생기면
+    t: 제목을 친다
+    s: 빌릴 수 있는 도서관이 맨 위에 뜬다
+  - when: 다 빌려 갔을 때
+    t: 중고와 새 책 값을 견준다
+    s: 내가 쓰는 판은 지나는 길의 매장부터 보여 준다
+  - when: 다른 동네에서 찾을 때
+    t: 내 도서관을 바꾼다
+    s: 시도와 시군구를 고르면 그곳 도서관이 나온다
+span: 9월부터 한 달, 틀린 답을 하나씩 걷어 냈다. 그림 속 도서관과 매장, 값은 예시다
+log:
+  - d: 9/8
+    t: 한 화면에 모으기
+    minus: 같은 제목을 사이트마다 다시 쳤다
+    plus: 도서관, 중고, 새 책을 한 번에 물어 한 장에 폈다
+    shots:
+      - { src: /p/book-hunt/log/first.webp, label: 다섯 층을 편 첫 판 }
+  - d: 9/8
+    t: 구하는 순서가 보이는 시안
+    plus: 구하는 순서를 화면이 먼저 말하는 모양 셋을 그렸다
+    shots:
+      - { src: /p/book-hunt/log/c-verdict.webp, label: 답부터 말하기 }
+      - { src: /p/book-hunt/log/c-stair.webp, label: 층마다 글자 줄이기 }
+      - { src: /p/book-hunt/log/c-signal.webp, label: 색으로 알리기 }
+  - d: 9/10
+    t: 후보를 묻지 않기
+    minus: 검색할 때마다 목록에서 한 번 더 골라야 했다
+    plus: 가장 맞는 책으로 바로 가고 틀리면 바꾸게 했다
+    shots:
+      - { src: /p/book-hunt/log/cand.webp, label: 고르던 후보 목록 }
+  - d: 9/25
+    t: 예시 값에도 링크
+    minus: 시안에 지어낸 값이 진짜처럼 보였다
+    plus: 값마다 원래 페이지로 가는 링크를 달았다
+    lesson: 링크가 없으면 틀린 값이 없는 게 아니라 안 들킬 뿐이다
+  - d: 9/25
+    t: 지도에서 노선도로
+    minus: 지도에서는 가까운 매장이 실제로 가까운지 몰랐다
+    plus: 역을 곧게 펴고 매장마다 걸리는 시간을 적었다
+    shots:
+      - { src: /p/book-hunt/log/line.webp, label: 곧게 편 노선도 }
+  - d: 9/25
+    t: 결론을 한 덩이로
+    plus: 어디에 몇 권 있는지를 맨 위 파란 덩이 하나로 모았다
+    shots:
+      - { src: /p/book-hunt/log/one.webp, label: 결론이 큰 화면 }
+  - d: 9/26
+    t: 갈래마다 창 하나
+    plus: 중고, 새 책, 이북을 누르면 모두 같은 모양의 창이 뜬다
+    shots:
+      - { src: /p/book-hunt/log/windows.webp, label: 한 줄씩 남긴 갈래 }
+      - { src: /p/book-hunt/log/used.webp, label: 중고 창 }
+  - d: 9/26
+    t: 빈 값의 정체
+    minus: 한 서점 값만 비어 있어 못 읽은 줄 알았다
+    plus: 품절이었다. 값을 채우지 않고 「품절」로 적었다
+    lesson: 값이 없는 것도 신호다. 억지로 채우면 틀린다
+    shots:
+      - { src: /p/book-hunt/log/soldout.webp, label: 품절로 적은 줄 }
+  - d: 9/27
+    t: 싼 순서로
+    plus: 갈래를 값이 싼 순서로 세우고 전자도서관을 맨 위에 뒀다
+    shots:
+      - { src: /p/book-hunt/log/cheap.webp, label: 싼 순서 }
+  - d: 9/27
+    t: 다른 판까지 찾기
+    minus: 도서관에 일곱 권 있는 책을 네 권만 찾았다
+    plus: 같은 책의 다른 판 번호까지 함께 묻는다
+  - d: 9/27
+    t: 어디로 가면 되나
+    plus: 도서관 창을 빌릴 수 있는 권수와 자료실로 다시 짰다
+    shots:
+      - { src: /p/book-hunt/log/libs.webp, label: 도서관 창 }
+  - d: 9/27
+    t: 이름과 파비콘
+    plus: 「이 책, 어디서 구할까」로 정하고 책등 넷을 그렸다
+    shots:
+      - { src: /p/book-hunt/log/icon.webp, label: 책등 넷, size: icon }
+      - { src: /p/book-hunt/log/named.webp, label: 새 이름 }
+  - d: 10/8
+    t: 누구나 쓰는 판
+    minus: 내가 다니는 도서관과 매장만 들어 있었다
+    plus: 전국 도서관을 고르고 서점은 단추로 잇는 판을 따로 냈다
+    shots:
+      - { src: /p/book-hunt/log/region.webp, label: 지역에서 고르기 }
+      - { src: /p/book-hunt/public.png, label: 서점 단추 판 }

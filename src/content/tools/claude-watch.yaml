@@ -1,0 +1,112 @@
+name: Claude 워치
+line: 켜 둔 AI 세션 가운데 지금 나를 기다리는 것을 가려 준다
+short: 나를 기다리는 세션 찾기
+kind: 상태 판별 도구
+since: '2026. 5'
+status: 사용 중
+group: session
+icon: ⏳
+problem:
+  t: 누가 나를 기다리는지 몰랐다
+  s: Claude Code 세션을 여러 개 켜 두면 끝난 것과 물어보는 것을 창마다 열어 봐야 알았다.
+did:
+  t: 세션마다 지금 상태를 읽어 한곳에 모았다
+  s: 대화 기록과 터미널 화면을 보고 내 차례, 작동 중, 기다림, 끝남으로 가른다. 확인창이나 한도에 막힌 것도 따로 가른다.
+result:
+  t: 작업 판과 대화창이 이 상태를 가져다 쓴다
+  s: 자체 화면은 이제 띄우지 않는다. 세션 열기, 말 넣기, 멈추기도 이 도구가 대신한다. 맥과 Windows에서 돈다.
+screen:
+  src: /p/claude-watch/diagram.svg
+  alt: 세션을 내 차례, 작동 중, 접힌 것으로 묶어 보여 주는 도식
+  shape: phone
+  caption: 실제 화면이 아니라 세션을 가르는 방식을 그린 도식이다.
+  pins:
+    - { y: 9, t: 상태마다 몇 개인지 먼저, s: 몇 개가 나를 기다리는지부터 보인다 }
+    - { y: 20, t: 내 차례가 맨 위, s: 물음에 답하거나 다음 일을 줘야 움직이는 세션이다 }
+    - { y: 42, t: 작동 중은 안 봐도 된다, s: AI가 일하는 동안에는 사람이 할 것이 없다 }
+    - { y: 70, t: 나머지는 접는다, s: 남을 기다리는 것과 끝난 것은 급하지 않다 }
+    - { y: 88, t: 세션 기록을 읽어 안다, s: 마지막 말이 물음이면 내 차례로 본다 }
+span: 5월부터 일곱 달, 보는 화면에서 다른 화면의 뒤로 옮겨 갔다. 그림 속 세션은 예시다
+log:
+  - d: 5/29
+    t: 첫 화면
+    plus: 켜 둔 세션을 상태별로 모아 터미널에 띄웠다
+    shots:
+      - { src: /p/claude-watch/log/first.webp, label: 첫 화면 }
+  - d: 6/6
+    t: 폰에서 답하기
+    minus: 자리를 비우면 물어보는 세션이 그대로 멈춰 있었다
+    plus: 폰에서 세션 목록을 보고 답을 보내게 했다
+    shots:
+      - { src: /p/claude-watch/log/phone.webp, label: 폰 목록 }
+      - { src: /p/claude-watch/log/reply.webp, label: 폰에서 답장 }
+  - d: 7/17
+    t: 표에서 카드로
+    minus: 표로 늘어놓으니 어느 줄을 봐야 할지 안 보였다
+    plus: 세션마다 카드로 바꾸고, 누르면 그 세션으로 갔다
+    shots:
+      - { src: /p/claude-watch/log/table.webp, label: 없앤 표 }
+      - { src: /p/claude-watch/log/gray.webp, label: 색을 걷은 목록 }
+      - { src: /p/claude-watch/log/block.webp, label: 급한 것만 카드 }
+      - { src: /p/claude-watch/log/box.webp, label: 모두 카드 }
+  - d: 7/19
+    t: 다섯 배로 부푼 경고
+    minus: 컨텍스트를 17.6% 쓴 세션에 88%라고 경고했다
+    plus: 모델마다 실제로 쓴 양을 보고 크기를 배우게 했다
+    lesson: 값을 추측할 때는 틀리면 어느 쪽으로 틀릴지도 같이 정한다
+    shots:
+      - { src: /p/claude-watch/log/w88.webp, label: 잘못 뜬 88% }
+      - { src: /p/claude-watch/log/w18.webp, label: 고친 뒤 }
+  - d: 7/21
+    t: 카드 단추 걷기
+    minus: 핀과 지우기 단추가 카드마다 늘 떠서 지저분했다
+    plus: 둘을 오른쪽 클릭 메뉴로 보냈다
+    shots:
+      - { src: /p/claude-watch/log/btn.webp, label: 단추가 있던 카드 }
+      - { src: /p/claude-watch/log/nobtn.webp, label: 걷은 뒤 }
+  - d: 7/23
+    t: 테두리 없애기
+    minus: 카드마다 테두리가 한 줄씩 자리를 먹었다
+    plus: 테두리를 걷고, 손댈 카드에만 옅은 배경을 깔았다
+    shots:
+      - { src: /p/claude-watch/log/noborder.webp, label: 테두리 없는 카드 }
+      - { src: /p/claude-watch/log/tint.webp, label: 한 주 뒤 }
+  - d: 8/4
+    t: 다음에 볼 곳 하나를 크게
+    minus: 70줄 가운데 56줄이 빈칸이고 모든 줄이 같은 무게였다
+    plus: 먼저 볼 세션 하나를 크게 세우고, 눈이 가는 아래쪽에 뒀다
+    shots:
+      - { src: /p/claude-watch/log/focus-top.webp, label: 처음엔 위에 }
+      - { src: /p/claude-watch/log/focus.webp, label: 아래로 내린 뒤 }
+  - d: 8/23
+    t: 다시 한 목록으로
+    minus: 방금 울린 세션이 어느 줄인지 알 수 없었다
+    plus: 두 구역을 합치고 줄마다 얼마나 기다렸는지 적었다
+    shots:
+      - { src: /p/claude-watch/log/list.webp, label: 합친 목록 }
+  - d: 9/5
+    t: 세션 열기 0.34초
+    minus: 카드를 누르고 세션이 뜨기까지 1.1~4초가 걸렸다
+    plus: 부르는 쪽이 이미 아는 이름은 다시 찾지 않게 했다
+  - d: 9/6
+    t: 한도에 막힌 세션
+    minus: 사용 한도에 걸려 멈춘 세션이 끝난 것으로 보였다
+    plus: 기다림으로 옮기고 언제 풀리는지 적었다
+    shots:
+      - { src: /p/claude-watch/log/wait.webp, label: 기다림 줄 }
+  - d: 9/26
+    t: 늘어난 끝만 읽기
+    minus: 181MB짜리 기록을 볼 때마다 처음부터 읽었다
+    plus: 지난번에 읽은 뒤로 늘어난 만큼만 읽는다
+  - d: 10/1
+    t: 살아 있는지는 한 곳에서
+    minus: 화면 셋이 같은 세션을 켜짐과 꺼짐으로 다르게 봤다
+    plus: 판정을 여기 한 곳에서 하고 나머지는 받아 쓴다
+  - d: 11/28
+    t: Windows에서도
+    minus: Windows에서는 세션 화면을 한 번 읽는 데 1.7초였다
+    plus: 화면을 계속 열어 두고 읽어 0.01초 안쪽이 됐다
+  - d: 12/16
+    t: 확인창에 막힌 세션
+    minus: 허락을 기다리는 세션이 질문한 세션과 섞였다
+    plus: 확인창에 막힌 것을 따로 갈랐다

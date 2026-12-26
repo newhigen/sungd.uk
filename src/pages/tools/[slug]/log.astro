@@ -1,0 +1,47 @@
+---
+// 개발기 전체 — dev.sungd.uk 의 「왜 만들었나」와 「개발기」를 한 장에. 본문 부품은 src/legacy 에 그대로 둔다
+import { getCollection, getEntry, render } from 'astro:content';
+import '../../../legacy/styles/site.css';
+import Shell from '../../../layouts/Shell.astro';
+import ToolIcon from '../../../components/ToolIcon.astro';
+import Toc from '../../../components/ShellToc.astro';
+import '../../../styles/tool.css';
+import '../../../styles/log.css';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const entry of await getCollection('tools')) {
+    const why = await getEntry('why', entry.id), making = await getEntry('making', entry.id);
+    if (why || making) out.push({ params: { slug: entry.id }, props: { entry, why, making } });
+  }
+  return out;
+}
+const { entry, why, making } = Astro.props;
+const slug = entry.id;
+const parts = [];
+if (why) parts.push({ id: 'why', cmd: 'cat why.md', name: '왜 만들었나', tag: why.data.tagline, ...(await render(why)) });
+if (making) parts.push({ id: 'making', cmd: 'git log --all', name: '개발기', tag: making.data.tagline, ...(await render(making)) });
+const toc = parts.flatMap((p) => [
+  { slug: p.id, text: p.name },
+  ...p.headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text, depth: 3 })),
+]);
+---
+<Shell title={`${entry.data.name} 개발기`} description={making?.data.tagline ?? why?.data.tagline ?? entry.data.line} here="tools">
+  <p class="sx-crumb"><a href="/tools/">~/tools</a>/<a href={`/tools/${slug}/`}>{slug}</a>/log</p>
+  <header class="tl-hd">
+    <ToolIcon icon={entry.data.icon} pad={entry.data.iconPad} />
+    <div><h1 class="sx-h1">{entry.data.name} 개발기</h1><div class="tl-meta"><span>만들 때 적은 기록이다</span><a href={`/tools/${slug}/`}>요약 보기</a></div></div>
+  </header>
+  <div class="sx-cols">
+    <div class="lg-body">
+      {parts.map((p) => (
+        <section>
+          <h2 class="sx-sh first" id={p.id}>$ {p.cmd}<i># {p.name}</i></h2>
+          <p class="lg-tag">{p.tag}</p>
+          <article class="prose"><p.Content /></article>
+        </section>
+      ))}
+    </div>
+    <Toc head={`${slug}/`} items={toc} />
+  </div>
+</Shell>

@@ -1,0 +1,38 @@
+/* 갈래와 도구 카드 — 도구 목록과 홈이 같이 쓴다 */
+.tl-gr { display: grid; grid-template-columns: 137px 1fr; gap: 20px; padding: 18px 0; align-items: start; }
+.tl-gl b { display: block; font: 600 14px/1.5 var(--sans); }
+.tl-gl span { display: block; font-size: 12.5px; color: var(--t4); margin-top: 6px; line-height: 1.6; }
+.tl-tg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tl-gr.c2 .tl-tg { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* 본문이 좁은 홈 */
+.tl-tg > a { display: flex; gap: 11px; align-items: flex-start; padding: 11px 12px; border-radius: 12px; background: var(--bg2); }
+.tl-tg > a:hover { background: var(--bg3); }
+.tl-tg .sx-ic { width: 36px; height: 36px; font-size: 18px; }
+.tl-tg > a > span:last-child { min-width: 0; flex: 1; }
+.tl-tg b { display: block; font-size: 13.5px; line-height: 1.4; font-weight: 600; }
+.tl-tg .ln { display: block; font-size: 12.5px; line-height: 1.5; color: var(--t3); margin-top: 1px; }
+/* 안 쓰는 것은 카드 아래 작은 줄로 */
+.tl-rest { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 18px; padding: 4px 2px 0; }
+.tl-rest a { display: flex; align-items: center; gap: 7px; padding: 3px 0; }
+.tl-tg .tl-rest .sx-ic { width: 20px; height: 20px; font-size: 11px; opacity: .65; }
+.tl-tg .tl-rest b { font-size: 13px; line-height: 20px; font-weight: 500; color: var(--t4); }
+.tl-rest a:hover b { color: var(--t1); }
+.tl-rest em { font: 500 11px/17px var(--sans); padding: 0 6px; border-radius: 5px; background: #E8E8E7; color: #636363; }
+.tl-rest em[data-st="완료"] { background: #DDF3E6; color: #1E7A48; }
+.tl-rest em[data-st="보류"] { background: #FFE6CF; color: #A85A0C; }
+[data-show="on"] .tl-rest, [data-show="off"] .tl-tg > a { display: none; }
+
+@media (max-width: 760px) {
+  .tl-gr { grid-template-columns: 1fr; gap: 8px; padding: 12px 0; }
+  .tl-gl b, .tl-gl span { display: inline; font-size: 12px; }
+  .tl-gl span { margin-left: 6px; }
+  .tl-tg { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tl-tg > a { padding: 9px; gap: 8px; border-radius: 10px; }
+  .tl-tg .sx-ic { width: 28px; height: 28px; font-size: 14px; }
+  .tl-tg b { font-size: 12.5px; }
+  .tl-tg b:lang(en) { letter-spacing: -.02em; }
+  .tl-tg .ln { font-size: 11.5px; line-height: 1.45; }
+  .tl-rest { gap: 0 14px; }
+  .tl-tg .tl-rest .sx-ic { width: 18px; height: 18px; font-size: 10px; }
+  .tl-tg .tl-rest b { font-size: 12px; }
+  .tl-rest em { font-size: 10.5px; line-height: 16px; padding: 0 5px; }
+}

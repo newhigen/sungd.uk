@@ -1,0 +1,2127 @@
+/* dev.sungd.uk
+ *
+ * 목록은 대장(臺帳)처럼 — 갈래가 왼쪽에 서고 이름·설명·시기가 열로 맞는다.
+ * 넓은 화면에서는 폭을 쓰고, 좁은 화면에서는 열을 접고 글자까지 한 단계 줄인다.
+ * 색은 sungd.uk 랜딩과 같은 것을 쓴다. 글꼴은 랜딩과 따로 간다 —
+ * 랜딩은 Plus Jakarta Sans 와 SUIT, 여기는 제목 페이퍼로지 · 본문 SUITE
+ * (2026-09-25, 눈누 후보 비교는 docs/explore/font-*.html).
+ */
+
+/* 페이퍼로지 — 이주임 X 김도균 · 눈누 https://noonnu.cc/font_page/1456 · 제목 */
+@font-face { font-family: 'Paperlogy'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Paperlogy'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Paperlogy'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+/* SUITE — SUNN YOUN · 눈누 https://noonnu.cc/font_page/1150 · 본문과 UI */
+@font-face { font-family: 'SUITE'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/SUITE-Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'SUITE'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/SUITE-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'SUITE'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/SUITE-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'SUITE'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/SUITE-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'SUITE'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/SUITE-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --bg: light-dark(#eff0f1, #16151d);
+  --card: light-dark(#ffffff, #1e1c27);
+  --card-2: light-dark(#e3e5e7, #232733);
+  --shadow: 0 2px 20px rgba(20, 22, 26, 0.07);
+  --ink: light-dark(#1c1e21, #ece9f4);
+  --prose: light-dark(#34373c, #c7c2d8);
+  --ink-2: light-dark(#52565c, #a9a4bd);
+  --ink-3: light-dark(#6c7076, #8c87a3);
+  --accent: light-dark(#8a6a3c, #c9a87a);
+  --rule: light-dark(rgba(28, 30, 33, 0.09), rgba(236, 233, 244, 0.12));
+  --rule-mid: light-dark(rgba(28, 30, 33, 0.18), rgba(236, 233, 244, 0.24));
+  --rule-ink: light-dark(rgba(28, 30, 33, 0.82), rgba(236, 233, 244, 0.82));
+  --link: light-dark(#8a6a3c, #a9a6e8);
+  /* 칩 바닥과 떠 있는 띠의 유리 — 밤 판에서 값만 바뀐다.
+     바닥을 짙게 둔다: 눌린 칩이 흰색이라 흰 종이 위로 올라가면 바닥 없이는 사라진다 */
+  --chip: light-dark(rgba(28, 30, 33, 0.12), rgba(236, 233, 244, 0.16));
+  --chip-stuck: light-dark(rgba(28, 30, 33, 0.15), rgba(236, 233, 244, 0.19));
+  /* 판 탭의 눌린 알약. 밤에도 트랙보다 한 단 밝기만 하고 하얗게 가지 않는다 —
+     맥 세그먼트 컨트롤이 그렇다. 흰 알약은 어두운 화면에서 그 칸만 도드라져
+     지금 보는 쪽이 아니라 알약이 먼저 읽힌다 (2026-09-28 docs/explore/chip-night.html) */
+  --chip-on: light-dark(var(--card), rgba(236, 233, 244, 0.22));
+  /* 알약이 판을 따라 밝고 어두워지므로 글자는 그냥 본문 색을 쓴다 */
+  --chip-on-ink: var(--ink);
+  --glass: light-dark(rgba(255, 255, 255, 0.68), rgba(30, 28, 39, 0.62));
+  --glass-edge: light-dark(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08));
+  --glass-top: light-dark(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.10));
+  --glass-shadow: 0 8px 28px rgba(20, 22, 26, 0.14);
+  /* 제목은 페이퍼로지, 본문과 UI 는 SUITE. 둘 다 고딕이라 층은 크기와 굵기로 낸다 */
+  --title: "Paperlogy", "SUITE", -apple-system, system-ui, sans-serif;
+  --body: "SUITE", -apple-system, system-ui, sans-serif;
+  --mono: "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --page: 76rem;
+  --gut: 2.5rem;
+  --base: 16.5px;
+  --measure: 40rem;
+
+  /* 두 판을 다 받는다고 알린다 — light-dark() 와 폼 · 스크롤바가 이 값을 본다.
+     제호 줄 단추가 아래 두 줄로 OS 설정을 덮고, 고른 값은 브라우저에 남는다 */
+  color-scheme: light dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* 그림자 둘은 흐림 반지름까지 달라(20→24 · 28→30) light-dark() 로 못 접는다 —
+   색만 바꾸는 함수라서다. 두 판을 따로 적고, 아래 세 갈래가 같은 값을 든다:
+   OS 가 어두운데 낮 판을 고르지 않았을 때, 그리고 밤 판을 손으로 골랐을 때 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+    --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+}
+:root[data-theme="dark"] {
+  --shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--base);
+  line-height: 1.72;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+a { color: inherit; }
+
+.wrap {
+  max-width: var(--page);
+  margin: 0 auto;
+  /* 아래는 바닥 줄 다음의 숨 자리라 위 여백만큼이면 된다 — 6rem 은 아래만 유독 넓었다 */
+  padding: 2.25rem var(--gut) 2.5rem;
+}
+
+/* ── 제호 ─────────────────────────────────────────── */
+
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 1.6rem;
+}
+.masthead .site {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.masthead nav { display: flex; align-items: center; gap: 1.1rem; font-size: 0.8125rem; color: var(--ink-3); }
+.masthead nav a { text-decoration: none; }
+.masthead nav a:hover { color: var(--ink-2); }
+
+/* 밤낮 단추 — 「노트」 글자와 한 줄에 서므로 줄의 가운데로 맞춘다(위 align-items).
+   ⚠ 안의 svg 에 display 를 주지 않는다 — «.only-light/.only-dark» 보다 특이성이 높아
+   숨기기를 이겨 해와 달이 같이 뜬다. flex 자식이라 선언 없이도 baseline 에 안 앉는다 */
+.masthead .theme {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.masthead .theme:hover { color: var(--ink-2); }
+
+/* ── 목록 ─────────────────────────────────────────── */
+
+.lede { margin: 1.6rem 0 2.9rem; max-width: 44rem; color: var(--ink-2); text-wrap: pretty; }
+
+/* 상태 배지 — 색 · 아이콘 · 글자. 목록 카드와 글머리 제목 옆에 같은 모양으로 선다
+   (2026-09-13 docs/explore/status-badge.html 의 B 용어 · ② 모양) */
+:root {
+  --st1: light-dark(#2f8a64, #6cc79d);
+  --st2: light-dark(#a8720f, #e0b060);
+  --st3: light-dark(#4a6db8, #93adeb);
+  --st4: light-dark(#716d85, #aaa5bf);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.3rem 0.62rem 0.3rem 0.52rem;
+  border-radius: 999px;
+  font-family: var(--body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, var(--card));
+}
+.badge svg { width: 0.78rem; height: 0.78rem; flex: none; }
+.st1 { --c: var(--st1); } .st2 { --c: var(--st2); } .st3 { --c: var(--st3); } .st4 { --c: var(--st4); }
+.doc-head h1 .badge { vertical-align: 0.45em; margin-left: 0.4rem; font-size: 1rem; padding: 0.38rem 0.8rem 0.38rem 0.66rem; }
+.doc-head h1 .badge svg { width: 0.95rem; height: 0.95rem; }
+
+/* 홈 — 왼쪽 난(소개 · 갈래 · 상태) + 오른쪽 목록 둘. 지금 쓰는 것은 카드, 나머지는 한 줄
+   (2026-09-13 docs/explore/home.html 의 B + C) */
+.home {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+  margin-top: 1.4rem;
+}
+.pick-rail { position: sticky; top: 1.5rem; }
+/* 소개 줄이 위에 서면 그 아래 여백이 이미 있다 — 두 여백이 겹치지 않게 */
+.lede + .home { margin-top: 0; }
+.pick { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 1.6rem; }
+.pick .lb { font-size: 0.8125rem; color: var(--ink-3); margin-bottom: 0.3rem; }
+.pick button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  padding: 0.32rem 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.pick button:hover { color: var(--ink); }
+.pick button.on { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(40, 35, 80, 0.1); }
+.pick .n { font-family: var(--mono); font-size: 0.75rem; font-weight: 400; color: var(--ink-3); }
+.pick.st button { padding-left: 0.45rem; }
+
+.lists { display: flex; flex-direction: column; gap: 3rem; }
+.sec { font-size: 0.8125rem; font-weight: 500; color: var(--ink-3); margin: 0 0 1rem; }
+.sec .n { margin-left: 0.5rem; font-family: var(--mono); font-size: 0.75rem; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+@media (max-width: 68rem) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 52rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 카드는 이제 링크가 아니라 상자다 — 위(화면)와 아래(글)가 하는 일이 다르다.
+   화면은 눌러서 크게 보고, 글은 눌러서 그 편으로 간다. */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 0 1rem;
+  border-radius: 11px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.15s ease;
+}
+.card:hover { box-shadow: 0 4px 26px rgba(20, 22, 26, 0.13); }
+.card .icon {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  /* 앱 아이콘 모양 그대로 — 원으로 깎으면 둥근 사각 둘레가 잘린다 */
+  border-radius: 22%;
+}
+.card .icon.ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink-3);
+  font-family: var(--title);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.card .nm { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+.card:hover .nm { color: var(--link); }
+.card .ds { margin: 0.2rem 0 0; font-size: 0.875rem; color: var(--ink-2); text-wrap: pretty; }
+.card .mt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  margin-top: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+/* 나머지 — 한 줄에 아이콘 · 이름 · 설명 · 갈래 · 배지 · 시기 */
+.prows { display: flex; flex-direction: column; gap: 0.35rem; }
+.prow {
+  display: grid;
+  grid-template-columns: 1.75rem 10rem minmax(0, 1fr) 6rem 5rem 4rem;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 1px 6px rgba(40, 35, 80, 0.05);
+  text-decoration: none;
+}
+a.prow:hover .rn { color: var(--link); }
+.prow.bare { background: color-mix(in srgb, var(--card) 50%, transparent); box-shadow: none; }
+.prow.bare .rn { color: var(--ink-2); }
+.prow .ri img { display: block; width: 1.6rem; height: 1.6rem; border-radius: 50%; }
+.prow .ri i { display: block; width: 0.45rem; height: 0.45rem; margin-left: 0.6rem; border-radius: 50%; background: var(--ink-3); opacity: 0.35; }
+.prow .rn { font-size: 0.92rem; font-weight: 600; }
+.prow .rd { font-size: 0.84rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prow .rp { font-size: 0.78rem; color: var(--ink-3); }
+.prow .ry { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); text-align: right; }
+
+@media (max-width: 900px) {
+  .home { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .pick-rail { position: static; }
+  .pick { flex-direction: row; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.9rem; }
+  .pick .lb { width: 100%; margin: 0; }
+  .pick button { background: var(--chip); border-radius: 999px; gap: 0.4rem; }
+  .pick.st button { background: transparent; padding: 0.2rem 0.3rem; }
+  .prow { grid-template-columns: 1.6rem minmax(0, 1fr) auto; gap: 0.2rem 0.8rem; }
+  .prow .ri { grid-row: span 2; }
+  .prow .rd { grid-column: 2 / -1; }
+  .prow .rp, .prow .ry { display: none; }
+  .prow .rb { grid-column: 3; grid-row: 1; }
+}
+
+/* 거른 카드 · 줄 — .card · .prow 의 display:grid 가 hidden 을 이긴다 */
+[hidden] { display: none !important; }
+/* 아이콘이 없는 편 — 아이콘 칸을 비워 두면 이름이 3rem 칸에 끼어 한 글자씩 접힌다 */
+
+.rail dd.ended { color: var(--ink-3); }
+
+/* ── 글 ───────────────────────────────────────────── */
+
+.doc-head { margin: 2.25rem 0 0.9rem; }
+.doc-head h1 {
+  font-family: var(--title);
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0 0 0.55rem;
+}
+.doc-head .tagline {
+  margin: 0;
+  /* 읽는 폭(--measure)에 묶여 있어서 넓은 화면에서도 두 줄로 접혔다.
+     오른쪽 끝에는 칩이 서니 그 앞에서 끊는다 — 24rem 은 칩 셋짜리 캡슐이 들어가는 폭이다.
+     이걸 안 두면 1100px 아래에서 설명이 칩 밑으로 깔려 글자가 가려진다. */
+  max-width: min(46rem, 100% - 24rem);
+  /* 칩은 이 줄 끝에서 위로 끌어올려 세운다(-4.2rem). 설명이 한 줄인 판과 두 줄인 판을 오가면
+     머리 높이가 달라져 칩이 한 줄만큼 오르내렸다. 두 줄 자리를 늘 잡아 둔다. */
+  min-height: 2lh;
+  font-size: 1.15rem;
+  color: var(--ink-2);
+}
+
+.doc-body {
+  display: grid;
+  /* 난 208 + 빈틈 56 이 본문 앞에서 264px 를 먹어 카드가 오른쪽으로 132px 쏠렸다 */
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  /* 칸 안의 그림 원래 크기가 칸을 밀지 않게 — 없으면 폰에서 가로로 넘친다 */
+  gap: 0 2.2rem;
+  padding-top: 0.8rem;
+}
+.doc-body > * { min-width: 0; }
+
+/* 글은 흰 판 위에 — 바탕(연보라)은 난과 그림이 쓴다 */
+.doc-body > .paper,
+.doc-body > div,
+.doc-body > .prose {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 2.6rem 2.8rem 3rem;
+  box-shadow: var(--shadow);
+}
+.doc-body > div > .prose > figure,
+.doc-body > .prose > figure { margin-left: -1.2rem; margin-right: -1.2rem; }
+.doc-body > div > .prose > figure.phone,
+.doc-body > .prose > figure.phone { margin-left: 0; margin-right: 0; }
+
+.rail {
+  font-size: 0.875rem;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+.rail dl { margin: 0; }
+.rail dt { color: var(--ink-3); margin-top: 0.9rem; }
+.rail dt:first-child { margin-top: 0; }
+.rail dd { margin: 0; color: var(--ink-2); }
+.rail dd.when { font-family: var(--mono); }
+/* 스택 칩 — 가운뎃점으로 이으면 좁은 난에서 이름 가운데가 끊긴다(「One / UI」) */
+.stk { display: flex; flex-wrap: wrap; gap: 0.28rem; margin-top: 0.15rem; }
+.stk span {
+  display: inline-flex; align-items: center; gap: 0.26rem;
+  padding: 0.14rem 0.42rem; border-radius: 6px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  font-size: 0.8125rem; line-height: 1.5; color: var(--ink-2); white-space: nowrap;
+}
+.stk svg { width: 0.8rem; height: 0.8rem; flex: none; fill: currentColor; }
+.rail a { color: var(--link); text-decoration: none; }
+.rail a:hover { text-decoration: underline; }
+.rail ul {
+  list-style: none;
+  margin: 1.4rem 0 0;
+}
+.rail li { display: flex; gap: 0.45rem; margin-bottom: 0.3rem; }
+.rail li::before { content: "—"; color: var(--ink-3); flex-shrink: 0; }
+/* 난은 글과 같이 흐르고 차례만 따라 내려온다 */
+.toc {
+  margin-top: 1.8rem;
+  position: sticky;
+  top: 1.75rem;
+}
+.toc .lb { color: var(--ink-3); font-size: 0.8125rem; margin-bottom: 0.35rem; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { display: block; margin: 0; }
+.toc li::before { content: none; }
+/* 지금 읽는 자리 — 앞에 점이 찍히고 글자가 진해진다 */
+.toc a {
+  display: block;
+  position: relative;
+  padding: 0.16rem 0 0.16rem 0.95rem;
+  color: var(--ink-3);
+  transition: color 0.2s;
+}
+.toc a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.toc a:hover { color: var(--ink-2); text-decoration: none; }
+.toc a.on { color: var(--ink); font-weight: 600; }
+.toc a.on::before { opacity: 1; }
+/* 아래 층 — 더 들여쓰고 한 단계 작게 */
+.toc a.sub {
+  padding-left: 2.3rem;
+  font-size: 0.875em;
+  padding-top: 0.08rem;
+  padding-bottom: 0.08rem;
+}
+.toc a.sub::before { left: 1.35rem; width: 4px; height: 4px; top: 0.78em; }
+.toc a.sub.on { font-weight: 500; }
+.prose h2 { scroll-margin-top: 1.75rem; }
+
+.prose > p,
+.prose > ul,
+.prose > ol,
+.prose > blockquote,
+.prose > h2,
+.prose > h3 { max-width: var(--measure); }
+
+.prose {
+  font-family: var(--body);
+  line-height: 1.9;
+  color: var(--prose);
+}
+.prose > p,
+.prose > ul,
+.prose > ol { margin: 0 0 1.2rem; }
+.prose > :first-child { margin-top: 0; }
+/* 큰 절 — 층은 크기와 여백으로만 낸다. 색은 아이콘의 황토 */
+.prose h2 {
+  font-family: var(--title);
+  color: var(--accent);
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 3.9rem 0 1rem;
+}
+.prose > h2:first-child { margin-top: 0; }
+/* 첫 문단 앞 질문 한 줄 — 본문보다 크고 진하게 */
+.prose p.q {
+  max-width: var(--measure);
+  font-family: var(--title);
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+.prose h3 {
+  font-family: var(--title);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 2.3rem 0 0.7rem;
+  scroll-margin-top: 1.75rem;
+}
+.prose ul, .prose ol { padding-left: 1.15rem; }
+.prose li { margin-bottom: 0.4rem; }
+.prose li::marker { color: var(--ink-3); }
+.prose a { color: var(--link); text-decoration-color: var(--rule-mid); text-underline-offset: 2px; }
+.prose strong, .prose b { font-weight: 700; color: var(--ink); }
+.prose code { font-family: var(--mono); font-size: 0.875em; color: var(--ink-2); }
+.prose pre {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  max-width: var(--measure);
+}
+.prose blockquote {
+  margin: 0 0 1.15rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule-mid);
+  color: var(--ink-2);
+}
+
+/* ── 탭 — 소개 · 개발기 ───────────────────────────── */
+
+/* 소개·개발기 — 카드 바깥, 설명과 같은 줄 오른쪽 끝.
+   자리는 문서 흐름에 두되(sticky 가 살아 있으려면 키 큰 칸의 자식이어야 한다)
+   위로 끌어올려 설명 줄에 나란히 세운다.
+   스크롤하면 그 자리에서 위에 붙어 따라온다(sticky).
+   바닥을 짙게 둔다 — 눌린 칩이 흰색이라 흰 카드 위로 올라가면 바닥이 없으면 사라진다. */
+.tabs {
+  position: sticky;
+  top: 0.9rem;
+  z-index: 40;
+  /* 칸 너비를 가장 긴 이름에 맞춰 모두 같게 — 알약이 옮겨 갈 때 크기가 안 바뀐다.
+     flex 로는 이름 길이만큼 칸이 달라져서 「왜 만들었나」 쪽 알약만 넓었다. */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: max-content;
+  gap: 0.25rem;
+  margin: -4.2rem 0.9rem 1.9rem auto;
+  padding: 0.28rem;
+  border-radius: 999px;
+  background: var(--chip);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  transition: background 0.22s ease, box-shadow 0.22s ease;
+  /* 흐림을 가진 채 붙어 다니면 크롬이 늦게 다시 그린다 — 제 층으로 올려 둔다 */
+  will-change: transform;
+  transform: translateZ(0);
+}
+/* 붙은 뒤 — 바닥을 한 단계 짙게 하고 유리 테와 그림자를 얹는다 */
+.tabs.stuck {
+  background: var(--chip-stuck);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-top), 0 0 0 1px var(--glass-edge);
+}
+.tabs a {
+  position: relative;
+  z-index: 0;
+  /* 이름이 다 짧을 때의 바닥값 — 너비 맞추기는 위 격자가 한다 */
+  min-width: 5.1rem;
+  text-align: center;
+  padding: 0.42rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.tabs a:hover { color: var(--ink); }
+.tabs a.on { color: var(--chip-on-ink); }
+
+/* 눌린 쪽의 흰 알약 — 글자와 따로 두어야 쪽을 넘길 때 알약만 미끄러진다.
+   맥의 세그먼트 컨트롤이 그렇게 움직인다: 글자는 제자리, 알약만 옮겨 간다. */
+.tabs .thumb {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--chip-on);
+  box-shadow: 0 1px 3px rgba(40, 35, 80, 0.14);
+  view-transition-name: tab-thumb;
+}
+
+/* 쪽을 넘길 때 — 확 바뀌지 않고 미끄러진다.
+   소개와 개발기는 따로 만들어진 쪽인데, 브라우저가 두 쪽의 화면을 겹쳐 놓고 사이를 이어 준다
+   (View Transitions). 자바스크립트는 없다 — 이 선언 하나가 전부다.
+   눌린 칩에만 이름을 붙여서, 그 칩이 한쪽에서 다른 쪽으로 자리를 옮겨 간다. */
+@view-transition { navigation: auto; }
+
+/* 흰 판과 그 안의 글을 따로 뗀다.
+   판은 두 쪽에 똑같이 있으니 흐려질 이유가 없고(그래서 안 건드린다), 갈리는 건 안쪽 글뿐이다.
+   한 덩이로 두면 판까지 같이 흐려져서 바탕이 비쳐 «새로 그렸다» 로 보인다. */
+.doc-body > .paper { view-transition-name: card; }
+.doc-body > .paper > .prose { view-transition-name: card-body; }
+.doc-head .tagline { view-transition-name: tagline; }
+/* 제목·제호·왼쪽 난은 이름을 갖고 제자리를 지킨다 — 바뀌는 건 본문뿐이다 */
+
+/* 바뀌지 않는 것(제호·칩 글자)이 넘어가는 동안 흐려지지 않게.
+   옛 화면을 그대로 둔 채 새 화면을 그 위에 띄운다 — 두 장이 같이 반투명해지는 구간이 없다. */
+::view-transition-old(root) {
+  animation: none;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: fade-in 0.28s ease both;
+  mix-blend-mode: normal;
+}
+
+/* 알약이 글자 「밑으로」 지나가게 한다.
+   넘어가는 동안 화면은 층으로 나뉘는데, 이름을 붙인 것끼리 층 순서를 정할 수 있다.
+   글자를 알약보다 위층에 두면 알약이 지나가도 글자가 안 가려진다 — 맥이 그렇게 움직인다. */
+.tabs { view-transition-name: tabs; }
+.tabs a:nth-child(1) { view-transition-name: tab-1; }
+.tabs a:nth-child(2) { view-transition-name: tab-2; }
+.tabs a:nth-child(3) { view-transition-name: tab-3; }
+
+::view-transition-group(tab-1),
+::view-transition-group(tab-2),
+::view-transition-group(tab-3) { z-index: 3; }
+::view-transition-group(tab-thumb) { z-index: 2; }
+::view-transition-group(tabs) { z-index: 1; }
+
+/* 캡슐·알약·글자가 따로 놀지 않게 — 넷을 같은 속도로 옮긴다.
+   스크롤을 내린 채 누르면 칩이 화면 위(붙은 자리)에서 제자리로 돌아오는데,
+   속도가 다르면 알약만 먼저 도착한다. */
+::view-transition-group(tabs),
+::view-transition-group(tab-thumb),
+::view-transition-group(tab-1),
+::view-transition-group(tab-2),
+::view-transition-group(tab-3) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* 글자는 자리도 크기도 그대로다 — 옛 것을 둔 채 새 것(색만 다른)을 위에 띄운다 */
+::view-transition-old(tab-1),
+::view-transition-old(tab-2),
+::view-transition-old(tab-3) { animation: none; opacity: 1; }
+::view-transition-new(tab-1),
+::view-transition-new(tab-2),
+::view-transition-new(tab-3) { animation: fade-in 0.28s ease both; }
+
+/* 알약은 흐려지지 않는다 — 새 알약 하나만 그리고 자리만 옮긴다.
+   두 장을 겹쳐 흐리면 가운데서 둘 다 반투명해지는 구간이 생겨 한 번 작아진 것처럼 보였다.
+   칸 너비를 위에서 맞춰 놓았으니 옛 알약을 서둘러 걷을 이유도 없다. */
+::view-transition-old(tab-thumb) { animation: none; opacity: 0; }
+::view-transition-new(tab-thumb) { animation: none; opacity: 1; }
+
+/* 본문은 움직이지 않고 흐려졌다 밝아진다 — 위아래로 밀면 새로 그린 것처럼 보인다 */
+::view-transition-old(tagline) { animation: fade-out 0.16s ease both; }
+::view-transition-new(tagline) { animation: fade-in 0.26s ease 0.06s both; }
+
+/* 판은 자리와 크기가 부드럽게 맞춰지고, 안쪽 글은 그 안에서 서서히 갈린다 */
+::view-transition-group(card) {
+  animation-duration: 0.34s;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+/* 판은 자리와 크기만 맞춘다 — 흰색이 사라지는 구간이 없다 */
+::view-transition-old(card),
+::view-transition-new(card) { animation: none; opacity: 1; }
+
+/* 갈리는 건 판 안의 글 */
+::view-transition-old(card-body) { animation: fade-out 0.16s ease both; }
+::view-transition-new(card-body) { animation: fade-in 0.28s ease 0.08s both; }
+::view-transition-group(card-body) {
+  animation-duration: 0.34s;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs { transition: none; }
+  @view-transition { navigation: none; }
+}
+
+
+/* ── 변천사 — 카드를 옆으로 넘긴다 ────────────────── */
+
+.evo {
+  /* 판 여백까지 나가서 잘리는 자리가 판 끝이 되게 */
+  margin: 1.8rem -2.8rem 2.4rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 2.8rem, #000 calc(100% - 4.5rem), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 2.8rem, #000 calc(100% - 4.5rem), transparent 100%);
+  transition: mask-image 0.2s;
+}
+.evo::-webkit-scrollbar { display: none; }
+.evo[data-edge="start"] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 4.5rem), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 4.5rem), transparent 100%);
+}
+.evo[data-edge="end"] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 2.8rem);
+  mask-image: linear-gradient(to right, transparent 0, #000 2.8rem);
+}
+.evo[data-edge="none"] { -webkit-mask-image: none; mask-image: none; }
+.evo .track {
+  display: flex;
+  gap: 1rem;
+  padding: 0.4rem 2.8rem 0.6rem;
+  width: max-content;
+}
+.evo .card {
+  flex: 0 0 17rem;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  background: var(--card-2);
+  border-radius: 12px;
+  padding: 1rem 1.15rem 1.15rem;
+}
+.evo .at {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+.evo .card b {
+  font-family: var(--title);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 0.15rem;
+}
+.evo .card p {
+  margin: 0.3rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--prose);
+}
+.evo .row {
+  display: grid;
+  margin-top: 0.45rem;
+  /* 「다음이라면」 이 들어가는 폭 — 좁으면 이름표가 두 줄로 끊긴다 */
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  gap: 0 0.15rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.evo .row dt {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--ink-3);
+  padding-top: 0.25rem;
+}
+.evo .row dd { margin: 0; color: var(--prose); }
+.evo .row.next dd { color: var(--ink-2); }
+.evo .row b { color: var(--ink); font-weight: 700; }
+.evo .pic {
+  margin-top: 0.9rem;
+  height: 15rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.evo .pic.wide { align-items: center; }
+/* 크기 비교가 이야기인 줄 — 같은 배율로 놓고 높이는 그림에 맡긴다 */
+.evo .pic.free { height: auto; align-items: flex-end; }
+.evo .pic.free img { max-height: none; }
+.evo .pic img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  border-radius: 9px;
+  box-shadow: 0 1px 10px rgba(40, 35, 80, 0.14);
+}
+
+/* ── 숫자 몇 개 · 하루 장면 ──────────────────────── */
+
+.nums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 2.2rem 0 2.6rem;
+}
+.nums b {
+  display: block;
+  font-family: var(--title);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+/* 대표 숫자 하나 + 타일 — 소개 맨 위 */
+.impact-basis { grid-column: 1 / -1; margin: 0; font-family: var(--body); font-size: 0.75rem; color: var(--ink-3); }
+
+/* 막힌 지점 → 한 것 → 숫자 */
+.impact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.8rem;
+  margin: 1.4rem 0 0.6rem;
+  font-family: var(--body);
+}
+.impact section { display: flex; flex-direction: column; border-radius: 12px; padding: 1rem 1.1rem 1.1rem; background: var(--card-2); }
+.impact .lb { font-size: 0.7rem; color: var(--ink-3); }
+.prose .impact h3 { margin: 0.1rem 0 0.45rem; font-family: var(--body); font-size: 0.92rem; font-weight: 600; line-height: 1.45; color: var(--ink); }
+.prose .impact p { flex: 1; margin: 0; font-family: var(--body); font-size: 0.8rem; line-height: 1.55; color: var(--ink-2); }
+.impact .v { margin-top: 0.9rem; font-family: var(--title); font-size: 1.6rem; font-weight: 500; line-height: 1.1; color: var(--ink); }
+.impact .v small { display: block; margin-top: 0.2rem; font-size: 0.72rem; font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
+.impact-basis { margin: 0 0 2.2rem; }
+
+/* 전·후 하루 축의 기간 띠 색 — BeforeAfter 가 쓴다 */
+:root { --t1: #7c93d6; --t2: #5fa88c; --t3: #9a82d4; --cut: #c98a8a; }
+
+/* 계산 한 줄 — 칸 넷, 입력 칸만 짙게 */
+.chain {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0.4rem;
+  max-width: var(--measure);
+  margin: 0.8rem 0 1rem;
+  font-family: var(--body);
+}
+.chain .s { display: flex; flex-direction: column; padding: 0.6rem 0.75rem; border-radius: 10px; background: var(--card-2); }
+.chain .op { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-3); }
+.chain .v { font-family: var(--title); font-size: 1.3rem; font-weight: 600; line-height: 1.25; color: var(--ink); }
+.chain .nm { font-size: 0.74rem; line-height: 1.4; color: var(--ink-2); }
+.chain .key { background: var(--ink); }
+.chain .key .op, .chain .key .v, .chain .key .nm { color: var(--card); }
+
+/* 둘을 항목별로 — 표 선 없이 열만 맞춘다 */
+.versus {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 1.2rem;
+  max-width: var(--measure);
+  margin: 0.8rem 0 1rem;
+  font-family: var(--body);
+  font-size: 0.875rem;
+}
+.versus > span { padding: 0.45rem 0; }
+.versus .h { font-size: 0.75rem; font-weight: 600; color: var(--ink-3); }
+.versus .h code { color: var(--ink); }
+.versus .h small { display: block; font-weight: 400; }
+.versus .k { color: var(--ink-3); }
+.versus .v { font-weight: 600; color: var(--ink); }
+.versus .v small { display: block; font-size: 0.72rem; font-weight: 400; color: var(--ink-3); }
+
+/* 한 축 위의 사건 — 새벽 확대 · 기간 띠 */
+.doc-body .prose > figure.track { max-width: var(--measure); margin: 1.2rem 0 1.8rem; }
+.track svg { display: block; width: 100%; height: auto; font-family: var(--body); }
+.track .tick { font-size: 10px; fill: var(--ink-3); }
+.track .rail { fill: var(--ink); opacity: 0.06; }
+.track .b1 { fill: var(--t1); } .track .b2 { fill: var(--t2); } .track .b3 { fill: var(--t3); }
+.track .bmute { fill: var(--ink); opacity: 0.12; } .track .bcut { fill: var(--cut); }
+.track text.top { font-size: 11px; font-weight: 600; fill: var(--ink); opacity: 1; }
+.track text.top.bcut { fill: var(--cut); }
+.track .in { font-size: 10px; fill: var(--ink-2); }
+.track .pt { fill: var(--ink); } .track .pt.ring { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
+.track .miss { stroke: var(--cut); stroke-width: 2; }
+.track .pl { font-size: 11px; font-weight: 600; fill: var(--ink); } .track .pl.k-miss { fill: var(--cut); }
+.track .pl.k-small { font-weight: 400; font-size: 10px; fill: var(--ink-3); }
+.track .ps { font-size: 10px; fill: var(--ink-3); }
+.track .rg { fill: none; stroke: var(--ink); stroke-width: 1.3; } .track .rg.dashed { stroke: var(--ink-3); stroke-dasharray: 3 3; }
+.track .rl { font-size: 12px; font-weight: 700; fill: var(--ink); } .track .rl.dashed { font-size: 11px; font-weight: 500; fill: var(--ink-3); }
+.track.large .tick { font-size: 12px; }
+.track.large text.top, .track.large .pl { font-size: 13px; }
+.track.large .in, .track.large .ps, .track.large .pl.k-small { font-size: 12px; }
+.track.large .rl { font-size: 15px; } .track.large .rl.dashed { font-size: 12px; }
+
+/* 종료 — 무엇이 들어와 접었나. 대표 숫자 바로 아래 */
+.now {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  max-width: var(--measure);
+  margin: -1.4rem 0 2.2rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 12px;
+  background: var(--card-2);
+  font-family: var(--body);
+}
+.now .d { font-size: 0.72rem; line-height: 1.3; text-align: center; color: var(--ink-3); }
+.now .d b { display: block; font-size: 1.1rem; color: var(--ink); }
+.prose .now p { margin: 0; font-family: var(--body); font-size: 0.9rem; line-height: 1.5; color: var(--ink); }
+.now small { display: block; margin-top: 0.15rem; font-size: 0.78rem; color: var(--ink-2); }
+
+/* 소개 첫 화면 끝 — 다른 판으로 가는 두 칸 */
+.next {
+  display: grid;
+  /* 판이 하나뿐인 편은 한 칸 — 폭 전체로 늘지 않게 칸 폭을 고정한다 */
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.6rem;
+  max-width: var(--measure);
+  margin: 0 0 2.6rem;
+  font-family: var(--body);
+}
+.prose .next a { display: block; padding: 0.85rem 1.1rem; border-radius: 12px; background: var(--card-2); color: var(--ink); text-decoration: none; }
+.prose .next a:hover b { color: var(--link); }
+.next small { display: block; font-size: 0.72rem; color: var(--ink-3); }
+.next b { font-size: 0.95rem; font-weight: 600; }
+
+/* 소리 몇 개 — 언제 · 말 · 재생 */
+.voices {
+  display: grid;
+  gap: 0.6rem;
+  max-width: var(--measure);
+  margin: 1.8rem 0 2.2rem;
+}
+.voices > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  gap: 0 1rem;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  background: var(--card-2);
+}
+.voices .when { font-size: 0.8125rem; color: var(--ink-3); }
+.voices b { font-family: var(--body); font-weight: 600; font-size: 0.95rem; }
+.voices audio { height: 2rem; width: 11rem; }
+@media (max-width: 640px) {
+  .voices > div { grid-template-columns: 1fr; gap: 0.3rem; }
+  .voices audio { width: 100%; }
+}
+
+.nums span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
+.story { max-width: var(--measure); margin: 1.5rem 0 2.2rem; }
+.story > div {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 1rem;
+  padding: 0.45rem 0;
+}
+.story .at { font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-3); }
+.story p { margin: 0; font-size: 0.9375rem; text-wrap: pretty; }
+.story b { font-weight: 600; }
+
+/* ── 화면 몇 장 나란히 ────────────────────────────── */
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 8.5rem));
+  gap: 1.4rem 1.3rem;
+  margin: 2.1rem 0 2.5rem;
+}
+.strip figure { margin: 0; max-width: none; }
+.strip img {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.strip.plain { grid-template-columns: repeat(auto-fit, minmax(10rem, 12rem)); }
+.strip.plain img { border: 0; border-radius: 0; }
+.strip figcaption { margin-top: 0.55rem; max-width: none; }
+.strip figcaption b { color: var(--ink-2); font-weight: 600; }
+
+/* ── 상황 × 자리 표 ───────────────────────────────── */
+
+.matrix { max-width: none; margin: 2.1rem 0 2.5rem; overflow-x: auto; }
+.matrix table { width: 100%; border-collapse: collapse; }
+.matrix th, .matrix td {
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+  padding: 0.55rem 1.1rem 0.55rem 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+.matrix thead th {
+  padding-top: 0;
+  padding-bottom: 0.7rem;
+  color: var(--ink-3);
+}
+.matrix tbody th { width: 9rem; font-weight: 600; color: var(--ink); }
+.matrix tbody th .nt {
+  display: block;
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+.matrix td { color: var(--ink-2); }
+.matrix td:last-child { padding-right: 0; }
+
+/* ── 전 → 후 ─────────────────────────────────────── */
+
+/* 두 열 모두 바탕 없이. «후» 열에만 띠를 깔았더니 한쪽은 떠 있고 한쪽은 비어 둘 다 어색했고,
+   띠가 행마다 끊겨 흰 줄이 났다. 전은 흐리게, 후는 짙게 — 글자 색으로만 가른다. */
+.cmp { max-width: var(--measure); margin: 1.7rem 0 2.5rem; }
+.cmp .hd, .cmp .row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 0 1.4rem;
+  align-items: baseline;
+}
+.cmp .hd span { font-size: 0.75rem; color: var(--ink-3); padding-bottom: 0.3rem; }
+.cmp .hd .a { color: var(--accent); font-weight: 600; }
+.cmp .row { padding: 0.55rem 0; }
+.cmp .row b { font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+.cmp .row p { margin: 0; font-size: 0.875rem; line-height: 1.6; text-wrap: pretty; }
+.cmp .row .b { color: var(--ink-3); }
+.cmp .row .a { color: var(--ink); }
+
+/* ── 전과 후를 같은 하루 축에 ─────────────────────── */
+
+/* 들어오는 것과 남는 것을 한 그림에 겹쳐 놓는다. 두 가지를 따로 그리면
+   «알림 4번, 남는 기록 0» 같은 훅이 두 그림에 나뉘어 증명이 안 된다. */
+/* 글 기둥에 맞춘다 — figure 기본 max-width(44rem)와 좌우 끌어내기(-1.2rem)가 겹쳐
+   왼쪽만 삐져나오고 오른쪽엔 빈 자리가 남았다. .flow 와 같은 손 */
+.ba2 { max-width: var(--measure); margin: 1.6rem 0 2.2rem; }
+.doc-body .prose > figure.ba2 { margin-left: 0; margin-right: 0; }
+.ba2 svg { display: block; width: 100%; height: auto; font-family: var(--body); }
+.ba2 .rail { stroke: #e8e6ec; stroke-width: 15; stroke-linecap: round; }
+.ba2 .rail.good { stroke: #e4ecea; }
+.ba2 .rail.mute { stroke: #f2f0f5; }
+.ba2 .side { font-size: 10.5px; font-weight: 600; fill: var(--ink-3); }
+.ba2 .rowlb { font-size: 9px; fill: #9a95a8; }
+.ba2 .pt { fill: var(--ink-3); }
+.ba2 .pt.bad { fill: #c0392b; }
+.ba2 .pt.good { fill: #2e7d4f; }
+.ba2 .ptlb { font-size: 9px; fill: #c0392b; }
+.ba2 .ck { stroke: #2e7d4f; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ba2 .mid { font-size: 10px; fill: #9a95a8; }
+.ba2 .cnt { font-size: 10.5px; font-weight: 600; fill: var(--ink-3); }
+.ba2 .cnt.bad { fill: #c0392b; }
+.ba2 .cnt.good { fill: #2e7d4f; }
+.ba2 .band { stroke: #e0dde8; stroke-width: 1; }
+.ba2 .bandlb { font-size: 9.5px; fill: var(--ink-3); }
+.ba2 .div { stroke: #e8e6ec; stroke-width: 1; }
+.ba2 .axis { stroke: #c9c5d4; stroke-width: 1; }
+.ba2 .tick { font-size: 10px; fill: var(--ink-3); }
+.ba2 .span { fill: var(--ink); opacity: 0.05; }
+.ba2 .blk { opacity: 0.88; }
+.ba2 .t1 { fill: var(--t1); } .ba2 .t2 { fill: var(--t2); } .ba2 .t3 { fill: var(--t3); }
+.ba2 .bn { font-size: 10px; font-weight: 600; fill: #fff; }
+.ba2 .cutblk { stroke: var(--cut); stroke-width: 1; }
+.ba2-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-top: 0.5rem; font-size: 0.75rem; color: var(--ink-3); }
+.ba2-legend span { display: inline-flex; align-items: center; }
+.ba2-legend i { width: 0.8rem; height: 0.8rem; margin-right: 0.3rem; border-radius: 3px; }
+.ba2-legend i.t1 { background: var(--t1); } .ba2-legend i.t2 { background: var(--t2); } .ba2-legend i.t3 { background: var(--t3); }
+.ba2-legend i.cut { background: repeating-linear-gradient(45deg, var(--cut) 0 2px, transparent 2px 5px); }
+.ba2 figcaption { margin-top: 0.6rem; font-size: 0.8125rem; color: var(--ink-3); }
+
+/* ── 값을 그림으로 ────────────────────────────────── */
+
+/* 단위가 제각각인 값(횟수 · 칸 · 탭)은 막대로 못 견준다. 값마다 그 뜻을 그린다. */
+.vfig {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1.6rem 1.4rem;
+  margin: 1.6rem 0 1.2rem;
+}
+.vfig figure { margin: 0; }
+.vfig svg { display: block; margin-bottom: 0.6rem; }
+.vfig b {
+  display: block;
+  font-family: var(--title);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.vfig p { margin: 0.25rem 0 0; font-size: 0.8125rem; line-height: 1.6; color: var(--ink-2); }
+
+/* ── 결정을 한 축에 ───────────────────────────────── */
+
+/* 간격은 날짜가 아니라 차례로 고르게 벌린다 — 날짜 비례로 하면 몰린 자리의
+   라벨이 서로 눌린다. 본문 폭(40rem)보다 넓으므로 가로로 민다. */
+.tml { max-width: var(--measure); margin: 1.6rem 0 2.2rem; }
+.doc-body .prose > figure.tml { margin-left: 0; margin-right: 0; }
+.tml-scroll { overflow-x: auto; padding-bottom: 0.5rem; }
+.tml svg { display: block; font-family: var(--body); }
+.tml .rail { stroke: #c9c5d4; stroke-width: 1; }
+.tml .tick { stroke: #dcd8e4; stroke-width: 1; }
+.tml .stem { stroke: #8a6a3c; stroke-width: 1.2; opacity: 0.45; }
+.tml .dot { fill: var(--ink-3); }
+.tml .dot.big { fill: #8a6a3c; }
+.tml .at { font-size: 10.5px; fill: var(--ink-3); }
+.tml .nm { font-size: 11.5px; fill: var(--ink-2); }
+.tml .sz {
+  font-family: var(--title);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+.tml .shot { cursor: zoom-in; }
+.tml-track { position: relative; }
+.tml-scroll {
+  position: relative;
+  z-index: 1;
+  /* 축의 칸은 SVG 안이라 CSS 스냅이 안 먹는다 — 안착은 스크립트가 한다 */
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  /* 양 끝을 흐려 더 밀 것이 있음을 알린다. 끝에 닿으면 그쪽은 안 흐린다.
+     창은 이 칸 밖이라 테두리가 같이 흐려지지 않는다 */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 3.5rem, #000 calc(100% - 3.5rem), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 3.5rem, #000 calc(100% - 3.5rem), transparent 100%);
+  transition: mask-image 0.2s;
+}
+.tml-scroll::-webkit-scrollbar { display: none; }
+.tml[data-edge="start"] .tml-scroll {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), transparent 100%);
+}
+.tml[data-edge="end"] .tml-scroll {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 3.5rem);
+  mask-image: linear-gradient(to right, transparent 0, #000 3.5rem);
+}
+.tml[data-edge="none"] .tml-scroll { -webkit-mask-image: none; mask-image: none; }
+
+/* 가운데 창 — 여기 든 항목이 아래 칸에 펼쳐진다. 위치와 높이는 스크립트가 축 내용에 맞춘다.
+   두 겹이다: 바탕은 축 뒤에 깔리고, 테두리만 축 위로 올라온다. 한 겹이면 지나가는
+   그림이 테두리를 덮어 「지금 보는 칸」의 경계가 끊긴다. */
+.tml-win {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 10px;
+}
+.tml-win.bg {
+  z-index: 0;
+  background: color-mix(in srgb, var(--accent) 9%, var(--card));
+}
+.tml-win.fr {
+  z-index: 2;
+  /* 1.5px 는 보통 화면에서 1px 로 깎여 바탕 색과 구분이 안 된다 */
+  border: 2px solid var(--accent);
+  /* 테두리 겹은 눈에만 있다 — 밀기와 날짜 누르기는 그대로 축이 받는다 */
+  pointer-events: none;
+}
+.tml-win.fr .chip { pointer-events: auto; }
+.tml-win .chip {
+  position: absolute;
+  /* 테두리를 반반 걸친다 — 높이의 절반을 스스로 끌어올리므로 글자 크기가 바뀌어도 안 어긋난다.
+     absolute 의 0 은 테두리 안쪽이라 테두리 두께만큼 도로 올린다 */
+  top: -2px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  /* 창 테두리와 같은 선을 둘러 칩이 창에 달린 이름표로 읽히게 한다.
+     채우지 않는 까닭은 «--accent» 가 낮에 짙고 밤에 밝아, 채우면 밤에만 밝기가
+     뒤집혀 어두운 화면에서 이 칩만 떠 보이기 때문이다
+     (2026-09-28 시안 docs/explore/chip-night.html 의 B) */
+  padding: calc(0.34rem - 2px) calc(0.8rem - 2px);
+  border: 2px solid var(--accent);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--accent);
+  font-size: 0.7rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.tml .it.hit { cursor: pointer; }
+.tml .it.hit:hover .nm,
+.tml .it.sel .nm { fill: var(--accent); font-weight: 600; }
+.tml .it.hit:hover .at,
+.tml .it.sel .at { fill: var(--accent); }
+.tml .it.sel .dot { fill: var(--accent); }
+.tml .it:focus { outline: none; }
+.tml .it:focus-visible .zone { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+
+/* 창 아래 칸 — 누른 결정 하나만 펼친다. 카드 아홉을 세로로 쌓지 않아 편이 짧아진다 */
+.tml-open {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 1.3rem;
+  align-items: start;
+  margin-top: 1rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--card));
+  min-height: 10rem;
+}
+.tml-open .shot { width: 150px; }
+.tml-open .shot.none { width: 0; }
+.tml-open .shot img {
+  display: block;
+  width: 100%;
+  border-radius: 7px;
+  box-shadow: 0 3px 12px rgba(30, 25, 60, 0.13);
+  cursor: zoom-in;
+}
+.tml-open .d { font-size: 0.75rem; color: var(--ink-3); }
+.tml-open h4 {
+  margin: 0 0 0.1rem;
+  font-family: var(--title);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.tml-open dl {
+  margin: 0.6rem 0 0;
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 0.15rem 0.7rem;
+  font-size: 0.875rem;
+}
+.tml-open dt { padding-top: 0.1rem; font-size: 0.78rem; color: var(--ink-3); }
+.tml-open dd { margin: 0; color: var(--ink-2); }
+.tml figcaption { margin-top: 0.5rem; font-size: 0.8125rem; color: var(--ink-3); }
+
+/* ── 시안 판을 한 줄로 ────────────────────────────── */
+
+/* 후보를 그려 놓고 고른 판들. 세로로 쌓으면 이 절이 본문보다 무거워진다.
+   미는 손은 변천사 카드·개발기 축과 같다 — 편 안에서 미는 법이 하나가 되게. */
+.reel { max-width: var(--measure); margin: 1.5rem 0 2.2rem; }
+.doc-body .prose > figure.reel { margin-left: 0; margin-right: 0; }
+.reel-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  margin: 0 -2.8rem;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 2.8rem, #000 calc(100% - 2.8rem), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 2.8rem, #000 calc(100% - 2.8rem), transparent 100%);
+  transition: mask-image 0.2s;
+}
+.reel-scroll::-webkit-scrollbar { display: none; }
+.reel[data-edge="start"] .reel-scroll {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.8rem), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.8rem), transparent 100%);
+}
+.reel[data-edge="end"] .reel-scroll {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 2.8rem);
+  mask-image: linear-gradient(to right, transparent 0, #000 2.8rem);
+}
+.reel[data-edge="none"] .reel-scroll { -webkit-mask-image: none; mask-image: none; }
+
+.reel .track { display: flex; gap: 1rem; padding: 0.2rem 2.8rem 1rem; width: max-content; }
+.reel .track > figure {
+  flex: 0 0 11rem;
+  margin: 0;
+  position: relative;
+  scroll-snap-align: center;
+}
+.reel .track img {
+  display: block;
+  width: 100%;
+  border-radius: 9px;
+  box-shadow: 0 3px 14px rgba(30, 25, 60, 0.13);
+  cursor: zoom-in;
+}
+.reel .cnt {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  padding: 0.2rem 0.5rem;
+  border-radius: 20px;
+  background: var(--accent);
+  color: var(--card);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+.reel .track figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.reel .track figcaption b {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-family: var(--title);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+/* 그림은 크게 보기, 이 링크가 그 판으로 — 누르는 자리를 둘로 가른다 */
+.reel .track figcaption a {
+  display: inline-block;
+  margin-top: 0.25rem;
+  color: var(--accent);
+  font-size: 0.74rem;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.reel .cap { margin-top: 0.2rem; font-size: 0.8125rem; color: var(--ink-3); }
+
+/* ── 반반 판 ──────────────────────────────────────── */
+
+/* 편 맨 위. 왼쪽은 말, 오른쪽은 진짜 화면 — 기기 틀은 그리지 않는다.
+   원티드 챔피언십 인기 상위 판에서 가져온 꼴(docs/explore/backtrack-format.html D). */
+.pnl {
+  max-width: var(--measure);
+  margin: 1.6rem 0 2.4rem;
+  padding: 2rem 2.2rem 2.2rem;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 62%, var(--card));
+}
+.pnl-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 2.2rem;
+  align-items: center;
+}
+.pnl-l {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.pnl h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--title);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.pnl-s { margin: 0; font-size: 0.92rem; line-height: 1.6; color: var(--ink-2); }
+.pnl-chips { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 1.4rem; }
+.pnl-chips span {
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 0.74rem;
+  color: var(--ink-3);
+}
+.pnl-chips b {
+  font-family: var(--title);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.pnl-shot img { display: block; width: 100%; border-radius: 12px; box-shadow: var(--shadow); }
+/* 컴포넌트로 그린 화면이 들어오면 그쪽 바깥 여백은 판이 맡는다 */
+.pnl-b { margin: 1.1rem 0 0; font-size: 0.78rem; color: var(--ink-3); }
+
+/* ── 번호를 얹은 화면 ─────────────────────────────── */
+
+/* 캡션 한 줄은 어디를 볼지 알려 주지 못한다. 번호가 읽는 순서를 정한다. */
+.mrk { max-width: var(--measure); margin: 1.6rem 0 2.2rem; }
+.doc-body .prose > figure.pnl,
+.doc-body .prose > figure.mrk { margin-left: 0; margin-right: 0; }
+/* 판 안에 들어온 컴포넌트는 제 폭을 주장하지 않는다 */
+.pnl-shot figure { max-width: 100%; margin: 0; }
+.pnl-shot .caps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pnl-shot .voices > div { grid-template-columns: 1fr; gap: 0.3rem; }
+.pnl-shot .voices audio { width: 100%; }
+/* 폰 세로 캡처는 판을 혼자 길게 만든다 */
+.pnl-shot img { max-width: 100%; max-height: 30rem; width: auto; margin: 0 auto; }
+.pnl-2.solo { grid-template-columns: 1fr; }
+/* 화면을 못 세운 판은 한 단이라 칩이 세로로 길어진다 — 가로로 눕혀 폭을 쓴다 */
+.pnl-2.solo .pnl-chips { flex-direction: row; flex-wrap: wrap; }
+.pnl-2.solo .pnl-chips span { flex: 1 1 11rem; }
+/* 어떤 컴포넌트가 들어와도 판 밖으로는 안 나간다 */
+.pnl-shot { min-width: 0; overflow: hidden; }
+.pnl-shot .stb-row { min-width: 0; }
+.mrk-fig { position: relative; padding: 0 21%; }
+.mrk-shot { position: relative; overflow: hidden; border-radius: 12px; box-shadow: var(--shadow); }
+.mrk-shot img { display: block; width: 100%; }
+.mrk-note {
+  position: absolute;
+  display: flex;
+  gap: 0.45rem;
+  width: 19%;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.mrk-note.left { left: 0; }
+.mrk-note.right { right: 0; }
+.mrk-note i {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--card);
+  font-style: normal;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  text-align: center;
+}
+/* 좁은 화면에서는 옆이 아니라 아래로 — 번호는 목록이 이어받는다 */
+.mrk-list { display: none; }
+
+@media (max-width: 860px) {
+  .pnl-2 { grid-template-columns: 1fr; gap: 1.4rem; }
+  .pnl-2 .pnl-shot { order: -1; }
+  .mrk-fig { padding: 0; }
+  .mrk-note { display: none; }
+  .mrk-list {
+    display: block;
+    margin: 0.9rem 0 0;
+    padding-left: 1.3rem;
+    font-size: 0.86rem;
+    color: var(--ink-2);
+  }
+  .mrk-list li { margin: 0.3rem 0; }
+}
+
+/* ── 잡아 끌어 미는 줄 ───────────────────────────── */
+
+/* 마우스에만 해당한다 — 트랙패드는 두 손가락, 마우스는 휠 + Shift 도 그대로 */
+.tml-scroll,
+.reel-scroll { cursor: grab; }
+.tml-scroll.grabbing,
+.reel-scroll.grabbing { cursor: grabbing; user-select: none; }
+
+/* ── 눌러서 크게 ──────────────────────────────────── */
+
+/* 편에 들어가는 화면 그림은 본문 폭에 맞춰 원본의 10~30% 로 줄어든다.
+   그 안의 글자가 보여 주려던 것일 때가 있어 원본으로 열 길을 둔다. */
+.zoombox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 좌우는 거의 붙인다 — 세로로 긴 그림이라 높이가 폭을 정하고, 옆 여백은 그 나머지다 */
+  padding: 1.2rem 0.75rem;
+  background: rgba(22, 19, 32, 0.84);
+}
+.zoombox[hidden] { display: none; }
+
+/* 손 모양도 CSS 로 — 갈아 끼운 그림에 스크립트가 다시 손대지 않는다 */
+.prose img[src^="/p/"] { cursor: zoom-in; }
+.zoombox img {
+  /* 원본 크기에 묶이면 세로 그림이 화면 가운데 작게 뜨고 양옆만 비었다 — 높이를 채운다 */
+  height: min(96vh, 1100px);
+  width: auto;
+  max-width: 98vw;
+  border-radius: 14px;
+  background: var(--paper, #fff);
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.45);
+}
+.zoombox .x {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.4rem;
+  padding: 0.2rem 0.5rem;
+  border: 0;
+  background: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #fff;
+  opacity: 0.75;
+  cursor: pointer;
+}
+.zoombox .x:hover { opacity: 1; }
+
+/* ── 이럴 때 이렇게 ───────────────────────────────── */
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  gap: 1.5rem 2.5rem;
+  margin: 1.6rem 0 2.4rem;
+}
+.cases section { padding-top: 0; }
+.cases h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.cases p { margin: 0; font-size: 0.875rem; color: var(--ink-2); text-wrap: pretty; }
+.cases b { color: var(--ink); font-weight: 600; }
+
+/* ── 흐름 도식 ────────────────────────────────────── */
+
+/* 본문 폭 안에 선다. 그림(figure)의 좌우 끌어내기(-1.2rem)와 max-width:none 이 겹쳐
+   글 기둥 양옆으로 삐져나왔다 — Compare 처럼 --measure 에 맞춘다. */
+.flow { max-width: var(--measure); margin: 2.3rem 0 2.6rem; }
+.doc-body .prose > figure.flow { margin-left: 0; margin-right: 0; }
+.flow ol {
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: 0;
+  padding: 0;
+}
+.flow li {
+  position: relative;
+  padding: 1rem 1.1rem 0 0;
+}
+.flow li::before {
+  content: "";
+  position: absolute;
+  top: -4.5px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.5px var(--rule-mid);
+}
+.flow li.key::before { background: var(--link); box-shadow: none; }
+.flow .at { display: block; font-family: var(--mono); font-size: 0.6875rem; color: var(--ink-3); }
+.flow .nm { display: block; margin-top: 0.15rem; font-size: 0.875rem; font-weight: 500; }
+.flow li.key .nm { color: var(--link); }
+.flow .nt { display: block; margin-top: 0.1rem; font-size: 0.75rem; color: var(--ink-3); line-height: 1.5; }
+
+/* ── 그림 ─────────────────────────────────────────── */
+
+figure { margin: 2.1rem 0 2.4rem; max-width: 44rem; }
+figure.wide { max-width: none; }
+figure img, figure video { display: block; width: 100%; height: auto; }
+figure.phone img, figure.phone video { max-width: 19rem; }
+figcaption {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  margin-top: 0.6rem;
+  line-height: 1.6;
+  max-width: 34rem;
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 1.6rem 1.3rem;
+  margin: 2.1rem 0 2.4rem;
+}
+.shots figure { margin: 0; }
+.shots img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--rule);
+}
+.shots figcaption { margin-top: 0.45rem; }
+
+/* ── 흐름 도식 (.dg) — 옮겨 온 본문이 쓰는 이름 ────── */
+
+.dg {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin: 2.2rem 0 2.4rem;
+  max-width: var(--measure);
+}
+.dg-node { flex: 1; min-width: 6.5rem; display: flex; flex-direction: column;
+           font-size: 0.8125rem; line-height: 1.55; }
+.dg-node b { font-weight: 600; }
+.dg-node span { color: var(--ink-3); }
+.dg-node.key b { color: var(--link); }
+.dg-arr { color: var(--ink-3); font-size: 0.8125rem; }
+.dg-stack { display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+
+/* ── 밤낮 다른 판 ─────────────────────────────────── */
+
+/* light-dark() 는 색만 바꾸는 함수라 display 에는 못 쓴다 — 두 갈래로 적는다.
+   ⚠ «:root» 를 앞에 세워 특이성을 한 단 올린다. 맨몸 «.only-dark» 는 «.pnl-shot img»
+   (클래스+태그)에 져서 낮 판에 밤 그림이 같이 떴다 */
+:root .only-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .only-dark { display: block; }
+  :root:not([data-theme="light"]) .only-light { display: none; }
+}
+:root[data-theme="dark"] .only-dark { display: block; }
+:root[data-theme="dark"] .only-light { display: none; }
+/* 밤 판 OS 에서 낮 판을 고르면 위 미디어쿼리가 빠지므로 제자리로 돌아온다 */
+
+/* ── 꼬리 ─────────────────────────────────────────── */
+
+.foot {
+  margin-top: 5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8125rem;
+}
+.foot .ics { display: inline-flex; gap: 0.7rem; }
+.foot .ics img { display: block; width: 1.2rem; height: 1.2rem; opacity: 0.75; }
+.foot .ics a:hover img { opacity: 1; }
+.foot a { color: var(--ink-3); text-decoration: none; }
+.foot a:hover { color: var(--ink-2); }
+
+/* ── 편마다 쓰는 것 ───────────────────────────────── */
+/* 좁은 화면 절보다 앞에 둔다 — 겹치는 선택자가 생겨도 좁은 화면이 이기게 */
+
+/* 갤럭시 음성 브리지 도식 둘(components/gvb) — 기기 · 시간표. 색은 토큰으로, 밤 판에서 뒤집힌다 */
+.doc-body .prose > figure.gvb { max-width: var(--measure); margin: 1.2rem 0 1.8rem; }
+.gvb svg { display: block; width: 100%; height: auto; font-family: var(--body); }
+/* 캡슐 상태 넷 — 캡슐 자체는 앱 화면이라 밤에도 색을 안 바꾼다 */
+.caps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.cap-cell { background: #232228; border-radius: 10px; padding: 1.5rem .25rem 1rem;
+  display: flex; flex-direction: column; align-items: center; gap: .9rem; }
+.cap-cell small { font: .75rem/1.3 var(--body); color: #a9a6b5; text-align: center; }
+/* ⚠ .cap 은 두 글자라 다른 데와 부딪힌다 — 쓰이는 자리 안에 가둔다.
+   전역이던 때 밀어서 보기 캡션(.reel .cap)이 이 알약 배경과 42px 높이를 물려받았다. */
+.caps-grid .cap { display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 15px; box-sizing: border-box;
+  border-radius: 21px; background: #f4f4f2; border: 1px solid rgba(255,255,255,.56);
+  box-shadow: 0 1px 3px rgba(0,0,0,.33), 0 6px 16px rgba(0,0,0,.34);
+  font: 500 13px/1 -apple-system, BlinkMacSystemFont, var(--body); letter-spacing: -.2px; color: #1a1a1a; white-space: nowrap; }
+.caps-grid .cap i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.caps-grid .cap b { display: flex; align-items: center; gap: 3px; }
+.caps-grid .cap em { display: block; width: 2px; border-radius: 1px; background: rgba(33,33,33,.88); }
+.caps-grid .cap.rec { --c: #ff3b30; } .caps-grid .cap.run { --c: #007aff; }
+.caps-grid .cap.ok { --c: #28cd41; } .caps-grid .cap.none { --c: #8e8e93; }
+@media (max-width: 760px) { .caps-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* 좁은 화면에선 글자가 5px 로 줄어 못 읽는다 → 도식만 옆으로 밀어 본다 */
+@media (max-width: 640px) {
+  .gvb { overflow-x: auto; }
+  .gvb svg { min-width: 560px; }
+}
+.gvb .f-ink { fill: var(--ink); } .gvb .f-ink2 { fill: var(--ink-2); }
+.gvb .f-card { fill: var(--card); } .gvb .f-screen { fill: color-mix(in srgb, var(--ink) 88%, var(--card)); }
+.gvb .f-base { fill: color-mix(in srgb, var(--ink) 80%, var(--card)); }
+.gvb .f-rec { fill: #e0564f; } .gvb .f-t3 { fill: var(--t3); }
+.gvb .f-cap { fill: #f3f1f7; }
+.gvb .s-edge { stroke: color-mix(in srgb, var(--ink) 20%, transparent); }
+.gvb .s-wire { stroke: var(--ink-2); stroke-width: 2; fill: none; } .gvb .s-wire.t { stroke-width: 1.4; }
+.gvb .s-lane line { stroke: var(--ink); stroke-opacity: 0.12; }
+.gvb .s-wave { stroke: #221f2b; stroke-width: 1.6; stroke-linecap: round; }
+.gvb .t-h { font-size: 14px; font-weight: 700; fill: var(--ink); } .gvb .t-h.s { font-size: 12px; font-weight: 600; }
+.gvb .t-b { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.gvb .t-n { font-size: 11px; fill: var(--ink-3); }
+.gvb .t-s { font-size: 10px; fill: var(--ink-3); }
+.gvb .t-in { font-size: 10.5px; fill: var(--ink); }
+.gvb .t-key { font-size: 11px; font-weight: 600; fill: var(--card); } .gvb .t-key.s { font-size: 10px; }
+.gvb .t-on { font-size: 10px; font-weight: 700; fill: #fff; } .gvb .t-on.s { font-size: 8.5px; font-weight: 400; }
+.gvb .t-cap { font-size: 9px; font-weight: 600; fill: #221f2b; }
+
+/* 세션 탭 — 크롬 탭바 전 · 후 (components/st/TabBar.astro). 탭바 바탕은 토큰, 지금 그룹만 크롬 파랑 */
+.doc-body .prose > figure.stb:not(.wide) { max-width: var(--measure); margin: 1.4rem 0 1.8rem; }
+.stb-row { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: 0.3rem 0.6rem; align-items: center; margin-bottom: 1rem; }
+.stb-lb { font: 600 0.75rem var(--body); color: var(--ink-3); }
+.stb-bar { display: flex; align-items: flex-end; gap: 2px; height: 2.3rem; padding: 0 0.45rem; overflow: hidden;
+  border-radius: 10px 10px 0 0; background: color-mix(in srgb, var(--ink) 9%, var(--card)); }
+.stb-note { grid-column: 2; font: 0.75rem/1.4 var(--body); color: var(--ink-3); }
+.stb-t { display: flex; align-items: center; gap: 0.3rem; min-width: 0; height: 1.85rem; padding: 0 0.5rem;
+  border-radius: 8px 8px 0 0; font: 0.72rem var(--body); color: var(--ink-2); white-space: nowrap; }
+.stb-t i { flex: none; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--ink-3); }
+.stb-t em { font-style: normal; overflow: hidden; text-overflow: clip; }
+.stb-t.thin { flex: 1 1 0; padding: 0 0.22rem; }
+.stb-t.act { background: var(--card); color: var(--ink); }
+.stb-grp { display: flex; align-items: flex-end; gap: 2px; margin-right: 0.2rem; }
+.stb-grp b { flex: none; white-space: nowrap; align-self: center; margin: 0 0.1rem; padding: 0.16rem 0.5rem; border-radius: 6px; font: 600 0.7rem var(--body);
+  color: var(--ink-2); background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.stb-grp.on b { color: #fff; background: #1a73e8; }
+.stb-grp.on .stb-t { flex: 0 1 6rem; box-shadow: inset 0 -2px #1a73e8; }
+.stb-grp.on .stb-t i { background: #1a73e8; }
+.stb-t.loose { flex: 0 1 6.5rem; margin-left: auto; }
+.stb-bar > .stb-grp:not(.on) { align-self: center; }
+@media (max-width: 640px) {
+  .stb { overflow-x: auto; }
+  .stb-row { min-width: 560px; }
+}
+
+/* Claude 워치 — 접기 전 화면 (components/cw/Rows.astro). 터미널 화면이라 낮 · 밤 모두 어두운 판.
+   표식 색 · 배경 틴트 · 컨텍스트 % 단계는 claude-watch cards.py 의 값 그대로 */
+.doc-body .prose > figure.cwr:not(.wide) { max-width: var(--measure); margin: 1.4rem 0 1.8rem; }
+.cwr-panel { padding: 0.6rem 0.55rem 0.5rem; border-radius: 10px 10px 0 0; background: #16151a; }
+.cwr-card { padding: 0.28rem 0.5rem; border-radius: 6px; margin-bottom: 0.25rem; }
+.cwr-card.bg-att { background: rgb(82, 60, 28); }
+.cwr-card.bg-idle { background: rgb(50, 45, 39); }
+.cwr-card.bg-done { background: rgb(48, 58, 46); }
+.cwr-card.bg-standby { background: rgb(40, 46, 42); }
+.cwr-card.bg-work { background: rgb(32, 37, 44); }
+.cwr-h { display: flex; align-items: baseline; gap: 0.5rem; font: 0.78rem/1.6 var(--mono); color: #d8d4e2; }
+.cwr-m { flex: none; width: 0.8rem; font-weight: 700; }
+.m-att { color: rgb(238, 205, 95); }
+.m-idle { color: rgb(224, 150, 80); }
+.m-done { color: rgb(130, 180, 120); }
+.m-standby { color: rgb(110, 150, 120); }
+.m-work { color: rgb(105, 165, 215); }
+.m-inact { color: rgb(120, 170, 135); }
+.cwr-n { white-space: nowrap; }
+.cwr-dots { flex: 1 1 auto; min-width: 0.5rem; }
+.cwr-s { flex: none; color: #9a95a8; }
+.cwr-c { flex: none; white-space: nowrap; }
+.c-dim { color: rgb(150, 144, 137); }
+.c-amber { color: rgb(220, 170, 80); }
+.c-coral { color: rgb(210, 100, 85); font-weight: 700; }
+.cwr-md { flex: none; color: #8b869a; }
+.cwr-b { padding-left: 1.3rem; font: 0.78rem/1.6 var(--mono); color: #b3aec2; }
+.cwr-inact { padding: 0.3rem 0.5rem; border-radius: 6px; background: rgb(33, 32, 30); }
+.cwr-tot { margin-top: 0.55rem; padding: 0 0.5rem; font: 0.75rem var(--mono); color: #8b869a; }
+.cwr-tot i { font-style: normal; padding: 0 0.45rem; }
+.cwr-bar { display: flex; flex-wrap: wrap; gap: 0.3rem 2rem; padding: 0.4rem 1.05rem 0.45rem;
+  border-radius: 0 0 10px 10px; background: #2a2833; font: 0.72rem var(--mono); color: #b3aec2; }
+.cwr-bar b { font-weight: 400; letter-spacing: -0.05em; }
+.cwr-bar b.f { color: #8fa9d8; }
+.cwr-bar b.e { color: #55526a; }
+.cwr-bar i { font-style: normal; padding: 0 0.4rem; color: #8b869a; }
+@media (max-width: 640px) {
+  .cwr-h, .cwr-b { font-size: 0.7rem; }
+  .cwr-bar { font-size: 0.66rem; gap: 0.25rem 1rem; }
+}
+
+/* 오픈 포지션 보드 — 화면 모형 (components/mjb/Board.astro). 실제 보드가 밝은 화면이라 토큰을 그대로 쓴다 */
+.doc-body .prose > figure.mjb:not(.wide) { max-width: var(--measure); margin: 1.4rem 0 1.8rem;
+  border-radius: 14px; background: color-mix(in srgb, var(--ink) 4%, var(--card)); overflow: hidden; }
+.mjb-head { padding: 0.9rem 1rem 0.1rem; }
+.mjb-head b { font: 700 0.95rem var(--body); }
+.mjb-head span { display: block; font: 0.76rem var(--body); color: var(--ink-3); margin-top: 0.1rem; }
+.mjb-top { padding: 0.6rem 0.7rem 0.9rem; }
+.mjb-top .mjb-r { background: var(--card); border-radius: 10px; margin-bottom: 0.3rem;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 10%, transparent); }
+.mjb-r { display: flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.65rem;
+  font: 0.82rem var(--body); color: var(--ink-2); }
+.mjb-f { flex: none; font-style: normal; font-size: 0.68rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 5px; }
+.mjb-f.new { color: #fff; background: #2f6bd8; }
+.mjb-f.gone { color: var(--ink-3); background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.mjb-d { flex: none; font-style: normal; font-size: 0.7rem; font-weight: 600; color: #b4562f; }
+.mjb-k { flex: none; font-weight: 600; color: var(--ink); }
+.mjb-role { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mjb-s { flex: none; font-variant-numeric: tabular-nums; font-weight: 700; }
+.mjb-s.hi { color: #2f7d4f; }
+.mjb-s.mid { color: #8a6a3c; }
+.mjb-s.lo { color: var(--ink-3); }
+.mjb-s.none { font-size: 0.72rem; font-weight: 500; color: var(--ink-3); }
+.mjb-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0 0.7rem 0.6rem; }
+.mjb-t { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.24rem 0.55rem; border-radius: 999px;
+  font: 0.74rem var(--body); color: var(--ink-3); background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.mjb-t.on { color: var(--card); background: var(--ink); }
+.mjb-t em { font-style: normal; font-size: 0.66rem; font-weight: 700; padding: 0 0.28rem; border-radius: 999px;
+  color: #fff; background: #2f6bd8; }
+.mjb-t.on em { color: var(--ink); background: var(--card); }
+.mjb-list { background: var(--card); }
+.mjb-list .mjb-r + .mjb-r { box-shadow: inset 0 1px color-mix(in srgb, var(--ink) 8%, transparent); }
+.mjb-foot { padding: 0.55rem 0.9rem 0.7rem; font: 0.72rem var(--body); color: var(--ink-3); }
+@media (max-width: 640px) {
+  .mjb-r { font-size: 0.74rem; gap: 0.35rem; }
+  .mjb-t { font-size: 0.68rem; }
+}
+
+/* 갈라져 있던 여드레 (components/mjb/Drift.astro) — 머지한 줄과 매일 도는 줄 */
+.doc-body .prose > figure.drift:not(.wide) { max-width: var(--measure); margin: 1.4rem 0 1.8rem; }
+.drift svg { width: 100%; height: auto; overflow: visible; }
+.drift .rail { stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: 2; }
+.drift .rail.stale { stroke: #c2705f; stroke-dasharray: 3 5; }
+.drift .dot { fill: #6d8fd8; }
+.drift .dot.stale { fill: #c2705f; }
+.drift .dl { font: 600 11px var(--body); fill: var(--ink-3); }
+.drift .dn { font: 600 12px var(--body); fill: var(--ink-2); }
+.drift .dn.stale { fill: #b4562f; }
+.drift .dn.fix { fill: #2f7d4f; }
+.drift .dt { font: 600 11px var(--body); fill: var(--ink-3); }
+.drift .dt.fix { fill: #2f7d4f; }
+.drift .ds { font: 11px var(--body); fill: var(--ink-3); }
+.drift .mail { font-size: 12px; fill: var(--ink-3); }
+.drift .join { fill: none; stroke: #2f7d4f; stroke-width: 2; }
+
+/* 손으로 그린 모형도 그림이다 — wide 를 주면 Fig 처럼 글 폭을 뚫는다 */
+.doc-body .prose > figure.cwr.wide,
+.doc-body .prose > figure.mjb.wide,
+.doc-body .prose > figure.stb.wide,
+.doc-body .prose > figure.drift.wide { max-width: none; margin: 1.6rem 0 2rem; }
+.doc-body .prose > figure.cwr.wide .cwr-h,
+.doc-body .prose > figure.cwr.wide .cwr-b { font-size: 0.9rem; }
+.doc-body .prose > figure.mjb.wide .mjb-r { font-size: 0.92rem; padding: 0.62rem 0.85rem; }
+.doc-body .prose > figure.mjb.wide .mjb-t { font-size: 0.82rem; padding: 0.3rem 0.7rem; }
+.doc-body .prose > figure.mjb.wide .mjb-head { padding: 1.1rem 1.2rem 0.2rem; }
+.doc-body .prose > figure.mjb.wide .mjb-head b { font-size: 1.05rem; }
+
+/* Claude 워치 — 상태 표식 여섯 장 (components/cw/Marks.astro). 앱 편의 Strip 자리 */
+.marks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 0.9rem; margin: 1.4rem 0 1.8rem; }
+.marks figure { margin: 0; }
+.marks .mk { padding: 0.5rem 0.6rem 0.55rem; border-radius: 9px; background: #16151a; min-height: 3.4rem; }
+.marks .mk.bg-att { background: rgb(82, 60, 28); }
+.marks .mk.bg-idle { background: rgb(50, 45, 39); }
+.marks .mk.bg-done { background: rgb(48, 58, 46); }
+.marks .mk.bg-standby { background: rgb(40, 46, 42); }
+.marks .mk.bg-work { background: rgb(32, 37, 44); }
+.marks .mk.bg-inact { background: rgb(33, 32, 30); }
+.marks .mk-h { display: flex; align-items: baseline; gap: 0.45rem; font: 0.78rem/1.5 var(--mono); color: #d8d4e2; }
+.marks .mk-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.marks .mk-b { padding-left: 1.25rem; font: 0.74rem/1.5 var(--mono); color: #b3aec2; }
+.marks figcaption { margin-top: 0.4rem; font: 0.76rem/1.5 var(--body); color: var(--ink-3); }
+.marks figcaption b { color: var(--ink-2); }
+@media (max-width: 640px) {
+  .marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 커리어 레이더 — 판 셋 모형 (components/cr/). 실제 대시보드에 회사 실명이 있어 캡처 대신 모형을 둔다 */
+.doc-body .prose > figure.crg:not(.wide) { max-width: var(--measure); }
+.doc-body .prose > figure.crg { margin: 1.4rem 0 1.8rem; }
+.doc-body .prose > figure.crg.wide { max-width: none; margin: 1.6rem 0 2rem; }
+.crg-wrap { overflow-x: auto; border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 4%, var(--card)); }
+.crg table { border-collapse: collapse; width: 100%; min-width: 46rem; }
+.crg th, .crg td { padding: 0.5rem 0.6rem; text-align: left; vertical-align: top;
+  box-shadow: inset 0 1px color-mix(in srgb, var(--ink) 8%, transparent); }
+.crg thead th { box-shadow: none; font: 600 0.74rem var(--body); color: var(--ink-3); white-space: nowrap; }
+.crg tbody th { font: 700 0.84rem var(--body); color: var(--ink); white-space: nowrap; }
+.crg-chips { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.crg-k { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.16rem 0.45rem; border-radius: 6px;
+  font: 0.74rem var(--body); color: var(--ink-2); background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.crg-k em { font-style: normal; font-size: 0.64rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  padding: 0 0.25rem; border-radius: 999px; color: var(--card); background: color-mix(in srgb, var(--ink) 45%, transparent); }
+.crg-k.hi { color: #1f5c3a; background: color-mix(in srgb, #2f7d4f 18%, transparent); }
+.crg-k.hi em { background: #2f7d4f; color: #fff; }
+.crg-k.mid { color: #2f4d80; background: color-mix(in srgb, #2f6bd8 14%, transparent); }
+.crg-k.mid em { background: #2f6bd8; color: #fff; }
+.crg-none { font: 0.74rem var(--body); color: var(--ink-3); }
+.crg-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; padding: 0.6rem 0.1rem 0; }
+.crg-note { font: 0.72rem var(--body); color: var(--ink-3); }
+
+.doc-body .prose > figure.crs { max-width: var(--measure); margin: 1.4rem 0 1.8rem; padding: 0.9rem 1rem 0.7rem;
+  border-radius: 12px; background: color-mix(in srgb, var(--ink) 4%, var(--card)); }
+.crs-sec + .crs-sec { margin-top: 1rem; }
+.crs-h b { font: 700 0.9rem var(--body); }
+.crs-h span { margin-left: 0.4rem; font: 0.74rem var(--body); color: var(--ink-3); }
+.crs ul { list-style: none; margin: 0.45rem 0 0; padding: 0; }
+.crs li { display: flex; gap: 0.5rem; padding: 0.35rem 0; }
+.crs li + li { box-shadow: inset 0 1px color-mix(in srgb, var(--ink) 8%, transparent); }
+.crs-tag { flex: none; width: 6.6rem; font: 600 0.7rem/1.7 var(--body); font-style: normal; color: var(--ink-3); }
+.crs-t { font: 0.82rem/1.6 var(--body); color: var(--ink-2); }
+.crs-t sup { margin-left: 0.15rem; font-size: 0.62rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  padding: 0.05rem 0.3rem; border-radius: 999px; color: #fff; background: #2f6bd8; }
+.crs-foot { margin-top: 0.7rem; font: 0.72rem var(--body); color: var(--ink-3); }
+
+.doc-body .prose > figure.crc { max-width: var(--measure); margin: 1.4rem 0 1.8rem; }
+.crc-r { display: flex; align-items: center; gap: 0.5rem; padding: 0.34rem 0; }
+.crc-s { flex: none; width: 8.2rem; font: 600 0.84rem var(--body); color: var(--ink); }
+.crc-c { flex: none; width: 9.5rem; font: 0.72rem var(--body); color: var(--ink-3); }
+.crc-bar { flex: 1 1 auto; height: 0.55rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent); overflow: hidden; }
+.crc-bar i { display: block; height: 100%; border-radius: 999px; background: #2f7d4f; }
+.crc-n { flex: none; font: 700 0.82rem var(--body); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.crc-n em { font-style: normal; font-weight: 500; font-size: 0.72rem; color: var(--ink-3); }
+.crc-foot { margin-top: 0.6rem; font: 0.72rem var(--body); color: var(--ink-3); }
+@media (max-width: 640px) {
+  .crs-tag { display: none; }
+  .crc-c { display: none; }
+  .crc-s { width: 6.8rem; font-size: 0.78rem; }
+}
+
+/* 알림 목소리 — 일곱 중 셋 (components/pp/Picks.astro) */
+.doc-body .prose > figure.picks { max-width: var(--measure); margin: 1.4rem 0 1.8rem; }
+.picks-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.5rem; }
+.pk { padding: 0.55rem 0.7rem; border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.pk.on { background: color-mix(in srgb, #2f6bd8 12%, transparent); }
+.pk-d { font: 0.8rem var(--mono); color: var(--ink-3); }
+.pk.on .pk-d { color: #2f6bd8; }
+.pk-n { margin-left: 0.35rem; font: 700 0.84rem var(--body); color: var(--ink-3); }
+.pk.on .pk-n { color: var(--ink); }
+.pk-l { display: block; margin-top: 0.2rem; font: 0.76rem var(--mono); color: #2f4d80; }
+.pk-w { display: block; margin-top: 0.2rem; font: 0.72rem/1.5 var(--body); color: var(--ink-3); }
+.picks-f { margin-top: 0.6rem; font: 0.72rem var(--body); color: var(--ink-3); }
+
+/* ── 좁은 화면 ────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  :root { --gut: 1.5rem; }
+  /* 설명 옆에 세울 자리가 안 나온다 — 제 줄로 내린다 */
+  .tabs { margin: 0 0 0.9rem auto; }
+  .doc-head .tagline { max-width: 100%; min-height: 0; }
+  .doc-body { grid-template-columns: 1fr; gap: 0; }
+  .rail { margin-bottom: 2rem; }
+  .rail ul { margin-top: 1rem; }
+  .toc { display: none; }
+}
+
+@media (max-width: 640px) {
+  .cmp .hd { display: none; }
+  .cmp .row { grid-template-columns: 1fr; gap: 0.35rem 0; padding: 0.8rem 0 0.2rem; }
+  .cmp .row p::before { content: attr(data-lb); display: block; font-size: 0.7rem; color: var(--ink-3); margin-bottom: 0.1rem; }
+  .cmp .row .a::before { color: var(--accent); }
+
+  :root {
+    --base: 15px;
+    --gut: 1.1rem;
+    --measure: 100%;
+  }
+  body { line-height: 1.66; }
+
+  .wrap { padding-top: 1.5rem; padding-bottom: 3.5rem; }
+  .masthead { padding-bottom: 0.55rem; }
+  .masthead .site { font-size: 0.9375rem; }
+  .masthead nav { gap: 0.85rem; font-size: 0.75rem; }
+  .lede { margin: 1.15rem 0 1.9rem; }
+
+  /* 폰도 두 열이다(2026-09-28 시안 docs/explore/phone-cols.html) — 한 열은
+     카드 넓이의 3분의 2가 빈 자리였고 한 화면에 세 장만 섰다 */
+  .cards { gap: 0.7rem; }
+  .card { padding: 0.95rem 1rem; }
+  .card .icon { width: 2.25rem; height: 2.25rem; margin-bottom: 0.6rem; }
+  .card .nm { font-size: 0.9375rem; }
+  .card .ds { font-size: 0.8125rem; }
+  .card .mt { margin-top: 0.7rem; font-size: 0.6875rem; }
+
+  .pick button { font-size: 0.8125rem; padding: 0.3rem 0.75rem; }
+
+  .tabs { margin: 0 0 0.6rem auto; }
+  .tabs a { min-width: 4.6rem; padding: 0.38rem 0.9rem; font-size: 0.875rem; }
+
+  .nums { grid-template-columns: 1fr; gap: 0.9rem; }
+  .nums b { font-size: 1.25rem; }
+  .story > div { grid-template-columns: 3.6rem 1fr; gap: 0.7rem; }
+  /* 카드 안쪽 여백(1rem)만큼 끌어내 판 끝까지 넘긴다 */
+  .evo {
+    margin-left: -1rem;
+    margin-right: -1rem;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 1rem, #000 calc(100% - 2.5rem), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 1rem, #000 calc(100% - 2.5rem), transparent 100%);
+  }
+  .evo .track { padding-left: 1rem; padding-right: 1rem; gap: 0.7rem; }
+  .evo .card { flex-basis: 13.5rem; }
+  .evo .pic { height: 13rem; }
+  .strip { grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 1rem 0.8rem; }
+  .strip figcaption { font-size: 0.6875rem; }
+  /* 표를 접어 구간마다 한 덩이로 — 값 앞에 열 이름을 붙인다 */
+  .matrix thead { display: none; }
+  .matrix table, .matrix tbody, .matrix tr, .matrix th, .matrix td { display: block; }
+  .matrix tr { padding: 0.9rem 0 0; }
+  .matrix th, .matrix td { border: 0; padding: 0; }
+  .matrix tbody th { width: auto; margin-bottom: 0.3rem; }
+  .matrix td { font-size: 0.75rem; padding-left: 5.5rem; position: relative; margin-top: 0.15rem; }
+  .matrix td::before {
+    content: attr(data-col);
+    position: absolute;
+    left: 0;
+    width: 5rem;
+    color: var(--ink-3);
+  }
+
+  .cases { grid-template-columns: 1fr; gap: 1.1rem; margin: 1.2rem 0 1.8rem; }
+  .cases h3 { font-size: 0.875rem; }
+  .cases p { font-size: 0.8125rem; }
+
+  .flow { margin: 1.7rem 0 1.9rem; }
+  .flow ol { grid-auto-flow: row; }
+  .flow li {
+    padding: 0 0 0.95rem 1.05rem;
+    border-top: 0;
+    border-left: 1px solid var(--rule-mid);
+  }
+  .flow li:last-child { padding-bottom: 0; }
+  .flow li::before { top: 0.25rem; left: -4.5px; }
+  .flow .nm { font-size: 0.8125rem; }
+
+  .doc-head { margin: 1.25rem 0 0.6rem; }
+  /* 글 판(프로젝트 세 판 · 노트) — 거터와 카드 안쪽을 줄여 글줄 폭을 넓히고 글자를 한 단 낮춘다.
+     노트에서 먼저 맞춘 값(2026-09-14)을 프로젝트 판에도 같이 쓴다. 홈은 거터를 그대로 둔다. */
+  .wrap:has(.doc-body) { padding-left: 0.6rem; padding-right: 0.6rem; }
+  .doc-head h1 { font-size: 1.375rem; }
+  .doc-body > .paper,
+  .doc-body > div,
+  .doc-body > .prose { padding: 1.35rem 1rem 1.8rem; border-radius: 9px; }
+  .doc-body > div > .prose > figure,
+  .doc-body > .prose > figure { margin-left: -0.5rem; margin-right: -0.5rem; }
+  .prose { font-size: 0.875rem; line-height: 1.7; }
+  .prose pre { font-size: 0.78125rem; }
+  .prose p.q { font-size: 1.15rem; }
+  .prose h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-top: 1.1rem; }
+  .prose h3 { font-size: 1.05rem; }
+  .doc-head .tagline { font-size: 0.9375rem; }
+  .doc-body { padding-top: 1.15rem; }
+  /* 종류·기간·스택·링크가 여덟 줄을 먹어 본문이 첫 화면 밖으로 밀렸다.
+     이름과 값을 한 줄에 세워 절반으로 줄인다. */
+  .rail { font-size: 0.8125rem; margin-bottom: 1.15rem; line-height: 1.6; }
+  .rail dl { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0.05rem 0.8rem; }
+  .rail dt { margin-top: 0; }
+  .rail dd { grid-column: 2; }
+
+  figure { margin: 1.5rem 0 1.7rem; }
+  figure.phone img, figure.phone video { max-width: 14rem; }
+  figcaption { font-size: 0.75rem; margin-top: 0.45rem; }
+  .shots { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 1.1rem 0.9rem; }
+  .shots figcaption { font-size: 0.6875rem; }
+
+  .foot { margin-top: 3rem; font-size: 0.75rem; }
+}
+
+/* ── 홈 카드 — 화면 줄과 글 칸 ─────────────────────────
+   위는 앱 화면을 옆으로 미는 줄, 아래는 그 편으로 가는 링크다.
+   한 상자가 두 가지 일을 하므로 누를 수 있는 자리를 눈으로도 갈라 둔다. */
+.card .shotrow {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  min-height: 6rem;
+  /* 위 4px 는 호버로 2px 떠오른 그림 몫 — overflow-y 가 hidden 이라
+     여유가 없으면 떠오른 만큼 위가 잘린다 */
+  padding: 4px calc(1.25rem - 1px) 0;
+  margin-bottom: 0.85rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  /* 넘치는 것이 있다는 걸 오른쪽 끝을 흐려서 알린다 */
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.6rem), transparent);
+}
+.card .shotrow::-webkit-scrollbar { display: none; }
+.card .shotrow.grabbing { cursor: grabbing; }
+.card .shotrow-i {
+  flex: none;
+  display: block;
+  /* 높이만 맞추고 폭은 그림 비율대로 — 세로 폰과 가로 위젯이 한 줄에 선다.
+     폭을 고정하면 납작한 띠(상태 표시줄)가 잘려 까만 덩어리가 된다 */
+  /* 크기는 그림이 정한다 — 단추에 높이를 주면 버튼 안쪽 셈이 그림 비율을
+     못 물려받아 모두 같은 상자(71×94)로 그려졌다 */
+  width: fit-content;
+  line-height: 0;
+  padding: 0;
+  border: 1px solid var(--rule-mid);
+  border-radius: 0.5rem;
+  background: #fff;
+  box-shadow: 0 1px 5px rgba(20, 22, 26, 0.12);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.card .shotrow-i:hover { transform: translateY(-2px); box-shadow: 0 3px 10px rgba(20, 22, 26, 0.2); }
+.card .shotrow-i img { display: block; height: 6rem; width: auto; max-width: 7.5rem;
+  object-fit: cover; object-position: top left; }
+.card .body {
+  display: block;
+  padding: 0 1.25rem;
+  text-decoration: none;
+  color: inherit;
+}
+.card:hover { box-shadow: 0 4px 26px rgba(20, 22, 26, 0.13); }
+
+/* 화면을 크게 보는 판 */
+.shotbox {
+  /* 판이 그림에 맞춰 줄어든다 — 세로 폰 화면 한 장에 60rem 짜리 흰 판을 두르면
+     그림은 가운데에 조금 서고 양옆이 비었다 */
+  width: fit-content;
+  max-width: min(92vw, 60rem);
+  max-height: 90vh;
+  padding: 1.2rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 18px 60px rgba(20, 22, 26, 0.32);
+}
+.shotbox::backdrop { background: rgba(20, 22, 26, 0.55); }
+.shotbox-fig { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; }
+.shotbox img {
+  /* 크기는 그림이 정한다. <figure> 를 쓰지 않는 까닭도 이것 —
+     글 기둥용 `figure img { width: 100% }` 가 폭을 44rem 에 고정하고 높이만 눌러
+     세로 화면 열네 장의 비율이 최대 2.9배 어긋났다 */
+  width: auto;
+  height: auto;
+  max-width: min(88vw, 54rem);
+  /* 판 전체가 90vh 안에 들어가야 한다 — 설명 줄과 썸네일 줄 몫(10rem)을 빼 둔다.
+     그냥 74vh 로 두면 썸네일 줄이 판 밖으로 잘렸다 */
+  max-height: min(74vh, calc(90vh - 10rem));
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: #fff;
+  /* 좌우로 미는 것은 그림 넘기기다 — 세로만 브라우저에 남긴다.
+     끌 때 그림이 통째로 딸려 가지 않게 고르기와 끌기도 막는다 */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.shotbox-cap { margin: 0; font-size: 0.875rem; color: var(--ink-2); }
+.shotbox-x {
+  position: absolute;
+  border: 0;
+  border-radius: 999px;
+  /* 판이 그림에 딱 맞게 줄어들어 이 단추는 늘 그림 위에 얹힌다 —
+     판 색을 따라가면 밤 판에서 흐려지니 고정 색으로 둔다 */
+  background: rgba(20, 22, 26, 0.55);
+  color: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+  width: 2.2rem;
+  height: 2.2rem;
+  cursor: pointer;
+}
+.shotbox-x:hover { background: rgba(20, 22, 26, 0.75); }
+.shotbox-x { top: 0.7rem; right: 0.7rem; }
+
+/* 썸네일 줄 — 여러 장일 때만 선다. 넘기는 단추 대신 어디쯤인지도 같이 보인다 */
+.shotbox-th { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.shotbox.one .shotbox-th { display: none; }
+.shotbox-t {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 7px;
+  line-height: 0;
+  opacity: 0.55;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: opacity 0.12s ease, outline-color 0.12s ease;
+}
+.shotbox-t img { display: block; height: 3.4rem; width: auto; border-radius: 6px;
+  border: 1px solid var(--rule); background: var(--card); }
+.shotbox-t:hover { opacity: 0.85; }
+.shotbox-t.on { opacity: 1; outline-color: var(--link); }
+
+/* 카드 여백 — 화면 5.5rem, 설명은 두 줄까지. 일곱 장이 고르게 선다 */
+.card { padding: 0.9rem 0 0.85rem; }
+/* 그림 없는 편은 아이콘이 서는데, 그때도 그림 카드와 같은 높이여야 아래 줄이 맞는다.
+   그림 줄의 실제 높이는 5.5rem 이 아니라 위 패딩 4px + 테두리 2px 를 더한 값이다 */
+.card .shotrow { min-height: calc(5.5rem + 6px); margin-bottom: 0.7rem; }
+.card .shotrow-i img { height: 5.5rem; }
+/* 제목은 저 혼자 한 줄 — 플랫폼 아이콘은 아래 갈래 칩 옆으로 내렸다.
+   제목 줄에 두면 좁은 칸에서 제목이 접히거나(flex) 아이콘만 다음 줄로
+   떨어진다(block). 2026-09-28 폰 두 열에서 둘 다 겪었다 */
+.card .nm { font-size: 0.95rem; }
+/* 본문을 세로 flex 로 두고 아래 줄을 바닥에 붙인다 — 「함께」 줄이 두 줄로 접혀도
+   갈래 칩과 날짜가 옆 카드와 한 높이에 선다. 빈 줄 몫을 비우는 min-height 만으로는
+   그 줄이 두 줄이 되는 순간 다시 어긋난다 */
+.card .body { display: flex; flex-direction: column; flex: 1; }
+.card .body .mt { margin-top: auto; padding-top: 0.75rem; }
+.card .ds {
+  margin-top: 0.15rem; font-size: 0.84rem; line-height: 1.5;
+  /* 두 줄에서 끊는다 — 카드마다 아래 줄이 다른 높이에 서는 것을 막는다 */
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; min-height: 2.5em;
+}
+/* 같이 쓰는 편 — 짝이 없는 카드도 한 줄 몫을 비워 둔다(min-height).
+   비우지 않으면 짝 있는 카드만 길어져 아래 갈래 칩과 날짜가 다른 높이에 선다.
+   이름이 «tail» 이면 남의 화면까지 잡으므로 이 덩이 전용 이름을 쓴다
+   (2026-09-27 시안 docs/explore/related-a.html 의 A-4) */
+.card .card-with {
+  margin: 0.45rem 0 0;
+  font-size: 0.78rem;
+  /* 줄 높이를 물려받지 않고 못박고, 빈 줄에 같은 값을 준다 —
+     상속값에 기대면 빈 줄이 글자 있는 줄보다 낮아 6px 어긋난다 */
+  line-height: 1.65;
+  min-height: 1.65em;
+  color: var(--ink-3);
+}
+.card .card-with b { font-weight: 500; color: var(--link); }
+/* 어디서 도는가 — 로고가 제목 옆에 선다. 잉크로 맞추려 block 으로 둔다 */
+/* 갈래 칩과 플랫폼 아이콘을 한 덩이로 — 아래 줄은 이 덩이와 날짜 둘만 양끝에 벌린다 */
+.card .mt-l { display: inline-flex; align-items: center; gap: 0.45rem; }
+.card .plat { display: inline-flex; align-items: center; gap: 0.3rem; }
+.card .plat img { display: block; width: 0.95rem; height: 0.95rem; }
+
+/* 폰 두 열 — 칸이 172px 이라 화면과 글자를 한 단 낮춘다.
+   위쪽 640px 묶음이 아니라 여기 두는 까닭은, 바로 위 «카드 여백» 규칙들이
+   특이성이 같고 뒤에 있어 그쪽을 덮기 때문이다 */
+@media (max-width: 640px) {
+  .card .shotrow { min-height: calc(4.2rem + 6px); }
+  .card .shotrow-i img { height: 4.2rem; }
+  .card .ds { font-size: 0.8rem; }
+  .card .card-with { font-size: 0.72rem; }
+}
+/* 아래 줄 — 갈래는 왼쪽 칩, 날짜는 오른쪽 끝 */
+.card .mt { justify-content: space-between; width: 100%; margin-top: 0.5rem;
+  /* 접지 않는다 — 폰 두 열(172px)에서 날짜가 다음 줄로 내려가면 그 카드의 아래 줄만
+     두 배 높아져 옆 카드와 어긋난다 (2026-09-28) */
+  flex-wrap: nowrap; }
+.card .mt .when { white-space: nowrap; }
+.card .chip-g {
+  display: inline-flex; align-items: center; padding: 0.08rem 0.45rem;
+  border-radius: 999px; background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink-2); font-family: var(--body); font-size: 0.72rem;
+  /* 「개발 도구」처럼 두 어절인 갈래가 좁은 칸에서 접히면 그 카드의 아래 줄만 높아진다 */
+  white-space: nowrap;
+}
+.card .when { color: var(--ink-3); font-variant-numeric: tabular-nums; }

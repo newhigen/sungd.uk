@@ -1,0 +1,109 @@
+name: 리딩 어시스턴트
+line: 웹 글을 열면 AI가 핵심 문장에 먼저 밑줄을 긋고 문단마다 요지를 단다
+short: 웹 글에 먼저 밑줄 긋기
+kind: 크롬 확장
+since: '2026. 6'
+status: 보류
+ended: 6월 5일 뒤로 손대지 않았다. 새로 고칠 계획은 아직 없다.
+group: reading
+icon: 📖
+problem:
+  t: 긴 글은 어디를 읽을지 고르다 지쳤다
+  s: 밑줄 도구는 많았지만 다 내가 먼저 읽고 그어야 했다.
+did:
+  t: 순서를 뒤집어 AI가 먼저 긋게 했다
+  s: 본문 위에 색으로 밑줄을 긋고, 오른쪽 서랍에 목차와 핵심을 모은다.
+result:
+  t: 훑고 나서 읽을 문단을 고를 수 있다
+  s: 첫 분석에 20~30초 걸린다. 한 번 분석한 글은 저장해 둬서 다시 열면 바로 뜬다.
+screen:
+  src: /p/reading-assistant/preview.png
+  alt: 웹 글 본문에 초록과 노랑 밑줄이 있고 오른쪽 서랍에 목차와 요약이 있다
+  shape: wide
+  caption: 실제 확장과 같은 모양으로 꾸민 예시 글이다.
+  pins:
+    - { y: 26.3, x: 59.8, t: AI가 그은 밑줄, s: '초록이 가장 중요한 문장, 노랑이 그다음이다' }
+    - { y: 36, x: 72, t: 문단마다 요지 한 줄, s: 이것만 따라 내려가도 흐름이 잡힌다 }
+    - { y: 8.4, x: 85.5, t: 글의 목차, s: 누르면 그 절로 간다 }
+    - { y: 42.3, x: 84, t: 핵심 몇 줄, s: 누르면 근거가 된 문장으로 옮겨 간다 }
+    - { y: 2.6, x: 92, t: 다시 분석, s: 저장해 둔 결과를 버리고 새로 읽힌다 }
+day:
+  - when: 긴 글을 열었을 때
+    t: 단추를 누르고 잠시 기다린다
+    s: 본문에 밑줄이 생기고 오른쪽에 서랍이 열린다
+  - when: 읽을지 정할 때
+    t: 핵심과 난이도를 먼저 본다
+    s: 궁금한 줄을 누르면 그 문장으로 간다
+  - when: 같은 글을 다시 열 때
+    t: 기다리지 않는다
+    s: 전에 분석한 결과가 그대로 뜬다
+span: 6월 초 사흘 동안 만들었다. 일부 그림은 예시 글로 다시 띄웠다
+log:
+  - d: 6/3
+    t: AI가 먼저 긋기
+    minus: 쓰던 도구는 내가 읽고 그은 뒤에야 도와줬다
+    plus: 글을 통째로 읽혀 밑줄부터 받게 했다
+    shots:
+      - { src: /p/reading-assistant/log/first.webp, label: 첫 밑줄 }
+  - d: 6/3
+    t: 서랍이 본문을 덮었다
+    minus: 오른쪽 글자가 서랍 밑에 깔렸다
+    plus: 서랍 폭만큼 본문을 밀어냈다
+    shots:
+      - { src: /p/reading-assistant/log/cover.webp, label: 서랍에 덮인 본문 }
+      - { src: /p/reading-assistant/log/push.webp, label: 밀어낸 본문 }
+  - d: 6/3
+    t: 요약을 목록으로
+    minus: 문단으로 된 요약은 또 하나의 읽을거리였다
+    plus: 핵심 몇 줄로 바꾸고 누르면 근거로 가게 했다
+    lesson: 요약이 길면 원문을 읽는 것과 다르지 않다
+    shots:
+      - { src: /p/reading-assistant/log/para.webp, label: 문단 요약 }
+      - { src: /p/reading-assistant/log/list.webp, label: 핵심 세 줄 }
+  - d: 6/3
+    t: 결과를 저장
+    minus: 누를 때마다 20~30초를 다시 기다렸다
+    plus: 저장한 것을 먼저 보이고 다시 분석 단추를 뒀다
+  - d: 6/3
+    t: 문단마다 요지 한 줄
+    plus: 문단 왼쪽 여백에 그 문단의 요지를 달았다
+    shots:
+      - { src: /p/reading-assistant/log/gloss.webp, label: 왼쪽 여백 요지 }
+  - d: 6/3
+    t: 키워드 칩
+    plus: 키워드를 누르면 본문에서 그 낱말이 모두 강조된다
+    shots:
+      - { src: /p/reading-assistant/log/chips.webp, label: 주제와 키워드 칩 }
+  - d: 6/3
+    t: 목차를 글의 제목대로
+    minus: 저장해 둔 옛 결과를 열면 목차가 비었다
+    plus: 열린 글의 제목에서 바로 만들어 맨 위에 늘 띄운다
+    shots:
+      - { src: /p/reading-assistant/log/toc-para.webp, label: 문단 요약 목차 }
+      - { src: /p/reading-assistant/log/toc-head.webp, label: 제목 목차 }
+  - d: 6/3
+    t: 더 빽빽한 서랍
+    plus: 글꼴을 확장에 넣고 줄 사이를 좁혀 한 화면에 더 담았다
+    shots:
+      - { src: /p/reading-assistant/log/dense.webp, label: 좁힌 서랍 }
+  - d: 6/3
+    t: 한 번에 읽히는 양
+    minus: 글 하나에 토큰 9만을 쓰고 있었다
+    plus: 안 쓰는 설정까지 불러오던 것을 빼 2만 5천으로 줄였다
+    lesson: 느리고 비싼 까닭이 글 길이가 아닐 수 있다
+  - d: 6/5
+    t: 요지를 오른쪽으로
+    minus: 왼쪽에 둔 요지가 세로 탭을 쓰면 잘렸다
+    plus: 본문과 서랍 사이로 옮겼다
+    shots:
+      - { src: /p/reading-assistant/log/left.webp, label: 왼쪽 요지 }
+      - { src: /p/reading-assistant/log/right.webp, label: 오른쪽 요지 }
+  - d: 6/5
+    t: 넣은 여백을 뺐다
+    minus: 요지 자리를 비웠더니 빈 흰 띠만 보였다
+    plus: 여백을 되돌리고 남는 자리에 얹었다
+  - d: 6/5
+    t: 요지 폭을 넓혔다
+    plus: 요지 한 줄의 폭을 130에서 160으로 늘려 덜 꺾이게 했다
+    shots:
+      - { src: /p/reading-assistant/log/wide.webp, label: 넓힌 요지 }

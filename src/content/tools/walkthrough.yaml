@@ -1,0 +1,55 @@
+name: Walkthrough
+line: AI가 준 사이트 조작 순서를 그 사이트 옆에 띄운다
+short: 조작 순서를 사이트 옆에
+kind: 크롬 확장
+since: '2026. 9'
+status: 보류
+ended: 하다가 막혔을 때 AI에게 되묻는 길을 아직 못 붙였다.
+group: ai
+icon: 🧭
+problem:
+  t: 순서를 보러 창을 오갔다
+  s: 「설정에서 이걸 누르세요」는 터미널에 있고 누를 곳은 브라우저에 있어, 한 단계마다 창을 바꿨다.
+did:
+  t: 순서를 크롬 옆 패널에 띄웠다
+  s: AI가 순서를 단계 목록으로 보내 준다. 페이지를 옮겨 다녀도 패널은 그대로 남는다.
+result:
+  t: 한 단계씩 체크하며 따라간다
+  s: 어디까지 했는지 남는다. 막혔을 때 묻는 단추가 없어 1차에서 멈췄다.
+screen:
+  src: /p/walkthrough/panel.png
+  alt: 크롬 옆 패널. GitHub 토큰을 만드는 네 단계 가운데 둘을 마친 상태
+  shape: phone
+  caption: GitHub 토큰 만들기를 예로 넣은 화면이다.
+  pins:
+    - { y: 15.2, t: 어디까지 했는지, s: 넷 가운데 둘을 마쳤다 }
+    - { y: 37.4, t: 마친 단계는 줄을 긋는다, s: 확장이 대신 누르지 않고 내가 체크한다 }
+    - { y: 52.2, t: 지금 할 단계만 진하게, s: 작은 글은 화면에서 찾을 메뉴 이름이다 }
+    - { y: 67.9, t: 다음 단계는 미리 보인다, s: 넣을 값이 있으면 먼저 챙길 수 있다 }
+span: 9월 초 이틀, 1차를 만들고 멈췄다
+log:
+  - d: 9/5
+    t: 무엇을 옮길까
+    minus: 창을 오가다 어디까지 했는지 놓쳤다
+    plus: 순서를 브라우저 안에 띄우기로 했다
+    shots:
+      - { src: /p/walkthrough/log/trip.webp, label: 오가던 횟수 }
+  - d: 9/6
+    t: 페이지 위가 아니라 옆
+    minus: 페이지 위에 얹으면 사이트마다 깨지고 옮기면 사라진다
+    plus: 크롬이 주는 옆 패널에 띄웠다
+    shots:
+      - { src: /p/walkthrough/diagram.svg, label: 얹기와 옆 패널 }
+      - { src: /p/walkthrough/panel.png, label: 옆 패널 }
+  - d: 9/6
+    t: 글이 아니라 단계로
+    minus: 긴 글을 받아 나누면 단계가 어긋날 수 있었다
+    plus: AI가 처음부터 단계 목록으로 보내게 했다
+    shots:
+      - { src: /p/walkthrough/log/flow.webp, label: 단계가 가는 길 }
+  - d: 9/6
+    t: 「막혔다」는 다음에
+    minus: 터미널 세션에는 밖에서 물음을 넣을 자리가 없었다
+    plus: 1차에서 빼고 따라가는 것까지만 만들었다
+    shots:
+      - { src: /p/walkthrough/log/stuck.webp, label: 2차로 미룬 계획 }

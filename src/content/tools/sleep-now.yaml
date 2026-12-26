@@ -1,0 +1,149 @@
+name: 오늘 당겨 쓰면
+line: 지금 누우면 몇 시에 일어나는지, 밤새 폰 위에 떠 있다
+short: 지금 누우면 몇 시 기상
+kind: 안드로이드 앱
+since: '2026. 8'
+status: 사용 중
+group: health
+icon: /p/sleep-now/icon.svg
+problem:
+  t: 밤에는 시계만 보고 더 논다
+  s: 지금 자면 몇 시에 일어나는지는 매번 머리로 셌고, 셈이 귀찮으면 그냥 더 놀았다.
+did:
+  t: 그 답을 상단 바와 잠금화면에 띄웠다
+  s: 일어날 시각과 자고 싶은 시간을 넣어 두면 1분마다 다시 센다.
+result:
+  t: 앱을 안 열어도 답이 보이고, 누를 때 알람까지 맞춰진다
+  s: 「목표대로 기상」과 「지금부터 7시간 15분」 중 하나를 누르면 그날 밤 할 일이 끝난다.
+screen:
+  src: /p/sleep-now/cards.jpg
+  alt: 알림 창에 뜬 카드 두 장. 위는 지금 자면 몇 시에 일어나는지, 아래는 누운 뒤 알람까지 남은 시간
+  shape: wide
+  caption: 8월에 낮에 시험하며 찍은 화면이라 시각이 낮 기준이다. 위가 눕기 전, 아래가 누운 뒤다.
+  pins:
+    - { y: 18, x: 63, t: 지금 자면 몇 시에 일어나나, s: '목표 시각이 지나면 얼마나 늦었는지도 붙는다' }
+    - { y: 34, x: 7.5, t: 누울 때 누르는 단추, s: '목표대로 일어날지, 지금부터 다 잘지 고르면 알람이 맞춰진다' }
+    - { y: 65, x: 61, t: 누운 뒤에는 잔 시간, s: 깼을 때 지금 일어나면 얼마나 잔 것인지 보인다 }
+    - { y: 85.6, x: 62, t: 마음이 바뀌면 해제, s: 맞춰 둔 알람도 같이 지워진다 }
+day:
+  - when: 목표 취침 전
+    t: 상단 바에 남은 시간이 뜬다
+    s: 침대에 누울 때까지 몇 분 남았는지 센다
+    img: /p/sleep-now/nowbar.png
+    fit: true
+  - when: 목표를 넘긴 밤
+    t: 지금 자면 몇 시인지로 바뀐다
+    s: 단추 하나로 알람을 맞추고 눕는다
+    img: /p/sleep-now/card-late.jpg
+    fit: true
+  - when: 아침
+    t: 밀어서 알람을 끈다
+    s: 얼마나 잤는지 같이 보인다. 30분 뒤에 한 번 더 울린다
+    img: /p/sleep-now/ringing.png
+dayNote: 쉬는 날 앞 밤에는 회사 도착 시각을 감춘다. 공휴일은 폰 달력에서 읽는다.
+span: 8월에 닷새 동안 몰아서 만들고, 9월에 아이콘만 바꿨다
+log:
+  - d: 8/19
+    t: 첫 화면
+    plus: 지금 자면 몇 시에 깨는지 앱과 알림에 띄웠다
+    shots:
+      - { src: /p/sleep-now/log/first.webp, label: 첫 앱 화면 }
+      - { src: /p/sleep-now/log/noti.webp, label: 첫 알림 }
+      - { src: /p/sleep-now/log/goal.webp, label: 목표를 더한 화면 }
+  - d: 8/20
+    t: 밤에 보는 어두운 화면
+    minus: 침대에서 보는 화면이 밝고 문장이 길었다
+    plus: 바탕을 어둡게 하고 밤새 바뀌는 숫자 하나를 크게 세웠다
+    shots:
+      - { src: /p/sleep-now/log/dark.webp, label: 취침 전 }
+      - { src: /p/sleep-now/log/late.webp, label: 목표를 넘긴 밤 }
+  - d: 8/21
+    t: 타임라인을 세로로
+    minus: 가로 막대에서는 시각 글자끼리 겹쳤다
+    plus: 위에서 아래로 세우고 줄마다 시각과 이름을 적었다
+    shots:
+      - { src: /p/sleep-now/log/bar.webp, label: 가로 막대 }
+      - { src: /p/sleep-now/log/vertical.webp, label: 세로로 }
+      - { src: /p/sleep-now/log/icons.webp, label: 줄마다 그림 }
+      - { src: /p/sleep-now/log/ko.webp, label: 오전과 오후로 }
+  - d: 8/21
+    t: 앱이 직접 울리는 알람
+    minus: 취소한 알람이 시계 앱에 그대로 쌓였다
+    plus: 시계 앱에 맡기지 않고 앱이 직접 울린다
+    shots:
+      - { src: /p/sleep-now/log/pile.webp, label: 시계 앱에 쌓인 알람 }
+      - { src: /p/sleep-now/log/ring-noti.webp, label: 앱이 울린 알람 }
+  - d: 8/21
+    t: 끊기는 알람음
+    minus: 소리를 되풀이할 때마다 잠깐씩 끊겼다
+    plus: 이음매 없이 이어지는 소리 여섯 개를 만들어 넣었다
+  - d: 8/21
+    t: 취침 단추 둘
+    minus: 늦게 누우면 목표대로 깰지 더 잘지 고를 수 없었다
+    plus: 목표대로와 지금부터 7시간 반을 단추 둘로 나눴다
+    shots:
+      - { src: /p/sleep-now/log/two.webp, label: 둘로 나눈 날 }
+      - { src: /p/sleep-now/log/dock.webp, label: 이틀 뒤 }
+  - d: 8/22
+    t: 기상 시각에서 회사 도착까지
+    minus: 몇 시에 일어나는지보다 회사에 늦는지가 궁금했다
+    plus: 준비와 이동 시간을 더해 도착 시각을 같이 보인다
+  - d: 8/22
+    t: 이름과 아이콘
+    minus: 몇 시에 깨는지를 이름 하나로 말하기 어려웠다
+    plus: 「오늘 당겨 쓰면」으로 짓고, 넘친 만큼 내일이 줄어드는 그림을 그렸다
+    shots:
+      - { src: /p/sleep-now/log/i-moon.webp, label: 처음 아이콘, size: icon }
+      - { src: /p/sleep-now/log/i-cand.webp, label: 침대 후보 }
+      - { src: /p/sleep-now/log/names.webp, label: 이름 후보 }
+      - { src: /p/sleep-now/log/i-cup.webp, label: 눈금 아이콘 후보 }
+  - d: 8/22
+    t: 밀어서 끄는 알람
+    minus: 자다 깬 손이 단추를 잘못 눌러 알람을 껐다
+    plus: 끝까지 밀어야 꺼지게 했다
+    shots:
+      - { src: /p/sleep-now/log/ring-cand.webp, label: 알람 화면 후보 }
+      - { src: /p/sleep-now/log/ring.webp, label: 고른 화면 }
+  - d: 8/23
+    t: 말이 안 되는 도착 시각
+    minus: 새벽이나 한낮이 회사 도착으로 떴다
+    plus: 아침 시간대를 벗어나면 도착을 감춘다
+    lesson: 계산이 되더라도 말이 안 되는 값은 숨긴다
+  - d: 8/23
+    t: 설정 목록 대신 타임라인
+    minus: 값과 스위치, 다른 화면으로 가는 줄이 한 목록에 섞였다
+    plus: 밤 전체를 세로 타임라인 하나로 그리고 설정은 따로 뺐다
+    lesson: 후보를 실제 크기로 그려 놓고 고르면 한 번에 정해진다
+    shots:
+      - { src: /p/sleep-now/log/mess.webp, label: 섞여 있던 목록 }
+      - { src: /p/sleep-now/shot-lower.png, label: 목록 후보 }
+      - { src: /p/sleep-now/shot-timeline.png, label: 타임라인 후보 }
+      - { src: /p/sleep-now/log/line.webp, label: 바꾼 뒤 }
+      - { src: /p/sleep-now/log/light.webp, label: 낮 화면 }
+  - d: 8/23
+    t: 잠금화면에서 바로
+    minus: 누웠다고 적으려면 앱을 열어야 했다
+    plus: 잠금화면 카드에서 「침대에 누웠어요」를 누른다
+    shots:
+      - { src: /p/sleep-now/log/nowbar.webp, label: 잠금화면 카드, size: small }
+  - d: 8/24
+    t: 위젯을 한 줄로
+    minus: 두 줄짜리 위젯의 아래 절반이 비어 있었다
+    plus: 한 줄로 줄이고 두 칸까지 좁힐 수 있게 했다
+  - d: 8/24
+    t: 답을 맨 위로
+    minus: 큰 숫자가 타임라인 아래에서 상태마다 자리를 옮겼다
+    plus: 숫자를 맨 위에 고정하고 타임라인을 그 아래로 내렸다
+    shots:
+      - { src: /p/sleep-now/evo-hero.png, label: 맨 위로 올린 숫자 }
+      - { src: /p/sleep-now/app-dark.png, label: 고친 뒤 }
+  - d: 8/25
+    t: 밤 기록
+    minus: 어제 몇 시에 누웠는지가 어디에도 안 남았다
+    plus: 눕고 깨고 미룬 일을 한 줄씩 적는다
+  - d: 9/3
+    t: 아이콘을 다른 앱과 같은 틀로
+    minus: 내가 만든 앱끼리 아이콘이 제각각이었다
+    plus: 먹색 판에 미색 그림으로 통일했다
+    shots:
+      - { src: /p/sleep-now/shot-icon-final.png, label: 아이콘 후보 }

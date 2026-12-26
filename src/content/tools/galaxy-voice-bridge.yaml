@@ -1,0 +1,103 @@
+name: 갤럭시 음성 브리지
+line: 폰에 대고 말하면 컴퓨터 커서 자리에 글이 붙는다
+short: 폰에 말하면 컴퓨터에 글로
+kind: 안드로이드 앱과 컴퓨터 도우미
+since: '2026. 9'
+status: 사용 중
+group: sound
+icon: 🎙️
+problem:
+  t: 맥을 덮으면 마이크도 꺼졌다
+  s: 모니터 두 대에 붙이려면 맥 덮개를 닫아야 했고, 닫으면 받아쓸 마이크가 없었다.
+did:
+  t: 책상 위 갤럭시를 마이크로 삼았다
+  s: 컴퓨터에서 단축키를 누르면 폰이 녹음하고, 컴퓨터가 글로 바꿔 커서 자리에 붙인다.
+result:
+  t: 폰 하나로 컴퓨터 셋에 받아쓴다
+  s: 맥, Windows, 우분투 가운데 단축키를 누른 쪽에 붙는다. 9월에 잰 날은 하루 55번, 한 번에 평균 13초였다.
+screen:
+  src: /p/galaxy-voice-bridge/diagram.svg
+  alt: 맥에서 누르고 갤럭시가 녹음하고 맥이 글로 옮겨 커서에 붙이는 순서 도식
+  shape: phone
+  caption: 맥에서 쓸 때의 순서를 그린 도식이다.
+  pins:
+    - { y: 17, t: 어느 앱에서든 누른다, s: 태블릿에서는 키보드의 F12를 쓴다 }
+    - { y: 43, t: 폰은 녹음만 한다, s: 폰이 곁에 없으면 그 컴퓨터의 마이크를 쓴다 }
+    - { y: 69, t: 글로 옮기는 것은 내 컴퓨터, s: '녹음이 외부 서버로 나가지 않는다' }
+    - { y: 88, t: 쓰던 자리에 붙는다, s: 자주 틀리는 말은 사전으로 고쳐서 붙인다 }
+span: 9월부터 넉 달, 맥 한 대에서 컴퓨터 셋과 태블릿으로 늘었다
+log:
+  - d: 9/6
+    t: 녹음 앱부터 따로
+    minus: 삼성 녹음기를 빌려 쓰니 권한 하나에 흐름이 막혔다
+    plus: 녹음만 하는 전용 앱을 만들었다
+    lesson: 남의 앱 흐름에 기대면 권한 하나에 막힌다
+  - d: 9/8
+    t: 케이블 떼기
+    minus: 폰을 맥에 꽂아 둬야만 쓸 수 있었다
+    plus: 같은 Wi-Fi에서 서로 찾아 붙게 했다
+    shots:
+      - { src: /p/galaxy-voice-bridge/log/phone-page.webp, label: 폰 화면 시안 둘 }
+  - d: 9/8
+    t: 화면 아래 밝은 캡슐
+    plus: 녹음과 전사, 완료를 화면 아래 캡슐 하나로 알린다
+    shots:
+      - { src: /p/galaxy-voice-bridge/log/capsule-four.webp, label: 표시 시안 넷 }
+      - { src: /p/galaxy-voice-bridge/log/shadow.webp, label: 그림자 여덟 }
+      - { src: /p/galaxy-voice-bridge/log/compact.webp, label: 폭과 높이 여섯 }
+  - d: 9/9
+    t: 녹음 표시
+    minus: 녹음 중이라는 표시를 이틀 동안 고치고 또 고쳤다
+    plus: 여섯 가지를 나란히 그려 보고 가장 낮고 옅은 것을 골랐다
+    shots:
+      - { src: /p/galaxy-voice-bridge/log/special.webp, label: 색다른 캡슐 일곱 }
+      - { src: /p/galaxy-voice-bridge/log/radical.webp, label: 캡슐이 아닌 여섯 }
+      - { src: /p/galaxy-voice-bridge/capsules-six.png, label: 마지막 여섯 }
+  - d: 9/25
+    t: 멈춘 음악 돌려주기
+    minus: 녹음이 끝나도 듣던 음악이 멈춘 채였다
+    plus: 녹음하는 동안만 소리를 빌리고 끝나면 돌려준다
+    shots:
+      - { src: /p/galaxy-voice-bridge/focus.svg, label: 소리를 빌리는 방식 }
+  - d: 10/2
+    t: 틀리는 말 사전
+    minus: 「Opus」가 열한 번 모두 「오프스」로 적혔다
+    plus: 녹음 770개를 살펴 자주 틀리는 말을 바꿔 붙인다
+  - d: 10/24
+    t: 어디서 전사하는지
+    minus: 다른 컴퓨터에 맡긴 전사가 맥에서 도는 걸 몰랐다
+    plus: 캡슐에 지금 맡은 기기를 기호로 보인다
+  - d: 10/30
+    t: 짝지은 폰만
+    minus: 여럿이 쓰는 망에서는 누구나 내 컴퓨터에 글을 넣을 수 있었다
+    plus: 열쇠를 나눠 가진 폰의 녹음만 받는다
+  - d: 11/1
+    t: 맥에 꽂히는 폰 아이콘
+    minus: 기본 마이크 그림이라 다른 앱과 모양이 어긋났다
+    plus: 노트북 앞에 선 폰과 민트색 마이크를 그렸다
+    shots:
+      - { src: /p/galaxy-voice-bridge/log/icon-first.webp, label: 맥에 꽂히는 폰, size: icon }
+  - d: 11/28
+    t: 컴퓨터 여러 대
+    minus: 먼저 답한 컴퓨터 한 대에만 폰이 붙었다
+    plus: 단축키를 누른 컴퓨터로 그때그때 옮겨 붙는다
+  - d: 11/28
+    t: 윈도우에도 알약
+    plus: 맥에서 쓰던 표시를 윈도우 화면 아래에도 띄웠다
+    shots:
+      - { src: /p/galaxy-voice-bridge/log/pill-dark.webp, label: 어두운 알약 }
+      - { src: /p/galaxy-voice-bridge/log/pill-light.webp, label: 밝은 알약 }
+  - d: 11/29
+    t: 밤새 죽던 앱
+    minus: Wi-Fi가 끊기면 앱이 죽어 하룻밤에 세 번 꺼졌다
+    plus: 끊겨도 버티고, 다시 이어지면 혼자 붙는다
+  - d: 12/6
+    t: 태블릿에서도
+    minus: 태블릿은 받아쓸 때마다 키보드를 바꿔야 해서 느렸다
+    plus: F12를 누르고 말하면 집 PC가 받아써 태블릿에 붙인다
+  - d: 12/18
+    t: 맥 메뉴바에서 고르기
+    minus: 폰 없이 쓰려면 터미널에 명령을 쳐야 했다
+    plus: 메뉴바에서 폰과 맥 마이크를 골라 쓴다
+    shots:
+      - { src: /p/galaxy-voice-bridge/log/menubar.webp, label: 메뉴 시안 넷 }

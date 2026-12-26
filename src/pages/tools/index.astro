@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Shell from '../../layouts/Shell.astro';
+import ToolGroups from '../../components/ToolGroups.astro';
+import ToolMotion from '../../components/ToolMotion.astro';
+import '../../styles/tool.css';
+
+const all = (await getCollection('tools')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'ko'));
+const active = (t: (typeof all)[number]) => t.data.status === '사용 중';
+const nOn = all.filter(active).length;
+---
+<Shell title="tools" description={`직접 만든 도구 ${all.length}개. 지금 쓰는 것은 ${nOn}개.`} here="tools">
+  <ToolMotion slot="head" />
+  <div id="tl-list" data-show="all">
+    <div class="tl-bar">
+      <h1 class="sx-sh">$ ls tools/<i># 만든 도구 {all.length}</i></h1>
+      <div class="tl-flt">
+        <button type="button" data-f="off">안 쓰는 것 {all.length - nOn}</button>
+        <button type="button" data-f="on">사용 중 {nOn}</button>
+        <button type="button" data-f="all" class="on">전체</button>
+      </div>
+    </div>
+    <ToolGroups tools={all.map((t) => ({ ...t.data, id: t.id, pad: t.data.iconPad }))} />
+  </div>
+  <script>
+    const box = document.getElementById('tl-list')!;
+    const bs = box.querySelectorAll<HTMLButtonElement>('.tl-flt button');
+    bs.forEach((b) => (b.onclick = () => {
+      box.dataset.show = b.dataset.f;
+      bs.forEach((x) => x.classList.toggle('on', x === b));
+      box.querySelectorAll<HTMLElement>('.tl-gr').forEach((g) => { g.hidden = false; g.hidden = !g.querySelector('.tl-tg')!.clientHeight; });
+    }));
+  </script>
+</Shell>

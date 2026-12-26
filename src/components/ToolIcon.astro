@@ -1,0 +1,7 @@
+---
+import '../styles/tool-icon.css';
+interface Props { icon: string; pad?: boolean }
+const { icon, pad } = Astro.props;
+const img = icon.startsWith('/');
+---
+<span class:list={['sx-ic', { pad }]} aria-hidden="true">{img ? <img src={icon} alt="" /> : icon}</span>
