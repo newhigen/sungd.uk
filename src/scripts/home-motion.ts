@@ -1,0 +1,47 @@
+// 홈의 움직임. 들어오면 이름이 쳐지고, 내려가면 절 제목의 명령이 쳐진 뒤 내용이 나온다.
+// 켤지는 Home.astro 의 <head> 가 정한다(html.hm-hold). 꺼져 있으면 처음부터 다 보인다
+export {};   // 모듈로 두어 motion.ts 와 이름이 겹치지 않게 한다
+const root = document.documentElement;
+const all = (s: string) => [...document.querySelectorAll<HTMLElement>(s)];
+const hide = (l: HTMLElement[]) => l.forEach((e) => e.classList.add('hm-hid'));
+const show = (l: HTMLElement[], gap: number) => l.forEach((e, i) => {
+  e.classList.remove('hm-hid');
+  e.style.animationDelay = `${i * gap}ms`;
+  e.classList.add('hm-up');
+});
+
+function type(e: HTMLElement, ms: number, done: () => void) {
+  const node = e.lastChild as Text, text = node.data;
+  let n = 0;
+  node.data = '';
+  e.classList.add('hm-cur');
+  const step = () => {
+    if (n < text.length) { node.data = text.slice(0, ++n); setTimeout(step, ms); return; }
+    setTimeout(() => { e.classList.remove('hm-cur'); done(); }, 140);
+  };
+  setTimeout(step, ms);
+}
+
+if (root.classList.contains('hm-hold')) {
+  const [name, ...rest] = all('.hero > div:first-child > *');
+  hide(rest);
+  type(name, 150, () => show(rest, 90));
+
+  // 폰에서는 로그도 다른 절처럼 맨 아래에 선다
+  const heads = all(matchMedia('(max-width: 760px)').matches ? '.sec h2, .log .lh span' : '.sec h2');
+  const out = new Map(heads.map((h) => {
+    const bar = h.parentElement!;
+    return [h as Element, [...bar.parentElement!.children, ...bar.children].filter((e) => e !== bar && e !== h) as HTMLElement[]];
+  }));
+  hide(heads);
+  out.forEach(hide);
+  const seen = new IntersectionObserver((es) => es.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    seen.unobserve(target);
+    target.classList.remove('hm-hid');
+    type(target as HTMLElement, 30, () => show(out.get(target)!, 60));
+  }), { rootMargin: '0px 0px -8% 0px' });
+  setTimeout(() => heads.forEach((h) => seen.observe(h)), 500);
+  addEventListener('beforeprint', () => all('.hm-hid').forEach((e) => e.classList.remove('hm-hid')));
+  root.classList.remove('hm-hold');
+}
