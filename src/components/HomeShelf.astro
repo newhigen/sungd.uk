@@ -1,5 +1,5 @@
 ---
-// 홈 맨 아래 판. 달마다 커밋 잔디 위에 읽은 책을 꽂는다. 폰은 같은 그림을 작게 보인다.
+// 홈 맨 아래 판. 달마다 커밋 잔디 위에 읽은 책을 꽂는다. 폰은 같은 그림을 작게 보이고, 달을 누르면 그달 책을 목록으로 띄운다.
 import { shelf } from '../data/shelf';
 const en = Astro.props.lang === 'en';
 const data = await shelf();
@@ -11,6 +11,7 @@ const months = [...new Set(data?.days.map((x) => x[0].slice(0, 7)))].slice(-12).
   const l = data!.days.filter((x) => x[0].startsWith(ym)), off = new Date(`${l[0][0]}T00:00Z`).getUTCDay();
   return { m: +ym.slice(5), l, off, n: Math.ceil((l.length + off) / 7), b: of(+ym.slice(0, 4), +ym.slice(5)) };
 });
+const head = (m: number, n: number) => (en ? `${EN[m - 1]}, ${n || 'no'} book${n === 1 ? '' : 's'}` : n ? `${m}월 ${n}권` : `${m}월에 읽은 책 없음`);
 const cols = months.reduce((a, m) => a + m.n, 0);
 // GitHub Octicons (mark-github, book)
 const GH = 'M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656c0-.781.281-1.625.75-2.188c-.203-.515-.172-1.609.063-2.062c.625-.078 1.468.25 1.968.703c.594-.187 1.219-.281 1.985-.281c.765 0 1.39.094 1.953.265c.484-.437 1.344-.765 1.969-.687c.218.422.25 1.515.046 2.047c.5.593.766 1.39.766 2.203c0 1.922-1.453 3.375-3.547 3.64c.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03C16 3.61 12.406 0 7.984 0C3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156c-1.031 0-1.64-.562-2.078-1.609c-.172-.422-.36-.672-.719-.719c-.187-.015-.25-.093-.25-.187c0-.188.313-.328.625-.328c.453 0 .844.281 1.25.86c.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656';
@@ -27,7 +28,7 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
         </div>
         <div class="hs-pc" style={`--tc:${cols}`} role="img" aria-label={en ? 'Commits and books read over the last twelve months' : '최근 열두 달의 커밋과 읽은 책'}>
           {months.map((m) => (
-            <div class="hs-mo" style={`--n:${m.n}`}>
+            <div class="hs-mo" style={`--n:${m.n}`} data-h={head(m.m, m.b.length)}>
               <span class="hs-c">{m.b.map((b) => <i style={`background:${b.c};height:${(17 + Math.min(b.p, 520) / 520 * 17).toFixed(1)}px`} data-t={b.t} />)}</span>
               <span class="hs-g">{m.l.map(([d, k], i) => <i class={`k${k}`} style={i ? undefined : `grid-row:${m.off + 1}`} data-t={day(d)} />)}</span>
               <span class="hs-m">{m.m}</span>
@@ -39,6 +40,41 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
   </div>
 )}
 
+<script>
+  // 손가락으로 누르면 가장 가까운 달을 골라 그달 책을 목록으로 띄운다. 책등이 3px 이라 하나씩은 못 누른다
+  const hs = document.querySelector<HTMLElement>('.hs'), pc = hs?.querySelector<HTMLElement>('.hs-pc');
+  if (hs && pc) {
+    const pop = document.createElement('div');
+    pop.className = 'hs-pop';
+    pop.setAttribute('role', 'status');
+    pc.parentElement!.append(pop);
+    let on: HTMLElement | undefined;
+    addEventListener('click', (e) => {
+      if ((e as PointerEvent).pointerType === 'mouse') return;
+      let next: HTMLElement | undefined;
+      if (pc.contains(e.target as Node)) {
+        const far = (m: Element) => { const b = m.getBoundingClientRect(); return Math.abs(e.clientX - (b.left + b.right) / 2); };
+        next = [...pc.querySelectorAll<HTMLElement>('.hs-mo')].reduce((a, b) => (far(b) < far(a) ? b : a));
+      }
+      on?.classList.remove('on');
+      on = next === on ? undefined : next;
+      hs.classList.toggle('hs-tap', !!on);
+      if (!on) return;
+      on.classList.add('on');
+      const b = document.createElement('b');
+      b.textContent = on.dataset.h!;
+      pop.replaceChildren(b, ...[...on.querySelectorAll<HTMLElement>('.hs-c i')].map((x) => {
+        const row = document.createElement('span'), bar = document.createElement('i');
+        bar.style.background = x.style.background;
+        row.append(bar, x.dataset.t!);
+        return row;
+      }));
+      const w = pc.parentElement!.getBoundingClientRect(), m = on.getBoundingClientRect();
+      pop.style.left = `${Math.max(0, Math.min(w.width - pop.offsetWidth, (m.left + m.right) / 2 - w.left - pop.offsetWidth / 2))}px`;
+    });
+  }
+</script>
+
 <style is:global>
   /* 커밋은 깃헙 잔디의 초록 */
   .hs { --k0: #EDF0F5; }
@@ -48,7 +84,7 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
   .sec .hs-gh { color: #1F883D; }
   .sec .hs-gh:hover { color: var(--t1); }
   /* 그림 왼쪽 이름. 책은 책 바닥에, 코드는 잔디 가운데에 맞춘다 */
-  .hs-w { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; }
+  .hs-w { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; }
   .hs-nm { display: flex; flex-direction: column; }
   .hs-nm span { display: flex; align-items: center; gap: 6px; font: 500 12px/16px var(--mono); color: var(--t2); }
   .hs-nm svg { display: block; width: 15px; height: 15px; fill: var(--t1); }
@@ -73,6 +109,16 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
     .hs-mo:nth-child(-n + 2) i:hover::after { left: 0; transform: none; }
     .hs-mo:nth-last-child(-n + 2) i:hover::after { left: auto; right: 0; transform: none; }
   }
+
+  /* 폰에서 누른 달의 책 목록 */
+  .hs-pop { display: none; position: absolute; bottom: calc(100% + 4px); z-index: 3; width: max-content; max-width: min(270px, 100%); padding: 8px 11px 9px; border-radius: 9px; background: var(--t1); color: #fff; font: 12px/1.45 var(--sans); }
+  .hs-tap .hs-pop { display: block; }
+  .hs-pop b { font-weight: 600; }
+  .hs-pop span { display: flex; gap: 7px; margin-top: 3px; }
+  .hs-pop i { flex: none; width: 4px; height: 11px; margin-top: 3px; border-radius: 1px; box-shadow: 0 0 0 .5px rgba(255, 255, 255, .4); }
+  .hs-tap .hs-mo:not(.on) { opacity: .22; }
+  .hs-tap .on .hs-m { color: var(--t1); font-weight: 600; }
+  .hs-tap .hs-pc i::after { display: none; }
 
   /* 한 주씩 켜진다. 빈 칸이 먼저 보이고(hs-wait) 색이 들어오며 그달 책이 꽂힌다(hs-go). --x, --y, --j 는 home-motion.ts */
   .hs-wait .hs-g i { background: var(--k0); }
