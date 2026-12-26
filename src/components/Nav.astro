@@ -49,3 +49,19 @@ const cur = (n: string) => (n === here ? 'page' : undefined);
     .nv a { padding: 5px 0; }
   }
 </style>
+
+<style is:global>
+  /* 화면을 옮기면 메뉴는 그대로 있고 아래만 겹치며 바뀐다. 지원하지 않는 브라우저에서는 바로 바뀐다 */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    .nv { view-transition-name: nv; }
+    .nv a { transition: color .15s; }
+    ::view-transition-group(root), ::view-transition-group(nv) { animation-duration: .01s; }
+    ::view-transition-old(nv) { display: none; }
+    ::view-transition-new(nv) { animation: none; }
+    ::view-transition-old(root) { animation: nv-out .12s ease-out both; }
+    ::view-transition-new(root) { animation: nv-in .22s ease-out both; }
+    @keyframes nv-out { to { opacity: 0; } }
+    @keyframes nv-in { from { opacity: 0; } }
+  }
+</style>

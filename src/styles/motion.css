@@ -29,7 +29,6 @@
   @keyframes fx-pop { from { transform: scale(0); } }
 
   /* 이어지기 */
-  @view-transition { navigation: auto; }
   .tl-hd .sx-ic, .fx-go .sx-ic { view-transition-name: tl-ic; }
   .tl-hd .sx-h1, .fx-go b { view-transition-name: tl-nm; width: fit-content; }
   ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }

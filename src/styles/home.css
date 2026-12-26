@@ -93,8 +93,8 @@ a.mini:hover span:last-child { text-decoration: underline; text-underline-offset
 .pn .tl-gl { display: flex; align-items: center; min-height: 34px; }
 .pn .tl-gl b { font-size: 13.5px; line-height: 17px; }
 .pn .tl-tg { display: flex; flex-wrap: wrap; gap: 6px; }
-.pn .tl-tg > a { align-items: center; gap: 7px; height: 34px; padding: 0 12px 0 8px; border-radius: 9px; background: var(--bg); transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s; }
-.pn .tl-tg > a:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(23, 23, 23, .05), 0 6px 16px rgba(23, 23, 23, .1); }
+.pn .tl-tg > a { align-items: center; gap: 7px; height: 34px; padding: 0 12px 0 8px; border-radius: 9px; background: var(--bg); }
+.pn .tl-tg > a:hover { background: var(--bg3); }
 .pn .tl-tg b { font-size: 13px; font-weight: 500; line-height: 1; color: var(--t2); }
 .pn .tl-tg .sx-ic { width: 22px; height: 22px; font-size: 12px; background: none; }
 
@@ -110,12 +110,20 @@ footer a:hover { color: var(--t1); }
 .pal li.on a, .pal li a:hover { background: var(--bg2); }
 .pal li span { color: var(--t4); font-size: 12px; }
 
-/* 움직임. 동작은 scripts/home-motion.ts. 스크립트가 안 떠도 1.2초 뒤엔 보인다 */
-.hm-hold .hero > div:first-child > *, .hm-hold .pn > * { animation: hm-hold 1.2s step-end; }
+/* 움직임. 동작은 scripts/front-motion.ts. 스크립트가 안 떠도 1.2초 뒤엔 보인다 */
+.hm-hold .hero > div:first-child > *, .hm-hold .hero ~ .pn > *, .hm-hold .log .lr, .hm-hold :is(.ab-tl, .ab-cv, .ac-c, .sk .ch) > *, .hm-hold .cv .j { animation: hm-hold 1.2s step-end; }
 @keyframes hm-hold { from { opacity: 0; } }
 .hm-hid { opacity: 0; }
-.hm-up { animation: hm-up .52s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes hm-up { from { opacity: 0; transform: translateY(14px); } }
+.hm-up { animation: hm-up .36s cubic-bezier(.2, .8, .2, 1) backwards; }
+.hm-drop { animation: hm-drop .46s cubic-bezier(.3, 1.35, .5, 1) backwards; }
+@keyframes hm-up { from { opacity: 0; transform: translateY(8px); } }
+@keyframes hm-drop { from { opacity: 0; transform: translateY(-14px); } }
+@media print { .hm-hid { opacity: 1; } .hm-up, .hm-drop { animation: none; } }
+/* 올리면 색만 부드럽게, 칩과 단추는 누르면 살짝 눌린다 */
+a, button { transition: color .15s, background-color .15s, transform .2s cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.tl-tg > a, .ab-tl a, .ab-ln a, .ac-c a, .lp > *):active { transform: scale(.96); transition-duration: .06s; }
+}
 .hm-cur::after { content: ""; display: inline-block; width: .5em; height: 1em; margin-left: 3px; vertical-align: -.14em; background: currentColor; }
 
 @media (max-width: 760px) {

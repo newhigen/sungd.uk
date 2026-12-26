@@ -1,16 +1,21 @@
-// 홈의 움직임. 들어오면 역할이 쳐지고, 내려가면 절 제목의 명령이 쳐진 뒤 내용이 나온다.
-// 켤지는 Home.astro 의 <head> 가 정한다(html.hm-hold). 꺼져 있으면 처음부터 다 보인다
+// 홈, 소개, 이력서, 활동의 움직임. 홈은 역할과 절 제목의 명령을 빨리 치면서 내용도 같이 띄우고, 나머지는 칩과 책 표지만 차례로 띄운다.
+// 켤지는 Front.astro 의 <head> 가 정한다(html.hm-hold). 꺼져 있으면 처음부터 다 보인다. 화면끼리 이어지기는 Nav.astro
 export {};   // 모듈로 두어 motion.ts 와 이름이 겹치지 않게 한다
 const root = document.documentElement;
 const all = (s: string) => [...document.querySelectorAll<HTMLElement>(s)];
 const hide = (l: HTMLElement[]) => l.forEach((e) => e.classList.add('hm-hid'));
-const show = (l: HTMLElement[], gap: number) => l.forEach((e, i) => {
+const show = (l: HTMLElement[], gap: number, at = 0, kind = 'hm-up') => l.forEach((e, i) => {
   e.classList.remove('hm-hid');
-  e.style.animationDelay = `${i * gap}ms`;
-  e.classList.add('hm-up');
+  e.style.animationDelay = `${at + i * gap}ms`;
+  e.classList.add(kind);
 });
+// 화면 아래 끝에서 조금 올라오면 한 번만
+const seen = (els: Element[], fn: (e: any) => void) => {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((e) => io.observe(e));
+};
 
-function type(e: HTMLElement, ms: number, done: () => void) {
+function type(e: HTMLElement, ms: number) {
   // 맨 앞의 `$` 는 두고 나머지 글자만 친다. 명령과 이름은 굵기가 달라 마디가 나뉜다
   const nodes = [...e.childNodes].filter((c) => c.nodeName !== 'I').map((c) => (c.firstChild ?? c) as Text), texts = nodes.map((c) => c.data);
   const keys = texts.flatMap((t, i) => [...t].map((_, k) => () => { nodes[i].data = t.slice(0, k + 1); }));
@@ -19,7 +24,7 @@ function type(e: HTMLElement, ms: number, done: () => void) {
   e.classList.add('hm-cur');
   const step = () => {
     if (n < keys.length) { keys[n++](); setTimeout(step, ms); return; }
-    setTimeout(() => { e.classList.remove('hm-cur'); done(); }, 140);
+    setTimeout(() => e.classList.remove('hm-cur'), 140);
   };
   setTimeout(step, ms);
 }
@@ -37,12 +42,14 @@ function dim(e: HTMLElement) {
 }
 
 if (root.classList.contains('hm-hold')) {
+  const phone = matchMedia('(max-width: 760px)').matches;
   const [role, ...rest] = all('.hero > div:first-child > *');
-  hide(rest);
-  type(role, 90, () => show(rest, 90));
+  if (role) type(role, 32);
+  show(rest, 60, 120);
+  if (!phone) show(all('.log .lr'), 45, 160);
 
   // 폰에서는 로그도 다른 절처럼 맨 아래에 선다
-  const heads = all(matchMedia('(max-width: 760px)').matches ? '.sec h2, .log .lh span' : '.sec h2');
+  const heads = role ? all(phone ? '.sec h2, .log .lh span' : '.sec h2') : [];
   const out = new Map(heads.map((h) => {
     const bar = h.parentElement!;
     return [h as Element, [...bar.parentElement!.children, ...bar.children].filter((e) => e !== bar && e !== h && !e.matches('.hs')) as HTMLElement[]];
@@ -50,16 +57,20 @@ if (root.classList.contains('hm-hold')) {
   hide(heads);
   out.forEach(hide);
   all('.hs').forEach(dim);
-  const seen = new IntersectionObserver((es) => es.forEach(({ isIntersecting, target }) => {
-    if (!isIntersecting) return;
-    seen.unobserve(target);
-    target.classList.remove('hm-hid');
-    type(target as HTMLElement, 30, () => {
-      show(out.get(target)!, 60);
-      target.closest('.pn')?.querySelector('.hs')?.classList.replace('hs-wait', 'hs-go');
-    });
-  }), { rootMargin: '0px 0px -8% 0px' });
-  setTimeout(() => heads.forEach((h) => seen.observe(h)), 500);
-  addEventListener('beforeprint', () => all('.hm-hid, .hs-wait').forEach((e) => e.classList.remove('hm-hid', 'hs-wait')));
+  setTimeout(() => seen(heads, (h) => {
+    h.classList.remove('hm-hid');
+    type(h, 16);
+    show(out.get(h)!, 45, 90);
+    h.closest('.pn')?.querySelector('.hs')?.classList.replace('hs-wait', 'hs-go');
+  }), 200);
+  addEventListener('beforeprint', () => all('.hs-wait').forEach((e) => e.classList.remove('hs-wait')));
+
+  // 소개, 이력서, 활동
+  const kids = (g: Element) => [...g.children] as HTMLElement[];
+  const chips = all('.ab-tl, .ac-c, .sk .ch'), covers = all('.ab-cv'), jobs = all('.cv .j');
+  hide([...chips, ...covers].flatMap(kids).concat(jobs));
+  seen(chips, (g) => show(kids(g), 22));
+  seen(covers, (g) => show(kids(g), 38, 0, 'hm-drop'));
+  seen(jobs, (j) => show([j], 0));
   root.classList.remove('hm-hold');
 }
