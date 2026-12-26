@@ -1,0 +1,38 @@
+---
+// 갈래마다 도구 카드. 쓰는 것은 카드로, 안 쓰는 것은 그 아래 작은 줄로. 도구 목록과 홈이 같이 쓴다
+import ToolIcon from './ToolIcon.astro';
+import { GROUPS } from '../data/toolGroups';
+import '../styles/tool-cards.css';
+
+interface Item { id: string; group: string; status: string; icon: string; pad?: boolean; name: string; line: string; short: string }
+interface Props { tools: Item[]; lang?: 'ko' | 'en'; cols?: 2 | 3 }
+const { tools, lang = 'ko', cols = 3 } = Astro.props;
+const EN: Record<string, string> = { 완료: 'Done', 보류: 'Paused', 종료: 'Retired' };
+const groups = GROUPS.map((g) => {
+  const list = tools.filter((t) => t.group === g.id);
+  return { ...g, on: list.filter((t) => t.status === '사용 중'), rest: list.filter((t) => t.status !== '사용 중') };
+}).filter((g) => g.on.length + g.rest.length);
+---
+{groups.map((g) => (
+  <section class:list={['tl-gr', { c2: cols === 2 }]}>
+    <div class="tl-gl"><b>{g.name[lang]}</b><span>{g.sub[lang]}</span></div>
+    <div class="tl-tg">
+      {g.on.map((t) => (
+        <a href={`/tools/${t.id}/`}>
+          <ToolIcon icon={t.icon} pad={t.pad} />
+          <span><b>{t.name}</b><span class="ln">{t.short}</span></span>
+        </a>
+      ))}
+      {g.rest.length > 0 && (
+        <div class="tl-rest">
+          {g.rest.map((t) => (
+            <a href={`/tools/${t.id}/`} title={t.line}>
+              <ToolIcon icon={t.icon} pad={t.pad} />
+              <b>{t.name}</b><em data-st={t.status}>{lang === 'en' ? EN[t.status] : t.status}</em>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+))}

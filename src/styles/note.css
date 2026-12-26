@@ -1,0 +1,51 @@
+/* 노트 목록과 글 한 편 */
+.sx-sh.first { margin-top: 32px; }
+.nt-list a { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 8px 10px; margin: 0 -10px; border-radius: 8px; font-size: 15px; line-height: 24px; }
+.nt-list a:hover { background: var(--bg2); }
+.nt-list .d, .nt-hd .d { font: 400 12.5px var(--mono); color: var(--t4); font-variant-numeric: tabular-nums; }
+.nt-list .t { font-weight: 500; }
+.nt-list .g { font-size: 12.5px; color: var(--t4); }
+.nt-hd { margin-top: 14px; }
+.nt-hd p { font-size: 13px; color: var(--t4); margin-top: 8px; display: flex; gap: 12px; align-items: baseline; }
+
+.nt-prose { font-size: 15px; line-height: 1.75; color: var(--t1); margin-top: 32px; min-width: 0; }
+.nt-prose > :first-child { margin-top: 0; }
+.nt-prose h1, .nt-prose h2, .nt-prose h3, .nt-prose h4 { letter-spacing: -.015em; line-height: 1.4; scroll-margin-top: 24px; }
+.nt-prose h1 { font-size: 22px; margin: 48px 0 12px; }
+.nt-prose h2 { font-size: 19px; margin: 40px 0 10px; }
+.nt-prose h3 { font-size: 16px; margin: 28px 0 8px; }
+.nt-prose h4 { font-size: 15px; margin: 22px 0 6px; }
+.nt-prose p, .nt-prose ul, .nt-prose ol, .nt-prose blockquote, .nt-prose details { margin: 12px 0; max-width: 720px; }
+.nt-prose ul, .nt-prose ol { padding-left: 20px; }
+.nt-prose li { margin: 4px 0; }
+.nt-prose li > ul, .nt-prose li > ol { margin: 4px 0; }
+.nt-prose li::marker { color: var(--t4); }
+.nt-prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #BDBDBD; }
+.nt-prose a:hover { text-decoration-color: currentColor; }
+.nt-prose blockquote { background: var(--bg2); border-radius: 10px; padding: 12px 16px; color: var(--t2); }
+.nt-prose blockquote p { margin: 0; }
+.nt-prose img { max-width: 100%; height: auto; border-radius: 10px; }
+.nt-prose code { font: 500 .88em var(--mono); background: var(--bg2); border-radius: 5px; padding: .14em .4em; overflow-wrap: anywhere; }
+.nt-prose pre { background: var(--bg2) !important; border-radius: 10px; padding: 14px 16px; margin: 14px 0; overflow-x: auto; font: 13px/1.65 var(--mono); }
+.nt-prose pre code { background: none; padding: 0; font: inherit; overflow-wrap: normal; }
+.nt-prose pre.astro-code, .nt-prose pre.astro-code span { color: var(--shiki-light); }
+.nt-prose table { border-collapse: collapse; margin: 14px 0; font-size: 13.5px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.nt-prose th { text-align: left; font-weight: 600; font-size: 12.5px; color: var(--t4); }
+.nt-prose th, .nt-prose td { padding: 7px 14px 7px 0; border-bottom: 1px solid var(--bg3); vertical-align: top; }
+.nt-prose hr { display: none; }
+.nt-prose .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 760px) {
+  .sx-sh.first { margin-top: 12px; }
+  .nt-list a { grid-template-columns: 60px minmax(0, 1fr); gap: 10px; padding: 6px 0; margin: 0; font-size: 13.5px; line-height: 20px; }
+  .nt-list .d { font-size: 11.5px; }
+  .nt-list .g { display: none; }
+  .nt-hd { margin-top: 8px; }
+  .nt-hd p { font-size: 12px; margin-top: 4px; }
+  .nt-prose { font-size: 13.5px; line-height: 1.7; margin-top: 20px; }
+  .nt-prose h1 { font-size: 18px; margin-top: 34px; }
+  .nt-prose h2 { font-size: 16.5px; margin-top: 30px; }
+  .nt-prose h3 { font-size: 14.5px; }
+  .nt-prose table { display: block; overflow-x: auto; font-size: 12px; }
+  .nt-prose pre { font-size: 11.5px; padding: 11px 12px; }
+}

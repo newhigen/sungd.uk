@@ -1,0 +1,13 @@
+<!-- One Set — 기울인 아령. 런처 XML 은 personal-android-app/color_icon.py 로 뜬다 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<rect width="100" height="100" fill="#6FE7CB"/>
+<g transform="rotate(-28 50 50)">
+<rect x="20" y="46" width="60" height="8" rx="4" fill="#0E1C1B"/>
+<rect x="17" y="36" width="9" height="28" rx="4.5" fill="#23B596"/>
+<rect x="74" y="36" width="9" height="28" rx="4.5" fill="#23B596"/>
+<rect x="24" y="28" width="13" height="44" rx="6" fill="#0B7D68"/>
+<rect x="63" y="28" width="13" height="44" rx="6" fill="#0B7D68"/>
+<rect data-mono="0" x="24" y="28" width="5" height="44" rx="2.5" fill="#14997F"/>
+<rect data-mono="0" x="63" y="28" width="5" height="44" rx="2.5" fill="#14997F"/>
+</g>
+</svg>

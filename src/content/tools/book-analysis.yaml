@@ -1,0 +1,75 @@
+name: 독서 성향 분석
+line: 읽은 책 목록으로 관심이 어느 분야로 옮겨 갔는지 본다
+short: 읽은 책으로 본 관심사
+kind: 분석 리포트
+since: '2026. 5'
+status: 완료
+group: reading
+icon: 📚
+link: { href: 'https://sungd.uk/dashboards/book-analysis.html', label: 대시보드 }
+problem:
+  t: 목록만 봐서는 많이 읽었다는 것만 보였다
+  s: 분야가 어디로 쏠렸는지, 관심이 해마다 어디로 옮겨 갔는지는 드러나지 않았다.
+did:
+  t: 책마다 분야를 붙이고 분기별로 쌓았다
+  s: 제목과 읽은 달만 넣으면 시작된다. 분야와 분위기는 나중에 채워도 되고, 집계는 스크립트가 한다.
+result:
+  t: 네 해 94권이 어디로 흘렀는지 보인다
+  s: 권수보다 분야의 이동이, 추천보다 비어 있는 분야가 더 쓸모 있었다.
+screen:
+  src: /p/book-analysis/flow.png
+  alt: 독서 기록의 흐름 탭. 분기별 막대, 관심사 순서, 연도별 독서량
+  shape: wide
+  pins:
+    - { y: 10.1, x: 28, t: 탭 넷, s: '개요, 흐름, 서재, 읽을 책' }
+    - { y: 28, x: 54, t: 높이는 권수 색은 분야, s: 한 분기에 읽은 책을 분야별로 쌓았다 }
+    - { y: 51.6, x: 95, t: 관심이 옮겨 간 순서, s: 분기마다 가장 많이 읽은 분야를 이었다 }
+    - { y: 64.6, x: 97, t: 최근 여섯 달은 달마다, s: 무엇에 몰렸는지 책 이름까지 본다 }
+    - { y: 78.8, x: 49.5, t: 해마다 몇 권, s: '2022년 2권에서 2025년 46권' }
+more:
+  - { src: /p/book-analysis/book-analysis.png, label: 개요. 성향을 다섯 줄로 줄인 첫 화면 }
+span: 첫 판에서 지금 화면까지
+log:
+  - d: 5/29
+    t: 첫 판
+    minus: 제목만 늘어선 목록에서는 쏠림이 안 보였다
+    plus: 분야와 분기로 나눠 리포트로 그렸다
+    shots:
+      - { src: /p/book-analysis/book-before.png, label: 한 장짜리 첫 판 }
+  - d: 5/29
+    t: 탭 넷으로
+    plus: 길게 이어지던 한 장을 개요, 흐름, 서재, 읽을 책으로 갈랐다
+    shots:
+      - { src: /p/book-analysis/book-analysis.png, label: 개요 }
+      - { src: /p/book-analysis/log/flow-dark.webp, label: 어두운 바탕의 흐름 }
+      - { src: /p/book-analysis/log/library.webp, label: 서재 }
+  - d: 6/10
+    t: 추천 설명은 접기
+    plus: 제목만 줄지어 두고 까닭은 마우스를 올릴 때 띄웠다
+    shots:
+      - { src: /p/book-analysis/log/rec-long.webp, label: 설명을 다 편 추천 }
+      - { src: /p/book-analysis/log/rec-short.webp, label: 제목만 남긴 추천 }
+  - d: 6/10
+    t: 줄글을 숫자 칩으로
+    minus: 성향 풀이가 줄글이라 한눈에 안 들어왔다
+    plus: 한 줄 이름과 근거 숫자만 남겼다
+    shots:
+      - { src: /p/book-analysis/log/prose.webp, label: 줄글 풀이 }
+      - { src: /p/book-analysis/log/chips.webp, label: 숫자 칩 }
+  - d: 6/22
+    t: 추천을 아홉 주제로
+    minus: 추천 책이 열다섯 묶음으로 잘게 나뉘어 있었다
+    plus: 비슷한 것을 합쳐 아홉 주제로 줄였다
+    shots:
+      - { src: /p/book-analysis/log/fifteen.webp, label: 잘게 나뉜 묶음 }
+      - { src: /p/book-analysis/log/nine.webp, label: 주제로 묶은 추천 }
+  - d: 12/21
+    t: 별점은 권할 만한지로
+    plus: 올해 읽은 책에 친구에게 권할지를 기준으로 점수를 매겼다
+    shots:
+      - { src: /p/book-analysis/log/dec.webp, label: 12월의 개요 }
+lessons:
+  - t: 입력은 두 칸부터 시작한다
+    s: 분야와 분위기까지 채워야 넣을 수 있었으면 시작도 못 했다.
+  - t: 성향 요약은 결론이 아니라 관점 하나다
+    s: 무엇을 한 분야로 묶느냐는 사람이 정했고, 그 경계에 따라 쏠림도 달라진다.

@@ -1,0 +1,125 @@
+name: 블로그 운영
+line: 옵시디언에 쓴 글이 그대로 사이트가 되는 책과 생각 블로그
+short: 옵시디언 글이 사이트로
+kind: 웹사이트
+since: '2025. 7'
+status: 사용 중
+group: reading
+icon: ✍️
+link: { href: 'https://writing.sungd.uk', label: 사이트 }
+problem:
+  t: 플랫폼이 닫히면 쓴 글도 같이 닫힌다
+  s: 남의 서비스에 쓰면 화면도 마음대로 못 바꾼다.
+did:
+  t: 메모 폴더를 그대로 사이트의 글로 삼았다
+  s: 옵시디언에서 쓰고 저장소에 올리면 알아서 사이트에 뜬다.
+result:
+  t: 책과 생각만 남긴 사이트가 됐다
+  s: 읽은 책은 표지로 모이고 서평은 41편이다. 기술 글은 다른 사이트로 옮겼다.
+screen:
+  src: /p/blog-operation/home.png
+  alt: 블로그 첫 화면. 위에 달마다 읽은 책, 아래에 달별 글 제목
+  shape: wide
+  pins:
+    - { y: 14.5, x: 89.6, t: 메뉴는 셋, s: '글, 독서 기록, 소개' }
+    - { y: 29, x: 89.6, t: 책등 하나가 책 한 권, s: 두 해를 달마다 세웠다. 색은 표지에서 딴다 }
+    - { y: 49.2, x: 24.5, t: 글은 제목만, s: 달로 묶고 미리보기는 뺐다 }
+    - { y: 65.8, x: 37.4, t: 노란 메모지는 서평, s: 책을 읽고 쓴 글에만 붙는다 }
+more:
+  - { src: /p/blog-operation/books.png, label: 독서 기록. 서평을 쓴 책에는 메모지가 붙고 나머지는 옅다 }
+day:
+  - when: 책을 다 읽으면
+    t: 목록에 한 줄을 더한다
+    s: 표지가 독서 기록에 서고 첫 화면에 책등이 하나 는다
+  - when: 쓰고 싶은 말이 생기면
+    t: 옵시디언에서 초안을 쓴다
+    s: 초안 폴더에 있는 동안은 사이트에 안 나온다
+  - when: 다 쓰면
+    t: 올리면 끝난다
+    s: 만들고 배포하는 일은 자동이다
+span: 히트맵에서 책장까지, 자주 다시 그렸다
+log:
+  - d: "'24.8"
+    t: Jekyll로 시작
+    plus: 깃허브에 글을 올리면 그대로 사이트가 되게 했다
+    shots:
+      - { src: /p/blog-operation/log/jekyll.webp, label: 이듬해 8월 화면 }
+  - d: "'25.8"
+    t: 읽은 책을 그림으로
+    plus: 달마다 읽은 만큼 진해지는 히트맵을 넣었다
+    shots:
+      - { src: /p/blog-operation/log/calendar.webp, label: 파란 독서 달력 }
+  - d: "'25.9"
+    t: 글쓰기와 테크 두 모드
+    plus: 위쪽 단추로 글과 만든 것을 바꿔 보게 했다
+    shots:
+      - { src: /p/blog-operation/log/tech.webp, label: 테크 모드 }
+  - d: 2/21
+    t: 만드는 도구를 바꿨다
+    plus: Jekyll로 만든 사이트를 Astro로 옮겼다
+  - d: 3/21
+    t: 흰 바탕 테마로
+    plus: 색을 거의 뺀 CHIRI 테마로 갈고 히트맵도 회색으로 맞췄다
+    shots:
+      - { src: /p/blog-operation/log/chiri.webp, label: 첫 화면 }
+      - { src: /p/blog-operation/log/chiri-post.webp, label: 글 화면 }
+  - d: 9/13
+    t: 히트맵에서 책등으로
+    minus: 책장처럼 바꾼 화면에 네모 히트맵만 따로 놀았다
+    plus: 시안 열 벌을 놓고 책을 쌓은 모양을 골랐다
+    shots:
+      - { src: /p/blog-operation/log/heat.webp, label: 네모 히트맵 }
+      - { src: /p/blog-operation/log/stack.webp, label: 쌓은 책 }
+  - d: 9/13
+    t: 영화 목록을 뺐다
+    minus: 손으로 채워야 해서 4월 뒤로 비어 있었다
+    plus: 스스로 안 채워지는 칸은 없앴다
+    lesson: 손이 가야 채워지는 칸은 결국 멈춘다
+  - d: 9/14
+    t: 기술 글 열두 편을 보냈다
+    minus: 생각을 적는 글과 기술 메모는 호흡이 달랐다
+    plus: 기술 글은 따로 두고 책과 생각만 남겼다
+    shots:
+      - { src: /p/blog-operation/blog-operation-light.png, label: 옮기기 전 기술 글 }
+  - d: 9/25
+    t: 첫 화면은 제목만
+    minus: 미리보기 여섯이 다 서평이라 서평 모음 같았다
+    plus: 미리보기를 빼고 제목을 달별로 세웠다
+    shots:
+      - { src: /p/blog-operation/log/titles.webp, label: 제목만 남긴 화면 }
+  - d: 9/27
+    t: 파비콘을 따옴표로
+    plus: 탭에 뜨는 문단 기호를 초록 따옴표로 바꿨다
+    shots:
+      - { src: /p/blog-operation/log/fav-p.webp, label: 문단 기호, size: icon }
+      - { src: /p/blog-operation/log/fav-q.webp, label: 따옴표, size: icon }
+  - d: 12/9
+    t: 표지로 보는 독서 기록
+    minus: 제목 목록에서는 어떤 책에 글을 썼는지 안 보였다
+    plus: 해마다 표지를 깔고 서평이 있으면 메모지를 붙였다
+    shots:
+      - { src: /p/blog-operation/log/c-three.webp, label: 시안 세 줄 표지 }
+      - { src: /p/blog-operation/log/c-spine.webp, label: 시안 책등 책장 }
+      - { src: /p/blog-operation/log/c-mark.webp, label: 시안 책갈피 }
+      - { src: /p/blog-operation/log/c-gray.webp, label: 시안 바랜 흑백 }
+  - d: 12/10
+    t: 종이 위 원고
+    plus: 크림색 종이에 타자기로 친 원고처럼 다시 그렸다
+    shots:
+      - { src: /p/blog-operation/log/c-mag.webp, label: 시안 문예지 }
+      - { src: /p/blog-operation/log/c-type.webp, label: 시안 타자기 원고 }
+      - { src: /p/blog-operation/log/c-font.webp, label: 시안 타자기 글꼴 }
+      - { src: /p/blog-operation/home.png, label: 바뀐 첫 화면 }
+  - d: 12/17
+    t: 서평을 칸 카드로
+    plus: 시안 열둘을 놓고, 배운 것을 칸마다 나눠 적는 모양을 골랐다
+    shots:
+      - { src: /p/blog-operation/log/c-cards.webp, label: 서평 카드 시안 }
+      - { src: /p/blog-operation/log/review.webp, label: 칸으로 나눈 서평 }
+  - d: 12/25
+    t: 무엇으로 읽었는지
+    plus: 단추를 누르면 표지가 종이책, 전자책, 오디오북 모양으로 바뀐다
+    shots:
+      - { src: /p/blog-operation/log/c-audio.webp, label: 오디오북 모양 시안 }
+      - { src: /p/blog-operation/books.png, label: 누르기 전 }
+      - { src: /p/blog-operation/log/media.webp, label: 누른 뒤 }

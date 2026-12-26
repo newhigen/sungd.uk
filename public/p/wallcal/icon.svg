@@ -1,0 +1,43 @@
+<!-- 한달 — 다섯 주 달력, 오늘 칸 하나. 런처 XML 은 personal-android-app/color_icon.py 로 뜬다 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#DCE6FF"/>
+  <rect data-mono="0.3" x="20" y="22" width="60" height="58" rx="7" fill="#fff"/>
+  <path d="M20,29 a7,7 0 0 1 7,-7 H73 a7,7 0 0 1 7,7 V33 H20 Z" fill="#2F6BFF"/>
+  <rect data-mono="0.45" x="24.80" y="36.80" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="32.23" y="36.80" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="39.66" y="36.80" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="47.09" y="36.80" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="54.51" y="36.80" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="61.94" y="36.80" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="69.37" y="36.80" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="24.80" y="44.40" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="32.23" y="44.40" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="39.66" y="44.40" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="47.09" y="44.40" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="54.51" y="44.40" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="61.94" y="44.40" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="69.37" y="44.40" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="24.80" y="52.00" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="32.23" y="52.00" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="39.66" y="52.00" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="47.09" y="52.00" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect x="54.51" y="52.00" width="5.83" height="6.00" rx="1.2" fill="#FF7A59"/>
+  <rect data-mono="0.45" x="61.94" y="52.00" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="69.37" y="52.00" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="24.80" y="59.60" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="32.23" y="59.60" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="39.66" y="59.60" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="47.09" y="59.60" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="54.51" y="59.60" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="61.94" y="59.60" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="69.37" y="59.60" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="24.80" y="67.20" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="32.23" y="67.20" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="39.66" y="67.20" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="47.09" y="67.20" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="54.51" y="67.20" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="61.94" y="67.20" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect data-mono="0.45" x="69.37" y="67.20" width="5.83" height="6.00" rx="1.2" fill="#E6ECF8"/>
+  <rect x="32" y="17" width="4" height="10" rx="2" fill="#1E2A5A"/>
+  <rect x="64" y="17" width="4" height="10" rx="2" fill="#1E2A5A"/>
+</svg>

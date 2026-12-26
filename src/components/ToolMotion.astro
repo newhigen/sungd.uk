@@ -1,0 +1,19 @@
+---
+// 도구 목록과 한 편의 움직임을 켠다. <head> 에 넣는다
+import '../styles/motion.css';
+---
+<script is:inline>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('fx-hold');
+  // 누른 카드의 아이콘과 이름을 새 화면의 머리와 잇는다. 뒤로 가면 거꾸로
+  (() => {
+    const mark = (path) => {
+      document.querySelectorAll('.fx-go').forEach((a) => a.classList.remove('fx-go'));
+      const a = path && document.querySelector(`.tl-tg a[href="${path}"]`);
+      if (a) a.classList.add('fx-go');
+    };
+    const path = (e) => e && e.url && new URL(e.url).pathname;
+    addEventListener('pageswap', (e) => { if (e.viewTransition) mark(path(e.activation && e.activation.entry)); });
+    addEventListener('pagereveal', (e) => { if (e.viewTransition) mark(path(window.navigation && navigation.activation && navigation.activation.from)); });
+  })();
+</script>
+<script>import '../scripts/motion.ts';</script>

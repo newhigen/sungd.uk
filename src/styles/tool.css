@@ -1,0 +1,187 @@
+/* 도구 목록과 한 편. 짜임은 2026-12-25 시안(~/dev/_drafts/sungd.uk/tools-merge/structure.html)에서 정했다. */
+
+/* ── 목록 ── */
+.tl-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+.tl-bar .sx-sh { margin: 0; }
+.tl-flt { display: flex; gap: 4px; }
+.tl-flt button { height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--bg2); font: 500 12px var(--sans); color: var(--t2); display: inline-flex; align-items: center; cursor: pointer; }
+.tl-flt button.on { background: var(--t1); color: #fff; }
+
+/* ── 한 편 머리 ── */
+.tl-hd { display: flex; gap: 16px; align-items: center; margin-top: 18px; }
+.tl-hd .sx-ic { width: 56px; height: 56px; font-size: 28px; }
+.tl-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; margin-top: 5px; color: var(--t3); font-size: 13.5px; }
+.tl-meta .m { font: 400 12.5px var(--mono); }
+.tl-meta a { color: var(--t1); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--bg3); }
+.tl-meta a:hover { text-decoration-color: currentColor; }
+.sx-sh.first { margin-top: 40px; }
+
+/* ── 한눈에: 문제, 한 것, 결과 ── */
+.tl-three { max-width: 760px; }
+.tl-three > div { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: baseline; padding: 12px 0; }
+.tl-three > div:first-child { padding-top: 2px; }
+.tl-three .k { font: 600 13px/28px var(--sans); color: var(--t4); }
+.tl-three p { font-size: 19.5px; font-weight: 700; line-height: 28px; letter-spacing: -.015em; }
+.tl-three small { display: block; font-size: 14.5px; font-weight: 400; color: var(--t3); line-height: 1.6; margin-top: 3px; letter-spacing: 0; }
+
+/* ── 화면 + 번호 주석 ── */
+.tl-pin { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--t1); color: #fff; font: 600 12px/22px var(--mono); text-align: center; box-shadow: 0 0 0 2px #fff; }
+.tl-shot { position: relative; align-self: start; }
+.tl-clip { overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px var(--bg3); }
+.tl-clip img { display: block; width: 100%; height: auto; }
+.tl-notes { list-style: none; }
+.tl-notes li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: baseline; }
+.tl-notes i { font: 600 12px/22px var(--mono); color: var(--t1); text-align: center; background: var(--bg2); border-radius: 50%; }
+.tl-notes b { display: block; font-size: 15px; line-height: 22px; font-weight: 600; }
+.tl-notes div span { display: block; font-size: 13.5px; color: var(--t3); line-height: 1.55; margin-top: 1px; }
+/* 폰 화면: 그림 왼쪽, 주석은 가리키는 높이에 */
+.tl-phone { display: grid; grid-template-columns: 320px 1fr; gap: 40px; }
+.tl-phone .tl-clip { border-radius: 20px; }
+.tl-phone .tl-pin { left: 100%; }
+.tl-phone .tl-notes { position: relative; }
+.tl-phone .tl-notes li { position: absolute; left: 0; right: 0; transform: translateY(-11px); }
+/* 넓은 화면: 그림 아래로 주석을 나란히 */
+.tl-wide .tl-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; margin-top: 18px; }
+.tl-wide .tl-shot { max-height: none; }
+.tl-cap { font-size: 13px; color: var(--t4); margin-top: 8px; }
+.tl-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 20px; align-items: start; }
+.tl-more.big { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tl-more.one { grid-template-columns: minmax(0, 1fr); }
+.tl-more img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px var(--bg3); }
+.tl-more figcaption { font-size: 13px; line-height: 1.5; color: var(--t3); margin-top: 7px; }
+
+/* ── 쓰는 하루: 가로 ── */
+.tl-day { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
+.tl-day.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tl-day .c { display: flex; flex-direction: column; min-width: 0; }
+.tl-day .wh { display: flex; align-items: baseline; gap: 8px; font-size: 13px; line-height: 20px; color: var(--t4); }
+.tl-day .wh span { font: 500 12.5px/20px var(--mono); }
+.tl-day b { display: block; font-size: 15px; line-height: 23px; font-weight: 600; margin-top: 1px; }
+.tl-day .s { font-size: 13.5px; line-height: 21px; color: var(--t3); margin-top: 1px; }
+.tl-day .fg { margin-top: auto; padding-top: 12px; }
+.tl-day .fg > div { height: 172px; border-radius: 12px; overflow: hidden; background: var(--bg2); display: flex; align-items: center; justify-content: center; }
+.tl-day .fg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.tl-day .fg img.fit { object-fit: contain; object-position: center; padding: 12px; }
+.tl-note { font-size: 13.5px; line-height: 22px; color: var(--t3); margin-top: 14px; }
+/* 알림은 글자로 다시 그린다 */
+.tl-nt { background: #fff; border-radius: 16px; padding: 10px 13px 12px; margin: 0 14px; width: 100%; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 14px rgba(0, 0, 0, .06); }
+.tl-nt .a { display: flex; align-items: center; gap: 7px; font-size: 11.5px; line-height: 16px; color: var(--t4); }
+.tl-day .fg .tl-nt .a img { width: 16px; height: 16px; border-radius: 4px; }
+.tl-nt .a time { margin-left: auto; font: 400 11px/16px var(--mono); }
+.tl-nt .t { font-size: 14px; font-weight: 700; line-height: 20px; margin-top: 5px; }
+.tl-nt .l { font-size: 13px; line-height: 19px; color: var(--t2); }
+
+/* ── 개발 과정: 세로 축, 날마다 diff ── */
+/* 목차 아래로 내려 폭을 다 쓴다. 창이 넓으면 오른쪽으로 더 나간다 */
+.tl-full { margin-right: calc(-1 * clamp(0px, (100vw - 1048px) / 2 - 24px, 220px)); }
+.tl-axis .it { display: grid; grid-template-columns: 44px 12px minmax(0, 340px) minmax(0, 1fr); gap: 0 16px; padding: 13px 0; position: relative; align-items: baseline; }
+.tl-axis { position: relative; }
+.tl-axis .it::before { content: ""; position: absolute; left: 65px; top: 0; bottom: 0; width: 2px; background: var(--bg3); }
+.tl-axis .it:first-child::before { top: 24px; }
+.tl-axis .it:last-child::before { bottom: auto; height: 24px; }
+.tl-axis .it:only-child::before { display: none; }
+.tl-axis .d { font: 500 12.5px/23px var(--mono); color: var(--t4); font-variant-numeric: tabular-nums; }
+.tl-axis .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--t1); border: 2px solid #fff; align-self: start; margin-top: 6px; position: relative; z-index: 1; }
+.tl-axis b { display: block; font-size: 15.5px; line-height: 23px; font-weight: 600; }
+.tl-axis .df { max-width: 520px; margin-top: 5px; }
+.tl-axis .df p { display: flex; gap: 9px; padding: 4px 11px 5px; font-size: 14px; line-height: 21px; }
+.tl-axis .df i { font: 500 13.5px/21px var(--mono); }
+.tl-axis .mi { background: #FDECEA; border-radius: 8px 8px 0 0; }
+.tl-axis .pl { background: #E6F5EC; border-radius: 0 0 8px 8px; }
+.tl-axis .pl:first-child { border-radius: 8px; }
+.tl-axis .mi i { color: #C8372D; }
+.tl-axis .pl i { color: #1E7A48; }
+.tl-axis .ls { display: flex; gap: 8px; align-items: baseline; font-size: 14px; line-height: 21px; margin-top: 7px; max-width: 520px; }
+.tl-axis .ls em { font: 600 12px/20px var(--sans); color: #1E4FD8; background: #EFF3FF; border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.tl-axis .fg { align-self: start; display: flex; flex-wrap: wrap; gap: 14px; padding: 4px 0 2px 16px; }
+.tl-axis figure { flex: var(--r) 1 calc(var(--r) * 130px); max-width: min(calc(var(--r) * var(--h, 220px)), 480px, var(--w)); min-width: 0; }
+.tl-axis figure button { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; width: 100%; }
+.tl-axis .fg img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: top; border-radius: 10px; box-shadow: 0 0 0 1px var(--bg3); }
+.tl-axis figure.tall { --h: 300px; flex-basis: calc(var(--r) * 200px); }
+.tl-axis figure.small { flex: 0 1 calc(var(--r) * 150px); max-width: min(300px, var(--w)); }
+.tl-axis figure.icon { flex: none; max-width: none; }
+.tl-axis figure.icon button { width: 84px; margin: 0 auto 0 0; }
+.tl-axis .fg .icon img { border-radius: 23%; box-shadow: none; }
+.tl-axis .fb { flex: 0 0 100%; height: 0; margin: -7px 0; }
+.tl-axis figcaption { font-size: 12px; line-height: 17px; color: var(--t3); margin-top: 6px; }
+@media (min-width: 1360px) { .tl-axis .fg { --h: 260px; } }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .tl-axis .it { grid-template-columns: 44px 12px minmax(0, 1fr); }
+  .tl-axis .fg { grid-column: 3; padding: 12px 0 2px; }
+}
+.tl-zoom { margin: auto; padding: 0; border: 0; background: none; max-width: 94vw; max-height: 94vh; cursor: zoom-out; outline: 0; }
+.tl-zoom::backdrop { background: rgba(20, 20, 20, .82); }
+.tl-zoom img { display: block; margin: 0 auto; max-width: 94vw; max-height: calc(94vh - 36px); width: auto; height: auto; border-radius: 12px; }
+.tl-zoom p { text-align: center; color: #fff; font-size: 13px; line-height: 20px; margin-top: 10px; }
+.tl-big { list-style: none; display: grid; gap: 16px; }
+.tl-big b { display: block; font-size: 17px; line-height: 26px; font-weight: 600; letter-spacing: -.01em; }
+.tl-big span { display: block; font-size: 14px; line-height: 22px; color: var(--t3); margin-top: 1px; }
+.tl-all { display: inline-flex; align-items: baseline; gap: 8px; margin-top: 26px; font: 600 12px/20px var(--mono); padding: 9px 14px; background: var(--bg2); border-radius: 10px; }
+.tl-all:hover { background: var(--bg3); }
+.tl-all i { font: 400 12.5px/20px var(--sans); color: var(--t3); }
+
+@media (max-width: 760px) {
+  .tl-bar { margin-top: 12px; }
+  .tl-flt button { height: 26px; padding: 0 10px; font-size: 11.5px; }
+  .tl-hd { gap: 12px; margin-top: 10px; }
+  .tl-hd .sx-ic { width: 44px; height: 44px; font-size: 22px; }
+  .tl-meta { font-size: 12.5px; gap: 0 9px; margin-top: 2px; }
+  .tl-meta .m { font-size: 11.5px; }
+  .sx-sh.first { margin-top: 22px; }
+  .tl-three > div { grid-template-columns: 38px 1fr; gap: 8px; padding: 6px 0; }
+  .tl-three .k { font-size: 12px; line-height: 22px; }
+  .tl-three p { font-size: 15px; line-height: 22px; }
+  .tl-three small { font-size: 12.5px; line-height: 1.55; margin-top: 1px; }
+  .tl-phone { grid-template-columns: 46% 1fr; gap: 20px; }
+  .tl-phone .tl-clip { border-radius: 12px; }
+  .tl-phone .tl-notes { display: flex; flex-direction: column; justify-content: center; gap: 9px; }
+  .tl-phone .tl-notes li { position: static; transform: none; }
+  .tl-pin { width: 18px; height: 18px; margin: -9px 0 0 -9px; font-size: 10.5px; line-height: 18px; }
+  .tl-wide .tl-pin { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; font-size: 8.5px; line-height: 13px; box-shadow: 0 0 0 1px #fff; }
+  .tl-notes li { grid-template-columns: 18px 1fr; gap: 7px; }
+  .tl-notes i { font-size: 10.5px; line-height: 18px; }
+  .tl-notes b { font-size: 13px; line-height: 18px; }
+  .tl-notes div span { font-size: 11.5px; line-height: 1.45; }
+  .tl-wide .tl-notes { grid-template-columns: 1fr 1fr; gap: 9px 14px; margin-top: 12px; }
+  .tl-more, .tl-more.big { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .tl-more figcaption, .tl-cap { font-size: 11.5px; margin-top: 5px; }
+  .tl-day, .tl-day.n2 { grid-template-columns: 1fr; gap: 14px; }
+  .tl-day .c { display: grid; grid-template-columns: minmax(0, 1fr) 54%; gap: 12px; align-items: start; }
+  .tl-day .c.nofg { display: block; }
+  .tl-day .wh, .tl-day .wh span { font-size: 11.5px; line-height: 17px; }
+  .tl-day b { font-size: 13px; line-height: 19px; }
+  .tl-day .s { font-size: 11.5px; line-height: 17px; }
+  .tl-day .fg { padding: 0; margin: 0; }
+  .tl-day .fg > div { height: 118px; border-radius: 10px; }
+  .tl-nt { margin: 0 8px; padding: 8px 9px 9px; }
+  .tl-nt .a { font-size: 10px; }
+  .tl-nt .t { font-size: 12px; line-height: 17px; margin-top: 3px; }
+  .tl-nt .l { font-size: 11px; line-height: 16px; }
+  .tl-note { font-size: 12px; line-height: 18px; }
+  .tl-axis .it { grid-template-columns: 33px 10px minmax(0, 1fr); gap: 0 9px; padding: 9px 0; }
+  .tl-axis .it::before { left: 46px; }
+  .tl-axis .d { font-size: 11px; line-height: 19px; }
+  .tl-axis .dot { width: 10px; height: 10px; margin-top: 5px; }
+  .tl-axis b { font-size: 13.5px; line-height: 19px; }
+  .tl-axis .df { margin-top: 4px; }
+  .tl-axis .df p { font-size: 12.5px; line-height: 18px; padding: 4px 9px 5px; gap: 7px; }
+  .tl-axis .df i { font-size: 12px; line-height: 18px; }
+  .tl-axis .ls { font-size: 12.5px; line-height: 18px; gap: 6px; margin-top: 5px; }
+  .tl-axis .ls em { font-size: 10.5px; line-height: 17px; padding: 0 6px 1px; }
+  .tl-full { margin-right: -16px; }
+  .tl-axis .it > div:nth-child(3) { padding-right: 16px; }
+  /* 폰에서는 한 줄로 밀어 본다 */
+  .tl-axis .fg { grid-column: 3; flex-wrap: nowrap; overflow-x: auto; gap: 10px; padding: 9px 16px 4px 1px; scrollbar-width: none; }
+  .tl-axis figure { flex: none; width: min(calc(var(--r) * 170px), 250px, var(--w)); max-width: none; }
+  .tl-axis figure.tall { width: calc(var(--r) * 240px); }
+  .tl-axis figure.small { flex: none; width: min(calc(var(--r) * 120px), 220px); max-width: none; }
+  .tl-axis figure.icon { width: auto; }
+  .tl-axis figure.icon button { width: 60px; }
+  .tl-axis .fb { display: none; }
+  .tl-axis figcaption { font-size: 11px; line-height: 15px; margin-top: 4px; }
+  .tl-big { gap: 11px; }
+  .tl-big b { font-size: 14px; line-height: 21px; }
+  .tl-big span { font-size: 12.5px; line-height: 19px; }
+  .tl-all { margin-top: 18px; font-size: 11.5px; padding: 8px 12px; }
+  .tl-all i { font-size: 11.5px; }
+}

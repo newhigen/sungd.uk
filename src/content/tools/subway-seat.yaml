@@ -1,0 +1,110 @@
+name: 지하철 착석
+line: 몇 시 차를 타야 급행에 앉아 가는지 골라 준다
+short: 앉아 갈 수 있는 차 고르기
+kind: 안드로이드 앱과 워치 앱
+since: '2026. 9'
+status: 사용 중
+group: day
+icon: /p/subway-seat/icon.svg
+problem:
+  t: 1분 차이로 앉아 가거나 서서 간다
+  s: 급행이 출발하는 역에서 갈아탄다. 다른 노선 사람들보다 승강장에 먼저 닿으면 앉는다.
+did:
+  t: 급행마다 줄이 어떻게 쌓이는지 그렸다
+  s: 네 노선의 시각표로 누가 먼저 와서 서는지 세고, 내가 탈 차가 그 줄 어디쯤인지 찍는다.
+result:
+  t: 앱을 열면 탈 차 하나와 나갈 시각이 먼저 나온다
+  s: 고르면 알람이 걸리고, 워치에서도 다음 편을 본다.
+screen:
+  src: /p/subway-seat/lines.png
+  alt: 급행마다 가로줄이 하나씩 있고, 내가 탈 차와 다른 노선 승객이 그 위에 점으로 찍힌 화면
+  shape: phone
+  caption: 시각과 노선 이름은 예시로 바꿨다.
+  pins:
+    - { y: 10.7, t: 답은 차 하나, s: 탈 차와 몇 분 뒤에 나갈지만 크게 보인다 }
+    - { y: 20, t: 네모는 먼저 온 사람들, s: 넓을수록 많이 내린다. 왼쪽이 줄 앞이다 }
+    - { y: 31, t: 점은 내가 탈 수 있는 차, s: 네모보다 왼쪽이면 앞줄에 선다 }
+    - { y: 39.5, t: 1분 늦으면 어떻게 되나, s: '앞줄이어도 1분 차이로 못 앉는 차가 있다' }
+    - { y: 93, t: 고르면 알람까지, s: 나갈 시각에 맞춰 울린다 }
+day:
+  - when: 나가기 전
+    t: 앱을 열어 탈 차를 본다
+    s: 90분 전부터는 상단 바에도 남은 시간이 뜬다
+    img: /p/subway-seat/lines.png
+  - when: 문을 나설 때
+    t: 화면이 여정 한 줄로 바뀐다
+    s: 지금 어디쯤인지와 다음 갈아탈 시각만 남는다
+  - when: 타고 나서
+    t: 몇 시 차를 탔는지 한 번 묻는다
+    s: 앉았는지도 물어서 폰에 적어 둔다
+    img: /p/subway-seat/ask.png
+    fit: true
+span: 9월에 만들고 12월에 그림으로 다시 그렸다. 그림 속 역과 시각은 예시다
+log:
+  - d: 9/8
+    t: 표에서 앱으로
+    minus: 웹 표에서 고른 시각을 시계 앱에 다시 옮겨 적었다
+    plus: 고르면 바로 알람이 걸리게 앱으로 만들었다
+    lesson: 고르는 자리와 실행되는 자리를 붙인다
+    shots:
+      - { src: /p/subway-seat/web.png, label: 앱 전의 웹 표 }
+      - { src: /p/subway-seat/log/icon-first.webp, label: 첫 아이콘, size: icon }
+  - d: 9/8
+    t: 옛 표와 맞춰 보기
+    minus: 옮긴 계산이 38명을 37명으로 셌다
+    plus: 옛 표의 세 편을 시험에 넣어 반올림을 잡았다
+  - d: 9/21
+    t: 마흔두 편에서 답 하나로
+    minus: 열면 시간표 마흔두 줄이 나와 매번 골라야 했다
+    plus: 지금 나갈 차 하나와 남은 시간을 맨 위에 세웠다
+    shots:
+      - { src: /p/subway-seat/answer.png, label: 답 하나 }
+  - d: 9/29
+    t: 손목 화면 고르기
+    minus: 판정 넷을 초록 밝기로만 갈라 구분이 안 됐다
+    plus: 추천과 목록을 한 화면에 잇고 판정마다 색을 줬다
+    shots:
+      - { src: /p/subway-seat/log/watch-first.webp, label: 첫 시안 셋 }
+      - { src: /p/subway-seat/log/watch-mint.webp, label: 숫자 키운 판 }
+      - { src: /p/subway-seat/log/watch-green.webp, label: 한 화면으로 }
+      - { src: /p/subway-seat/log/watch-colors.webp, label: 판정마다 다른 색 }
+  - d: 9/29
+    t: 워치 앱
+    minus: 나갈 준비를 하면서 폰을 꺼내야 했다
+    plus: 추천 하나와 다음 다섯 편을 손목에 띄웠다
+    shots:
+      - { src: /p/subway-seat/log/watch-zero.webp, label: 만들기로 한 화면 }
+      - { src: /p/subway-seat/log/face-parts.webp, label: 시계에 얹을 조각, size: small }
+  - d: 12/25
+    t: 노선 위의 좌석
+    plus: 앱 아이콘을 지하철에서 앉는 앱으로 읽히게 바꿨다
+    shots:
+      - { src: /p/subway-seat/log/icon-six.webp, label: 아이콘 후보 여섯 }
+      - { src: /p/subway-seat/log/icon-line.webp, label: 노선 위의 좌석, size: icon }
+  - d: 12/25
+    t: 바뀐 시각표
+    minus: 급행과 갈아타는 노선의 시각표가 가을에 바뀌었다
+    plus: 새 표로 갈고 9월 표에서 틀린 두 곳도 고쳤다
+  - d: 12/25
+    t: 줄을 그림으로
+    minus: 같은 앞줄이라도 1분 늦으면 못 앉는 차를 못 가렸다
+    plus: 급행마다 줄이 쌓이는 모습을 가로줄 하나에 그렸다
+    shots:
+      - { src: /p/subway-seat/log/pick-five.webp, label: 고르는 화면 다섯 }
+      - { src: /p/subway-seat/lines.png, label: 급행마다 한 줄 }
+      - { src: /p/subway-seat/one-line.png, label: 줄 하나 크게, size: small }
+  - d: 12/25
+    t: 앉았는지 묻기
+    minus: 이 계산이 맞는지 볼 자료가 없었다
+    plus: 탄 차와 앉았는지를 한 번씩 물어 쌓는다
+    shots:
+      - { src: /p/subway-seat/log/ask-five.webp, label: 묻는 화면 다섯 }
+      - { src: /p/subway-seat/log/day-ride.webp, label: 하루에 두 번 }
+      - { src: /p/subway-seat/ask.png, label: 폰에서 묻기, size: small }
+  - d: 12/25
+    t: 내릴 때까지
+    minus: 나갈 시각이 지나면 고르는 화면으로 돌아갔다
+    plus: 집을 나선 뒤에는 남은 여정을 한 줄로 보인다
+    shots:
+      - { src: /p/subway-seat/log/watch-ride.webp, label: 워치 시안 다섯 }
+      - { src: /p/subway-seat/log/ride-five.webp, label: 폰 시안 다섯 }

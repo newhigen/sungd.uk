@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import Shell from '../../layouts/Shell.astro';
+import Toc from '../../components/ShellToc.astro';
+import '../../styles/note.css';
+
+export async function getStaticPaths() {
+  return (await getCollection('notes')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const date = d.pubDate.toISOString().slice(2, 10).replaceAll('-', '.');
+// 각주 절 앞에 붙는 숨은 제목(Footnotes)은 뺀다. 본문 제목은 글마다 h1 이나 h2 에서 시작한다
+const hs = headings.filter((h) => h.slug !== 'footnote-label' && h.depth <= 3);
+const top = Math.min(...hs.map((h) => h.depth));
+const toc = hs.filter((h) => h.depth <= top + 1).map((h) => ({ ...h, depth: h.depth === top ? 2 : 3 }));
+---
+<Shell title={d.title} description={`${d.title} — ${date}`} here="notes">
+  <p class="sx-crumb"><a href="/notes/">~/notes</a>/{entry.id}.md</p>
+  <header class="nt-hd">
+    <h1 class="sx-h1">{d.title}</h1>
+    <p><span class="d">{date}</span>{d.tags.join(', ')}</p>
+  </header>
+  <div class:list={[{ 'sx-cols': toc.length > 1 }]}>
+    <article class="prose nt-prose"><Content /></article>
+    {toc.length > 1 && <Toc head={`${entry.id.split('-').slice(-1)}.md`} items={toc} />}
+  </div>
+</Shell>

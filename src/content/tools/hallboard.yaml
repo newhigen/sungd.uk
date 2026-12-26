@@ -1,0 +1,98 @@
+name: 현관판
+line: 나가기 전에 볼 것을 현관 벽 한 장에
+short: 나가기 전에 볼 것 한 장
+kind: 안드로이드 태블릿 앱
+since: '2026. 9'
+status: 사용 중
+group: day
+icon: /p/hallboard/icon.svg
+problem:
+  t: 나가기 전에 앱 셋을 따로 열어야 한다
+  s: 챙길 것, 타고 갈 차, 오늘 일정이 저마다 다른 앱에 있었다. 나가는 순간에 셋을 차례로 열게 되지 않았다.
+did:
+  t: 태블릿을 현관 벽에 걸었다
+  s: 세 앱의 답을 한 화면에 모으고, 1분마다 다시 받는다.
+result:
+  t: 현관에서 한 번 보고 나간다
+  s: 태블릿 안에서 혼자 돈다. 컴퓨터가 꺼져 있어도 켜져 있다.
+screen:
+  src: /p/hallboard/board.png
+  alt: 어두운 벽판. 왼쪽에 시계와 챙길 것과 출발 편, 오른쪽에 날씨와 다섯 주 달력
+  shape: wide
+  caption: 예시 일정과 날씨를 넣어 그린 화면이다.
+  pins:
+    - { y: 11, x: 22, t: 가장 큰 것은 시계, s: 날짜와 요일이 바로 아래에 있다 }
+    - { y: 31.5, x: 19, t: 챙길 것, s: 비가 오면 우산이 여기 뜬다 }
+    - { y: 47.2, x: 31, t: 앉아 갈 수 있는 차, s: 앞줄이면 초록이고 서서 가면 빨강이다 }
+    - { y: 19, x: 59, t: 지금 날씨와 공기, s: '미세먼지, 초미세먼지, 자외선' }
+    - { y: 27.5, x: 63, t: 이번 주부터 다섯 주, s: 오늘 칸만 파랗게 선다 }
+day:
+  - when: 평일 아침
+    time: 05:00
+    t: 화면이 저절로 켜진다
+    s: 오전 9시까지 켜져 있다가 까맣게 꺼진다
+    img: /p/hallboard/board.png
+    fit: true
+  - when: 나가기 직전
+    t: 우산과 탈 차를 본다
+    s: 출발 편을 밀면 그 뒤 편까지 나온다
+  - when: 꺼진 시간에
+    t: 누르면 5분만 켜진다
+    s: 저녁에는 오후 5시부터 자정까지 켜 둔다
+dayNote: 주말과 공휴일에는 오전 7시부터 자정까지 켜 둔다.
+span: 9월 말 나흘 만에 벽에 걸었다. 그림 속 일정은 예시다
+log:
+  - d: 9/28
+    t: 앱 셋을 벽 한 장에
+    minus: 챙길 것과 탈 차, 일정이 앱 셋에 흩어져 있었다
+    plus: 태블릿에서 바로 도는 앱 하나로 모았다
+    lesson: 컴퓨터에 기대면 컴퓨터가 꺼질 때 벽도 꺼진다
+    shots:
+      - { src: /p/hallboard/log/first.webp, label: 첫 판 }
+  - d: 9/28
+    t: 어두운 바탕
+    minus: 밝은 판은 배터리를 먹고 화면에 자국을 남긴다
+    plus: 까만 바탕을 기본으로 바꿨다
+    shots:
+      - { src: /p/hallboard/log/dark.webp, label: 까만 바탕 }
+  - d: 9/28
+    t: 앉는 판정 색
+    minus: 앞줄 착석과 착석 가능이 같은 초록이었다
+    plus: 앞줄은 진한 초록, 착석 가능은 연두로 갈랐다
+    shots:
+      - { src: /p/hallboard/log/seat-one.webp, label: 같은 초록, size: small }
+      - { src: /p/hallboard/log/seat-two.webp, label: 초록과 연두, size: small }
+  - d: 9/28
+    t: 멀리서 읽는 글꼴
+    plus: 시계와 숫자, 글에 서로 다른 글꼴을 골라 넣었다
+    shots:
+      - { src: /p/hallboard/log/fonts.webp, label: 글꼴 고르는 판 }
+      - { src: /p/hallboard/log/font-after.webp, label: 굵은 시계로 }
+  - d: 9/28
+    t: 지운 일정이 남음
+    minus: 폰에서 지운 일정이 벽에는 그대로 있었다
+    plus: 10분마다 달력을 새로 받고 새로고침 단추를 뒀다
+    shots:
+      - { src: /p/hallboard/log/cal-before.webp, label: 단추가 없던 달력 }
+      - { src: /p/hallboard/log/cal-after.webp, label: 새로고침 단추 }
+  - d: 9/30
+    t: 화면 자국 막기
+    minus: 하루 19시간 같은 자리에 밝은 글자가 서 있었다
+    plus: 안 보는 시간엔 끄고, 켜져 있을 땐 판이 천천히 움직인다
+    lesson: 글자 획보다 작게 움직이면 자국을 못 막는다
+    shots:
+      - { src: /p/hallboard/log/burn.webp, label: 글자를 어둡게 낮춘 판 }
+  - d: 10/1
+    t: 지금 날씨와 공기
+    minus: 오늘 최고와 최저만 있어서 지금 나가면 어떤지 몰랐다
+    plus: 지금 온도와 미세먼지, 자외선을 더했다
+    shots:
+      - { src: /p/hallboard/board.png, label: 날씨 셋과 공기 셋 }
+  - d: 12/25
+    t: 벽에 건 판 아이콘
+    minus: 문만 그린 아이콘은 현관판으로 안 읽혔다
+    plus: 크림 바탕에 해와 달력이 뜬 남색 판을 그렸다
+    shots:
+      - { src: /p/hallboard/log/icon-first.webp, label: 첫 아이콘, size: icon }
+      - { src: /p/hallboard/log/icon-ideas.webp, label: 고르던 시안 넷 }
+      - { src: /p/hallboard/log/icon-now.webp, label: 벽에 건 판, size: icon }

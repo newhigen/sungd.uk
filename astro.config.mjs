@@ -12,6 +12,12 @@ export default defineConfig({
   site: 'https://sungd.uk',
   redirects: {
     '/resume': '/cv',
+    // 옛 프로젝트 쪽. 2026-12 에 /tools 로 합쳤다
+    '/projects': '/tools/',
+    ...Object.fromEntries(
+      ['blog-operation', 'book-analysis', 'career-radar', 'claude-code-tracking', 'claude-dashboard-patches', 'claude-warmup', 'claude-watch', 'election', 'switch2-buying', 'travel', 'whooing-tools']
+        .map((s) => [`/projects/${s}`, `/tools/${s}/`]),
+    ),
   },
   vite: {
     plugins: [tailwindcss()],

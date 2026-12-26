@@ -1,0 +1,122 @@
+name: 쿠폰함
+line: 받은 쿠폰을 캡처만 해 두면 끝나기 전에 알려 준다
+short: 쿠폰 끝나기 전 알림
+kind: 안드로이드 앱
+since: '2026. 9'
+status: 사용 중
+group: money
+icon: /p/coupons/icon.svg
+problem:
+  t: 받은 쿠폰을 잊고 있다가 기한을 넘긴다
+  s: 카톡 선물함과 문자, 사진첩에 흩어져 있어서 무엇이 언제 끝나는지 한곳에서 안 보였다.
+did:
+  t: 캡처한 그림에서 바코드와 기한을 읽게 했다
+  s: 가게와 이름, 마지막 날까지 폰 안에서만 읽는다. 그림이 밖으로 나가지 않는다.
+result:
+  t: 끝나기 7일 전, 하루 전, 마지막 날에 알려 준다
+  s: 가게에서는 바코드가 크게 뜨고, 밀면 쓴 것으로 넘어간다.
+screen:
+  src: /p/coupons/calendar-list.png
+  alt: 쿠폰함 첫 화면. 위에 네 주 달력, 아래에 가게별 쿠폰 목록
+  shape: phone
+  caption: 예시 쿠폰을 넣은 그림이다.
+  pins:
+    - { y: 7.5, t: 남은 쿠폰과 쓴 쿠폰, s: 쓴 것도 지우지 않고 옆 탭에 남는다 }
+    - { y: 20, t: 앞으로 네 주 달력, s: 끝나는 날에 가게 로고가 선다 }
+    - { y: 61, t: 가게별로 고르기, s: 가게 앞에서 로고를 누르면 그 가게 것만 남는다 }
+    - { y: 72, t: 날짜 아래에 남은 날, s: 오늘 끝나는 것은 빨강이다 }
+    - { y: 95, t: 손으로 넣는 단추, s: 사진 여러 장을 한 번에 고를 수 있다 }
+day:
+  - when: 쿠폰을 받았을 때
+    t: 화면을 캡처한다
+    s: 바코드와 기한이 있으면 알아서 들어온다. 기한이 없으면 물어본다
+  - when: 끝나기 하루 전
+    time: 08:00
+    t: 알림이 온다
+    s: 누르면 바로 바코드가 뜬다
+    notice: { app: 쿠폰함, time: '08:00', title: '내일까지, 12/25 (금)', line: 도시락 세트 }
+  - when: 계산대에서
+    t: 같은 가게 쿠폰을 이어서 쓴다
+    s: 하나를 쓰면 다음 바코드가 위로 올라온다
+    img: /p/coupons/use-together.png
+dayNote: 토요일 오전 9시에는 한 달 안에 끝날 쿠폰을 모아서 알린다.
+span: 9월에 이틀, 12월에 하루. 넉 달 써 본 기록으로 다시 짰다. 그림 속 쿠폰은 예시다
+log:
+  - d: 9/4
+    t: 문자에서 자동으로 찾기
+    minus: 쿠폰이 와도 앱에 옮겨 적어야 했다
+    plus: 문자를 읽어 쿠폰을 찾게 했다
+  - d: 9/5
+    t: 문자 읽기를 걷어 냄
+    minus: 은행 앱이 문자 권한을 문제 삼아 경고했다
+    plus: 문자 권한을 빼고 그림으로만 받는다
+    lesson: 권한이 필요한 기능은 그 권한이 없으면 어떻게 되는지부터 본다
+  - d: 9/5
+    t: 가게 근처 알림
+    minus: 가게를 지나가면서도 쿠폰이 있는 줄 몰랐다
+    plus: 가게 근처에 3분 머물면 알리게 했다
+    shots:
+      - { src: /p/coupons/nearby.png, label: 근처 가게 목록 }
+  - d: 9/5
+    t: 카드 글자 줄이기
+    minus: 카드 한 장에 글이 넉 줄이라 안 읽혔다
+    plus: 가게 로고와 「모레까지」만 크게 남겼다
+    shots:
+      - { src: /p/coupons/log/cards.webp, label: 처음 카드와 후보 }
+      - { src: /p/coupons/log/colors.webp, label: 가게 색 후보 }
+      - { src: /p/coupons/log/logos.webp, label: 공식 로고 후보 }
+      - { src: /p/coupons/list.png, label: 고른 목록 }
+      - { src: /p/coupons/log/dark.webp, label: 밤 화면 }
+  - d: 9/5
+    t: 원본 그림도 함께
+    minus: 읽는 규칙을 고쳐도 전에 넣은 쿠폰은 그대로였다
+    plus: 원본을 들고 있다가 다시 읽고, 바코드 아래에 바로 편다
+    shots:
+      - { src: /p/coupons/log/barcode.webp, label: 가게에서 여는 화면 }
+  - d: 12/25
+    t: 넉 달 기록을 보고 다시 짬
+    minus: 쓴 열 장 중 여섯 장이 기한 알림을 보고 나서였다
+    plus: 안 쓰던 근처 알림을 빼고 캡처하면 바로 들어오게 했다
+    shots:
+      - { src: /p/coupons/log/menu.webp, label: 옛 화면과 후보 }
+  - d: 12/25
+    t: 밀어서 쓴 것으로
+    plus: 오른쪽으로 밀면 쓴 쿠폰 탭으로 넘어간다
+    shots:
+      - { src: /p/coupons/log/swipe.webp, label: 미는 방법 후보 }
+  - d: 12/25
+    t: 읽기 규칙 고침
+    minus: 가게마다 기한 적는 법이 달라 잘못 읽었다
+    plus: 실제로 넣은 열두 장으로 맞춰 열두 장 모두 읽는다
+  - d: 12/25
+    t: 달력으로 보기
+    minus: 쿠폰이 몇 장 없어 한 달씩 넘기면 거의 비어 보였다
+    plus: 이번 주부터 아홉 주를 이어 놓고 끝나는 날에 로고를 세웠다
+    shots:
+      - { src: /p/coupons/log/calendar.webp, label: 달력 넣는 후보 }
+  - d: 12/25
+    t: 같은 가게 쿠폰을 이어서
+    minus: 앞 장을 다시 보여 주려 해도 다른 탭으로 가 있었다
+    plus: 한 묶음으로 열고, 쓴 것도 누르면 바코드가 다시 뜬다
+    shots:
+      - { src: /p/coupons/log/bundle.webp, label: 다시 꺼내는 후보 }
+      - { src: /p/coupons/use-together.png, label: 고른 화면 }
+  - d: 12/25
+    t: 달력과 목록을 한 화면에
+    minus: 언제 끝나는지와 무엇이 있는지가 따로 있었다
+    plus: 위에 네 주 달력, 아래에 목록을 붙였다
+    shots:
+      - { src: /p/coupons/log/half.webp, label: 아래 칸 후보 }
+      - { src: /p/coupons/log/split.webp, label: 목록 나누는 후보 }
+      - { src: /p/coupons/log/rail.webp, label: 가게 고르는 후보 }
+      - { src: /p/coupons/log/today.webp, label: 오늘 표시 후보 }
+      - { src: /p/coupons/calendar-list.png, label: 고친 뒤 }
+  - d: 12/25
+    t: 겹친 쿠폰 아이콘
+    minus: 쿠폰을 모아 두는 앱으로 안 읽혔다
+    plus: 크림색 판에 겹친 쿠폰 두 장을 그렸다
+    shots:
+      - { src: /p/coupons/log/icon-1.webp, label: 처음 아이콘, size: icon }
+      - { src: /p/coupons/log/icon-cand.webp, label: 아이콘 후보 }
+      - { src: /p/coupons/log/icon-color.webp, label: 색 후보 }
+      - { src: /p/coupons/log/icon-2.webp, label: 고른 아이콘, size: icon }

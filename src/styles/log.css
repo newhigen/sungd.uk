@@ -1,0 +1,20 @@
+/* 개발기 전체 — 옛 부품(src/legacy/styles/site.css)의 색과 글꼴을 이 사이트 것으로 갈아 끼운다 */
+:root {
+  --bg: #fff; --card: #fff; --card-2: #F5F5F4;
+  --ink: #171717; --prose: #454545; --ink-2: #454545; --ink-3: #6F6F6F;
+  --accent: #171717; --link: #171717;
+  --title: var(--sans); --body: var(--sans);
+  --base: 15px; --measure: 44rem;
+}
+body { line-height: 1.65; font-size: 15px; }
+.lg-tag { font-size: 19.5px; font-weight: 700; line-height: 28px; letter-spacing: -.015em; margin-bottom: 20px; max-width: 700px; }
+.lg-body > section + section { margin-top: 64px; }
+.lg-body .prose { max-width: none; }
+@media (max-width: 760px) {
+  :root { --base: 13.5px; }
+  body { font-size: 13.5px; }
+  .lg-tag { font-size: 15px; line-height: 22px; margin-bottom: 14px; }
+}
+/* 옛 판은 카드 안쪽 여백만큼 그림을 끌어냈다. 여기는 카드가 없으니 끌어내지 않는다 */
+.lg-body { overflow-x: clip; }
+.lg-body .prose > figure { margin-left: 0; margin-right: 0; }

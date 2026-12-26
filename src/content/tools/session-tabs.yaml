@@ -1,0 +1,120 @@
+name: Now 대화창
+line: 터미널에서 도는 AI 세션을 말풍선으로 읽고 답한다
+short: AI 세션을 말풍선으로
+kind: 웹 대화창
+since: '2026. 9'
+status: 사용 중
+group: session
+icon: 🗂️
+problem:
+  t: 세션이 만든 것과 말이 흩어졌다
+  s: 답은 터미널에 흘러가고, 만든 페이지는 브라우저 탭으로 쌓였다. 탭 28장이 어느 세션 것인지 안 보였다.
+did:
+  t: 세션 하나를 대화창 하나로 모았다
+  s: 터미널 출력을 말풍선과 표로 다시 그리고, 만든 페이지는 옆 미리보기 창에 탭으로 연다.
+result:
+  t: 터미널을 열지 않고도 읽고 답한다
+  s: 작업 판 Now 안에서 뜬다. 폰에서도 같은 대화를 잇고, 한 대화에서 다른 AI로 갈아탈 수 있다.
+span: 9월부터 넉 달, 탭을 묶는 확장에서 대화창으로 바뀌었다. 그림은 그날 코드에 예시 자료를 넣어 다시 찍었다
+log:
+  - d: 9/4
+    t: 세션마다 탭 그룹
+    minus: 한 창에 탭 28장이 섞여 어느 세션 것인지 몰랐다
+    plus: 크롬 확장으로 세션마다 탭 그룹을 만들었다
+    shots:
+      - { src: /p/session-tabs/log/panel.webp, label: 첫 사이드 패널 }
+  - d: 9/5
+    t: 세션과 탭을 한 카드에
+    plus: 확장이 묶은 탭을 세션 카드 안에 줄로 깔았다
+    shots:
+      - { src: /p/session-tabs/log/deck1.webp, label: 개수만 있던 판 }
+      - { src: /p/session-tabs/log/deck2.webp, label: 탭 이름이 든 카드 }
+      - { src: /p/session-tabs/diagram.svg, label: 누를 때 가는 곳 }
+  - d: 9/5
+    t: 같은 주소는 한 번만
+    minus: 같은 페이지가 한 그룹에 세 장까지 쌓였다
+    plus: 이미 열린 주소면 그 탭을 새로 고친다
+  - d: 9/5
+    t: 상태 말고 하는 일로
+    minus: 카드를 찾을 때 떠오르는 건 상태가 아니라 하던 일이었다
+    plus: 급한 것 칸을 없애고 영역과 프로젝트 순으로 흘렸다
+    shots:
+      - { src: /p/session-tabs/log/skins.webp, label: 카드 결 시안 }
+      - { src: /p/session-tabs/log/deck3.webp, label: 영역별 카드 }
+  - d: 9/6
+    t: 상태를 테두리로
+    minus: 질문만 노랗고 나머지는 다 똑같이 생겼다
+    plus: 테두리 색은 상태, 진하기는 급한 정도로 갈랐다
+    shots:
+      - { src: /p/session-tabs/log/states.webp, label: 상태 표현 시안 }
+      - { src: /p/session-tabs/log/deck5.webp, label: 고른 테두리 }
+  - d: 9/9
+    t: 터미널을 말풍선으로
+    minus: 긴 답은 터미널에서 읽기 불편했다
+    plus: 한 세션의 대화를 브라우저에서 말풍선으로 그렸다
+    shots:
+      - { src: /p/session-tabs/log/chat1.webp, label: 첫 대화창 }
+      - { src: /p/session-tabs/log/chat2.webp, label: 표와 단추 }
+      - { src: /p/session-tabs/log/chat3.webp, label: 이틀 뒤 }
+  - d: 9/14
+    t: 앱 아이콘
+    plus: 브라우저 탭이 아니라 앱으로 설치해 띄우게 했다
+    shots:
+      - { src: /p/session-tabs/log/icon.webp, label: 첫 아이콘, size: icon }
+  - d: 9/21
+    t: 대화 중에 AI 갈아타기
+    minus: 다른 AI로 옮기려면 14만 자 대화를 복사해 붙여야 했다
+    plus: 1,904자로 줄여 넘기고 같은 창에서 이어 간다
+    shots:
+      - { src: /p/session-tabs/log/chat5.webp, label: 바꾸기 전날 }
+      - { src: /p/session-tabs/log/chat6.webp, label: AI 고르개가 섬 }
+  - d: 10/3
+    t: 채팅 앱 배치
+    minus: 링크와 이슈가 대화 양옆에 흩어져 있었다
+    plus: 이름은 위로, 딸린 것은 오른쪽 한 칸에 쌓았다
+    shots:
+      - { src: /p/session-tabs/log/chat7.webp, label: 오른쪽에 쌓은 칸 }
+      - { src: /p/session-tabs/log/chat8.webp, label: 남색으로 칠한 칸 }
+  - d: 10/10
+    t: 오른쪽 기둥 없애기
+    minus: 옆 기둥 때문에 좁은 창에서 대화가 눌렸다
+    plus: 기둥을 없애고 그 폭을 대화에 줬다
+    shots:
+      - { src: /p/session-tabs/log/chat9.webp, label: 폭을 다 쓰는 대화 }
+  - d: 10/10
+    t: 미리보기에도 탭
+    minus: 새 페이지를 열면 보던 페이지가 사라졌다
+    plus: 미리보기 창에 탭을 달아 나란히 둔다
+    shots:
+      - { src: /p/session-tabs/log/follow1.webp, label: 탭이 없던 창 }
+      - { src: /p/session-tabs/log/follow2.webp, label: 탭을 단 창 }
+      - { src: /p/session-tabs/log/follow3.webp, label: 고르는 목록 }
+      - { src: /p/session-tabs/log/follow-icon.webp, label: 미리보기 아이콘, size: icon }
+  - d: 10/11
+    t: 미리보기 창도 어둡게
+    plus: 같은 프로젝트를 상자로 묶고 어두운 색을 넣었다
+    shots:
+      - { src: /p/session-tabs/log/follow4.webp, label: 어두운 목록 }
+  - d: 11/1
+    t: 직접 만든 녹음은 걷기
+    minus: 대화창에 녹음을 새로 만드니 녹음 중인지가 안 보였다
+    plus: 걷어 내고 이미 쓰던 음성 받아쓰기를 부르는 단추를 뒀다
+    shots:
+      - { src: /p/session-tabs/log/phone0.webp, label: 11월 폰 화면 }
+  - d: 12/13
+    t: 위 줄을 걷어 냈다
+    plus: 이름은 입력칸 위 탭으로, 단추는 맨 아래로 내렸다
+    shots:
+      - { src: /p/session-tabs/log/chat10.webp, label: 터미널을 닮은 대화 }
+      - { src: /p/session-tabs/log/phone1.webp, label: 12월 초 폰 }
+      - { src: /p/session-tabs/log/phone2.webp, label: 12월 중순 폰 }
+  - d: 12/25
+    t: 보낸 말은 끝까지
+    minus: 8일 동안 보내기에 실패해 스무 번 다시 눌렀다
+    plus: 받은 쪽이 세션에 닿을 때까지 스스로 다시 보낸다
+    lesson: 실패를 알리는 단추보다 끝까지 책임지는 쪽이 먼저다
+  - d: 12/25
+    t: 최근 대화만 그리기
+    minus: 긴 대화는 여는 데 PC에서 2~6초가 걸렸다
+    plus: 최근 대화만 먼저 그리고, 올리면 앞을 붙인다
+    lesson: 한가할 때 하는 일도 창마다 쌓이면 지금 화면을 늦춘다

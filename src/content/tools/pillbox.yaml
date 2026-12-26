@@ -1,0 +1,150 @@
+name: 건강관리
+line: 홈 화면의 약통을 누르면 먹은 것이 기록으로 남는다
+short: 먹은 약을 눌러 기록
+kind: 안드로이드 앱
+since: '2026. 8'
+status: 사용 중
+group: health
+icon: /p/pillbox/icon-body.png
+problem:
+  t: 알림을 지우면 먹었는지가 안 남는다
+  s: 알림은 치웠는데 약은 안 먹은 날이 있었고, 나중에 봐도 어느 쪽인지 몰랐다.
+did:
+  t: 홈 화면에 약통을 그려 누르게 했다
+  s: 줄은 아침, 낮, 저녁, 밤이고 칸은 약이다. 누르면 알림도 같이 사라진다.
+result:
+  t: 홈 화면만 보면 오늘 남은 것이 보인다
+  s: 알림은 하루 네 번뿐이다. 한 시간이 지나도 안 했으면 한 번 더 온다.
+screen:
+  src: /p/pillbox/widget-grid.png
+  alt: 어두운 약통 모양 위젯. 먹은 약에는 초록 낙서가 덮이고 오른쪽 물칸에 점이 쌓인다
+  shape: wide
+  caption: 지금 위젯 배치에 예시 기록을 넣어 그린 그림이다. 약 이름은 위젯에 안 나온다.
+  pins:
+    - { y: 32, x: 10.4, t: 줄은 하루의 때 넷, s: 아침부터 밤까지 위에서 아래로 간다 }
+    - { y: 12, x: 26.5, t: 한 것은 낙서로 지운다, s: 누르면 손으로 긋듯 덮인다 }
+    - { y: 13.5, x: 72.3, t: 인공눈물은 따로, s: 넣을 때마다 점이 쌓이고 마지막에서 지난 시간이 뜬다 }
+    - { y: 60, x: 58.5, t: 약 말고 운동도 한 칸, s: 저녁 줄에 들어 있다 }
+    - { y: 80, x: 91, t: 밤에는 턱 당기기, s: 누르면 횟수를 세어 주는 화면이 열린다 }
+day:
+  - when: 약 먹을 때
+    t: 알림을 보고 약통을 누른다
+    s: 눌러야 기록되고, 누르면 알림이 사라진다
+    notice: { app: Health, time: '07:00', title: Morning, line: Pills and drops }
+  - when: 인공눈물이 두 시간 빌 때
+    t: 넣을 때가 됐다고 알려 준다
+    s: 오른쪽 물칸을 한 번 누르면 끝이다
+  - when: 깜빡한 날
+    t: 앱에서 지난 칸을 고친다
+    s: 앱은 한 주 표 한 장이다
+    img: /p/pillbox/week-table.png
+dayNote: 알림은 30분 뒤에 스스로 사라진다.
+span: 8월부터 넉 달, 약만 챙기다 습관까지 넓혔다가 다시 약으로 돌아왔다. 그림 속 기록은 예시다
+log:
+  - d: 8/24
+    t: 위젯에서 체크
+    minus: 알림을 지우는 일과 약을 먹는 일이 따로 놀았다
+    plus: 위젯을 누르면 기록되고 알림도 같이 지워지게 했다
+    shots:
+      - { src: /p/pillbox/log/tiles.webp, label: 약 그림 후보 }
+      - { src: /p/pillbox/evo-1.png, label: 첫 위젯 }
+  - d: 8/30
+    t: 네 줄을 두 줄로
+    minus: 하나뿐인 낮과 밤이 한 줄씩 먹었다
+    plus: 두 줄에 둘씩 세우고 이틀 뒤 한 줄 높이까지 줄였다
+    shots:
+      - { src: /p/pillbox/evo-2.png, label: 두 줄로, size: small }
+      - { src: /p/pillbox/log/compact.webp, label: 줄이는 후보 }
+      - { src: /p/pillbox/evo-3.png, label: 이틀 뒤, size: small }
+  - d: 9/2
+    t: 작은 위젯
+    minus: 위젯이 홈 화면에서 세 줄을 차지했다
+    plus: 지금 할 것만 보이는 두 칸짜리로 줄였다
+    shots:
+      - { src: /p/pillbox/log/two-cells.webp, label: 두 칸 후보 }
+      - { src: /p/pillbox/evo-4.png, label: 고른 위젯, size: small }
+  - d: 9/2
+    t: 약통에서 약수첩으로
+    minus: 바르는 약과 안약은 약통이라는 이름에 안 맞았다
+    plus: 이름을 약수첩으로 바꾸고, 앱 넷의 아이콘을 한 틀로 맞췄다
+    shots:
+      - { src: /p/pillbox/log/icon-drop.webp, label: 처음 물방울, size: icon }
+      - { src: /p/pillbox/log/icon-cap.webp, label: 하루 전 알약, size: icon }
+      - { src: /p/pillbox/log/icon-family.webp, label: 원색 아이콘 후보 }
+      - { src: /p/pillbox/log/icon-final.webp, label: 먹색 판 후보 }
+      - { src: /p/pillbox/log/icon-ink.webp, label: 고른 아이콘, size: icon }
+  - d: 9/4
+    t: 새벽 3시에 바뀌는 하루
+    minus: 어제 밤에 넣은 인공눈물이 아침에 「13시간 전」으로 떴다
+    plus: 새벽 3시를 하루 경계로 두고, 그 전 것은 비워 둔다
+    shots:
+      - { src: /p/pillbox/tears-ok.png, label: 넣은 지 얼마 안 됨, size: small }
+      - { src: /p/pillbox/tears-late.png, label: 오래됨, size: small }
+      - { src: /p/pillbox/tears-empty.png, label: 오늘 아직, size: small }
+  - d: 11/22
+    t: 습관까지 한곳에
+    minus: 양치와 스트레칭, 운동은 다른 데서 챙겼다
+    plus: 약과 같은 방식으로 누르게 모았다
+    shots:
+      - { src: /p/pillbox/log/minimal.webp, label: 첫 화면 후보 }
+      - { src: /p/pillbox/log/today.webp, label: 다듬은 후보 }
+  - d: 11/28
+    t: 이름을 건강관리로
+    minus: 약 말고도 챙기는 것이 많아졌다
+    plus: 이름과 아이콘을 몸 전체로 바꿨다
+    shots:
+      - { src: /p/pillbox/log/names.webp, label: 이름 후보 }
+      - { src: /p/pillbox/log/icon-todo.webp, label: 할 일 앱 같던 후보 }
+      - { src: /p/pillbox/log/icon-body.webp, label: 몸 지도 후보 }
+      - { src: /p/pillbox/log/icon-bar.webp, label: 고른 그림 다듬기 }
+  - d: 12/1
+    t: 인공눈물과 다음 하나
+    minus: 줄 목록 위젯이 폰에서 짜부라졌다
+    plus: 가장 많이 누른 인공눈물을 왼쪽에, 다음 하나를 오른쪽에 뒀다
+    shots:
+      - { src: /p/pillbox/log/widget-mix.webp, label: 섞어 본 후보 열 }
+      - { src: /p/pillbox/log/widget-two.webp, label: 둘로 나눈 후보 }
+  - d: 12/9
+    t: 약통 격자
+    minus: 알림으로는 잘 안 하게 됐다
+    plus: 홈 화면에 하루치를 줄과 칸으로 크게 세웠다
+    shots:
+      - { src: /p/pillbox/log/widget-big.webp, label: 큰 위젯 후보 }
+      - { src: /p/pillbox/log/widget-plus.webp, label: 오른쪽 칸 후보 }
+      - { src: /p/pillbox/log/grid-first.webp, label: 첫 격자, size: small }
+  - d: 12/9
+    t: 알림은 약만
+    minus: 알림이 하루 열 번이라 습관은 「안 함」이 더 많았다
+    plus: 약만 하루 네 번 알리고 나머지는 약통에만 둔다
+  - d: 12/12
+    t: 스트레칭을 밤 한 번으로
+    minus: 낮 세 번 알림에 두 주 동안 한 것이 네 번뿐이었다
+    plus: 밤에 한 번, 횟수를 세어 주는 턱 당기기로 바꿨다
+    shots:
+      - { src: /p/pillbox/log/neck.webp, label: 자세 그림 후보 }
+      - { src: /p/pillbox/log/neck-count.webp, label: 횟수 표시 후보 }
+  - d: 12/12
+    t: 손으로 지운 자국
+    minus: 턱 당기기가 하루 흐름에서 떨어져 보였다
+    plus: 밤 줄 안으로 옮기고, 한 것은 낙서로 지운 듯 덮었다
+    shots:
+      - { src: /p/pillbox/log/widget-neck.webp, label: 표시와 그림 후보 }
+  - d: 12/13
+    t: 인공눈물을 물칸으로
+    plus: 지난 시간을 크게 쓰고, 넣을 때마다 점을 찍는다
+    shots:
+      - { src: /p/pillbox/log/tears-button.webp, label: 물칸 후보 }
+      - { src: /p/pillbox/log/tears-dots.webp, label: 점 자리 후보 }
+      - { src: /p/pillbox/widget-grid.png, label: 고친 위젯 }
+  - d: 12/17
+    t: 알림을 30분만
+    minus: 계속 떠 있는 알림은 눈에 익어 안 하게 됐다
+    plus: 30분 뒤에 지우고, 한 시간이 지나면 한 번만 더 알린다
+    lesson: 늘 떠 있는 알림은 안 보인다
+  - d: 12/19
+    t: 화면 여덟을 넷으로
+    minus: 앱을 연 것은 넉 달에 44번, 다 합쳐 53분이었다
+    plus: 첫 화면을 한 주 표로 바꾸고 안 쓰던 항목을 뺐다
+    shots:
+      - { src: /p/pillbox/log/app-ui.webp, label: 첫 화면 후보 }
+      - { src: /p/pillbox/week-table.png, label: 고른 한 주 표 }

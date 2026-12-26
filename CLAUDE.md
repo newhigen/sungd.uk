@@ -1,6 +1,6 @@
 # sungd.uk
 
-대표 사이트. 홈(경력, 만든 도구, 노트), 소개(/about), 이력서(/cv), 활동(/activity). Astro.
+대표 사이트. 홈(경력, 만든 도구, 노트), 도구(/tools), 노트(/notes), 소개(/about), 이력서(/cv), 활동(/activity). Astro.
 
 ## 실행
 
@@ -13,7 +13,14 @@ npm run cv-pdf    # 이력서 PDF 다시 굽기 (public/cv/sungduk-cho-cv.pdf)
 ## 어디를 고치나
 
 ```
-src/components/Home.astro   홈. 내용은 src/data/home.ts (경력, 학력, 만든 도구, 노트)
+src/components/Home.astro   홈. 내용은 src/data/home.ts (경력, 학력, 고른 도구)
+src/content/tools/          도구 한 편 = YAML 하나. 쓰는 법은 docs/tools.md
+src/components/ToolGroups.astro  갈래와 도구 카드. 도구 목록과 홈이 같이 쓴다. 갈래는 src/data/toolGroups.ts
+src/styles/motion.css     도구 목록과 한 편의 움직임. 동작은 src/scripts/motion.ts
+src/content/{why,making}/   개발기 전체(/tools/<슬러그>/log). 옛 부품은 src/legacy/
+src/content/notes/          노트 (/notes)
+public/p/<슬러그>/          도구의 그림. tools/pull-<슬러그>.py 가 앱 저장소에서 가져온다
+src/layouts/Shell.astro     도구와 노트가 같이 쓰는 틀(메뉴, ⌘K, 글꼴)
 src/components/About.astro  소개 글 (/about, /en/about)
 public/cv/               이력서 — 손으로 관리하는 HTML. 영문은 cv/en/
 public/activity/         활동. 영문은 activity/en/
@@ -25,6 +32,9 @@ main 에 머지하면 `.github/workflows/deploy.yml` 이 빌드해 GitHub Pages 
 
 ## ⚠ 경고
 
+- 도구 글에는 소스 저장소 링크를 달지 않는다. 집과 회사 동네, 사람 이름, 금액이 그림에 드러나지 않게 가린다.
+- `src/legacy/styles/site.css` 는 옛 개발기에만 쓴다. 새 화면은 `shell.css`, `tool.css`, `note.css` 에 접두어(`sx-`, `tl-`, `nt-`)를 붙여 쓴다.
+- 카공 소개(`dev.sungd.uk/kagong`)는 크롬 웹 스토어가 가리키는 주소라 dev.sungd.uk 저장소에 남아 있다.
 - 이력서 내용은 본인 확인 없이 바꾸지 않는다. `resume-studio` 의 master 데이터가 더 최신이어도 항목별로 묻는다.
 - 이력서는 한국어와 영문을 같이 고친다. 같은 구조와 클래스를 쓴다.
 - 경력 기간은 `data-from` / `data-to` 만 넣는다. 오늘 날짜 기준으로 자동 계산된다.
