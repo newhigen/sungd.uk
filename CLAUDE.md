@@ -24,6 +24,7 @@ src/layouts/Shell.astro     도구와 노트가 같이 쓰는 틀(메뉴, ⌘K, 
 src/components/About.astro  소개 글 (/about, /en/about)
 public/cv/               이력서 — 손으로 관리하는 HTML. 영문은 cv/en/
 public/activity/         활동. 영문은 activity/en/
+public/kagong/           카공 소개와 개인정보 안내. 손으로 관리하는 HTML
 ```
 
 ## 배포
@@ -35,7 +36,7 @@ main 에 머지하면 `.github/workflows/deploy.yml` 이 빌드해 GitHub Pages 
 - 도구 글에는 소스 저장소 링크를 달지 않는다. 집과 회사 동네, 사람 이름, 금액이 그림에 드러나지 않게 가린다.
 - 약 관리(`pillbox`)의 그림과 시안은 여기 사본을 직접 고친다. 앱 저장소에서 다시 복사하지 않는다.
 - `src/legacy/styles/site.css` 는 옛 개발기에만 쓴다. 새 화면은 `shell.css`, `tool.css`, `note.css` 에 접두어(`sx-`, `tl-`, `nt-`)를 붙여 쓴다.
-- 카공 소개(`dev.sungd.uk/kagong`)는 크롬 웹 스토어가 가리키는 주소라 dev.sungd.uk 저장소에 남아 있다.
+- 카공 개인정보 안내(`/kagong/privacy/`)는 크롬 웹 스토어가 가리키는 주소다. 옮기거나 지우지 않는다.
 - 이력서 내용은 본인 확인 없이 바꾸지 않는다. `resume-studio` 의 master 데이터가 더 최신이어도 항목별로 묻는다.
 - 이력서는 한국어와 영문을 같이 고친다. 같은 구조와 클래스를 쓴다.
 - 경력 기간은 `data-from` / `data-to` 만 넣는다. 오늘 날짜 기준으로 자동 계산된다.

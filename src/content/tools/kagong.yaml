@@ -6,7 +6,7 @@ since: '2026. 10'
 status: 사용 중
 group: sound
 icon: /p/kagong/icon.svg
-link: { href: 'https://dev.sungd.uk/kagong/', label: 들어 보기 }
+link: { href: '/kagong/', label: 들어 보기 }
 problem:
   t: 카페에서 듣던 음악은 집에서 그 느낌이 안 난다
   s: 카페 소리에 딸린 무료 음악은 취향이 아니었다. 듣고 싶은 것은 카페에서 나오는 내 음악이었다.
