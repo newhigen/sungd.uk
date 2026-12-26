@@ -1,0 +1,51 @@
+---
+// 모든 화면이 같이 쓰는 위 메뉴. 왼쪽은 만든 것, 오른쪽은 나. 폰은 두 줄이고 언어 버튼이 첫 줄 끝으로 간다.
+// 색은 틀의 토큰(--t1, --t3)을 쓰고, 토큰이 다른 소개 화면은 뒤의 값을 쓴다.
+interface Props {
+  lang?: string;
+  here?: 'tools' | 'notes' | 'about' | 'cv' | 'activity';
+  alt?: string;   // 다른 언어 주소. 한국어만 있는 화면은 비운다
+}
+const { lang = 'ko', here, alt } = Astro.props;
+const en = lang === 'en';
+const made = [['tools', '/tools/'], ['notes', '/notes/'], ['writing', 'https://writing.sungd.uk']];
+const me = [['about', en ? '/en/about/' : '/about/'], ['cv', en ? '/cv/en/' : '/cv/'], ['activity', en ? '/activity/en/' : '/activity/']];
+const cur = (n: string) => (n === here ? 'page' : undefined);
+---
+<header class="nv">
+  <a class="logo" href={en ? '/en/' : '/'}>~/sungd.uk</a>
+  <nav class="made" aria-label={en ? 'Work' : '만든 것'}>
+    {made.map(([n, u]) => <a href={u} aria-current={cur(n)} {...(u.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{n}</a>)}
+  </nav>
+  <nav class="me" aria-label={en ? 'Me' : '나'}>
+    {me.map(([n, u]) => <a href={u} aria-current={cur(n)}>{n}</a>)}
+  </nav>
+  {alt && <a class="lang" href={alt} lang={en ? 'ko' : 'en'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>{en ? 'KO' : 'EN'}</a>}
+</header>
+
+<style>
+  .nv {
+    display: grid; grid-template-columns: auto 1fr auto auto; align-content: center; align-items: baseline; height: 64px;
+    font: 500 12px/20px "Geist Mono", "Pretendard", ui-monospace, monospace; color: var(--t3, var(--text-secondary));
+  }
+  .nv a { color: inherit; text-decoration: none; }
+  .nv a:hover, .nv .logo, .nv a[aria-current] { color: var(--t1, var(--text-primary)); }
+  .nv a[aria-current] { font-weight: 600; }
+  .nv .logo { font-size: 13px; font-weight: 600; }
+  .nv .logo::first-letter { color: #2860EA; }
+  nav { display: flex; gap: 18px; }
+  .made { margin-left: 28px; }
+  .lang { display: inline-flex; align-items: baseline; gap: 4px; font-family: "Plus Jakarta Sans", "Pretendard", sans-serif; }
+  .lang svg { width: 15px; height: 15px; align-self: center; }
+  .lang::before { content: ""; width: 1px; height: 12px; margin: 0 12px 0 16px; align-self: center; background: var(--bg3, var(--line)); }
+  @media (max-width: 760px) {
+    .nv { grid-template: "logo lang" 34px "made me" 30px / 1fr auto; height: auto; padding: 6px var(--nv-x, 8px); font-size: 11.5px; }
+    .nv .logo { grid-area: logo; font-size: 12.5px; }
+    .made { grid-area: made; margin: 0; }
+    .me { grid-area: me; }
+    .lang { grid-area: lang; justify-self: end; }
+    .lang::before { display: none; }
+    nav { gap: 13px; }
+    .nv a { padding: 5px 0; }
+  }
+</style>

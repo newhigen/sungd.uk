@@ -20,8 +20,9 @@ src/styles/motion.css     도구 목록과 한 편의 움직임. 동작은 src/s
 src/content/{why,making}/   개발기 전체(/tools/<슬러그>/log). 옛 부품은 src/legacy/
 src/content/notes/          노트 (/notes)
 public/p/<슬러그>/          도구의 그림. tools/pull-<슬러그>.py 가 앱 저장소에서 가져온다
-src/layouts/Front.astro     홈과 이력서가 같이 쓰는 틀(메뉴, ⌘K, 글꼴과 색). 모양은 src/styles/home.css
-src/layouts/Shell.astro     도구와 노트가 같이 쓰는 틀(메뉴, ⌘K, 글꼴)
+src/components/Nav.astro    모든 화면의 위 메뉴. 왼쪽은 만든 것, 오른쪽은 나
+src/layouts/Front.astro     홈, 이력서, 활동이 같이 쓰는 틀(⌘K, 글꼴과 색). 모양은 src/styles/home.css
+src/layouts/Shell.astro     도구와 노트가 같이 쓰는 틀(⌘K, 글꼴)
 src/components/About.astro  소개 글 (/about, /en/about)
 src/components/Activity.astro  활동 (/activity, /activity/en). 내용은 src/data/activity.ts
 src/components/Cv.astro     이력서 (/cv, /cv/en). 내용은 src/data/cv.ts, 모양과 인쇄(PDF)는 src/styles/cv.css

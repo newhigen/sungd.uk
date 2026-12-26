@@ -2,11 +2,13 @@
 // 홈(/)과 이력서(/cv/)가 같이 쓰는 틀. 위 메뉴, ⌘K 찾기, 아래 줄, 글꼴과 색. 한국어와 영문이 같이 쓴다.
 import { getCollection } from 'astro:content';
 import { HOME_TOOLS } from '../data/home';
+import Nav from '../components/Nav.astro';
 import '../styles/home.css';
 
 interface Props {
   lang: string;
   paths: { ko: string; en: string };   // 이 화면의 한국어와 영문 주소
+  here?: 'cv' | 'activity';            // 위 메뉴에서 진하게 보일 곳. 홈은 비운다
   title: string;
   description: string;
   ogTitle: string;
@@ -14,7 +16,7 @@ interface Props {
   ogType?: string;
   ga?: string;                         // 이력서는 전부터 따로 재던 GA 속성을 이어 쓴다
 }
-const { lang, paths, title, description, ogTitle, ogDescription, ogType = 'website', ga = 'G-NM2EX11WS1' } = Astro.props;
+const { lang, paths, here, title, description, ogTitle, ogDescription, ogType = 'website', ga = 'G-NM2EX11WS1' } = Astro.props;
 const en = lang === 'en';
 const url = (p: string) => new URL(p, Astro.site).href;
 const alt = en ? paths.ko : paths.en;
@@ -75,23 +77,9 @@ const pal = {
 </head>
 <body>
   <div class="w">
-    <header class="nav">
-      <div class="nl">
-        <a class="logo" href={en ? '/en/' : '/'}>~/sungd.uk</a>
-        <nav>
-          <a href="/tools/">tools</a>
-          <a href="/notes/">notes</a>
-          <a class="hide-m" href="https://writing.sungd.uk" target="_blank" rel="noopener noreferrer">writing</a>
-        </nav>
-      </div>
-      <div class="nr2">
-        <button class="kb" id="kb" type="button" aria-label={en ? 'Search' : '찾기'}>⌘K</button>
-        <a class="lang" href={alt} lang={en ? 'ko' : 'en'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>{en ? 'KO' : 'EN'}</a>
-      </div>
-    </header>
+    <Nav lang={lang} here={here} alt={alt} />
     <slot />
     <footer>
-      <a href={activity[1]}>{activity[0]}</a>
       <span>sungd.uk</span>
     </footer>
   </div>
@@ -110,7 +98,6 @@ const pal = {
       ul.innerHTML = found.map((x, k) => `<li class="${k ? '' : 'on'}"><a href="${x[2]}">${esc(x[0])}<span>${x[1]}</span></a></li>`).join('');
     };
     const open = () => { P.classList.add('on'); pin.value = ''; draw(); pin.focus(); };
-    document.getElementById('kb').onclick = open;
     addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }
       if (e.key === 'Escape') P.classList.remove('on');
