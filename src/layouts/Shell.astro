@@ -1,6 +1,7 @@
 ---
 // 도구와 노트가 같이 쓰는 틀 — 홈과 같은 글꼴, 먹색, 위 메뉴, ⌘K 찾기.
 import { getCollection } from 'astro:content';
+import Nav from '../components/Nav.astro';
 import '../styles/shell.css';
 
 interface Props {
@@ -61,19 +62,9 @@ const pal = [
 </head>
 <body>
   <div class="sx-w">
-    <header class="sx-nav">
-      <div class="sx-nl">
-        <a class="sx-logo" href="/">~/sungd.uk</a>
-        <nav>
-          <a href="/tools/" class:list={[{ on: here === 'tools' }]}>tools</a>
-          <a href="/notes/" class:list={[{ on: here === 'notes' }]}>notes</a>
-          <a href="https://writing.sungd.uk" target="_blank" rel="noopener noreferrer">writing</a>
-        </nav>
-      </div>
-      <button class="sx-kb" id="sx-kb" type="button" aria-label="찾기">⌘K</button>
-    </header>
+    <Nav here={here} />
     <slot />
-    <footer class="sx-foot"><a href="/cv/">이력서</a><a href="/activity/">활동</a><a href="/">sungd.uk</a></footer>
+    <footer class="sx-foot"><a href="/">sungd.uk</a></footer>
   </div>
 
   <div class="sx-pal" id="sx-pal"><div><input placeholder="도구, 노트, 페이지 찾기" aria-label="찾기" /><ul></ul></div></div>
@@ -87,7 +78,6 @@ const pal = [
       ul.innerHTML = found.map((x, k) => `<li class="${k ? '' : 'on'}"><a href="${x[2]}">${esc(x[0])}<span>${x[1]}</span></a></li>`).join('');
     };
     const open = () => { P.classList.add('on'); pin.value = ''; draw(); pin.focus(); };
-    document.getElementById('sx-kb').onclick = open;
     addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }
       if (e.key === 'Escape') P.classList.remove('on');
