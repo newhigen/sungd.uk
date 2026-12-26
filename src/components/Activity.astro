@@ -1,0 +1,67 @@
+---
+// 활동(/activity/, /activity/en/). 홈의 도구 목록처럼 갈래마다 이름 칩으로 보인다. 내용은 src/data/activity.ts
+import Front from '../layouts/Front.astro';
+import { CONFERENCES, EVENTS, COURSES, LOGOS } from '../data/activity';
+
+const { lang = 'ko' } = Astro.props;
+const en = lang === 'en';
+const L = (v: { ko: string; en: string }) => (en ? v.en : v.ko);
+const went = CONFERENCES.reduce((a, c) => a + c.visits.length, 0);
+const sum = en
+  ? `${went} conferences, ${EVENTS.length} meetups and webinars, ${COURSES.length} courses`
+  : `학회 ${went}번, 밋업과 웨비나 ${EVENTS.length}번, 수료 ${COURSES.length}개`;
+// 여러 번 간 학회는 기간, 한 번이면 도시와 연도
+const when = (v: (typeof CONFERENCES)[number]['visits']) => {
+  const last = v[0].date.slice(0, 4), first = v[v.length - 1].date.slice(0, 4);
+  return v.length > 1 ? `${first}–${last.slice(2)}` : `${L(v[0].place)} ${last}`;
+};
+const out = { target: '_blank', rel: 'noopener noreferrer' };
+---
+<Front lang={lang} paths={{ ko: '/activity/', en: '/activity/en/' }} title="activity — sungd.uk" ga="G-ZG9YP9KQ4X"
+  description={en ? 'Sungduk Cho — AI Engineer @ OncoVisio. Activity' : '조성덕 — AI Engineer @ OncoVisio. 활동'}
+  ogTitle={en ? 'Activity — Sungduk Cho' : '활동 — 조성덕'} ogDescription={sum}>
+  <main>
+    <header class="ac-hd"><h1>{en ? 'Activity' : '활동'}</h1><p>{sum}</p></header>
+    <div class="pn">
+      <div class="sec"><h2><i>$</i> ls <b>activity/</b></h2></div>
+      <section class="ac-g">
+        <h3>{en ? 'Medical' : '의학 학회'}</h3>
+        <div class="ac-c">{CONFERENCES.map((c) => <a href={c.visits[0].url} {...out} title={L(c.name)}>{c.short}<em>{when(c.visits)}</em></a>)}</div>
+      </section>
+      <section class="ac-g">
+        <h3>{en ? 'Tech' : '테크 행사'}</h3>
+        <div class="ac-c">{EVENTS.map((e) => (e.url ? <a href={e.url} {...out}><span>{L(e.name)}</span></a> : <div class="lo" title={L(e.name)}><span>{L(e.name)}</span></div>))}</div>
+      </section>
+      <section class="ac-g">
+        <h3>{en ? 'Courses' : '수료'}</h3>
+        <div class="ac-c">{COURSES.map((c) => <a href={c.url} {...out} title={c.name}><svg viewBox="0 0 24 24" role="img" aria-label={c.by}><path d={LOGOS[c.by]} /></svg><span>{c.name}</span></a>)}</div>
+      </section>
+    </div>
+  </main>
+</Front>
+
+<style>
+  .ac-hd { padding: 14px 28px 6px; }
+  .ac-hd h1 { font-size: 24px; letter-spacing: -.03em; line-height: 1.3; }
+  .ac-hd p { font-size: 14px; color: var(--t3); margin-top: 2px; }
+  .ac-g { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .ac-g + .ac-g { margin-top: 14px; }
+  .ac-g h3 { font-size: 13.5px; line-height: 32px; font-weight: 600; }
+  .ac-c { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ac-c > * { display: flex; align-items: center; height: 32px; max-width: 100%; padding: 0 12px; border-radius: 9px; background: var(--bg); font-size: 13px; font-weight: 500; color: var(--t2); white-space: nowrap; }
+  .ac-c a:hover { background: var(--bg3); color: var(--t1); }
+  .ac-c span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .ac-c em { margin-left: 7px; font: 400 11.5px var(--mono); color: var(--t4); }
+  .ac-c svg { flex: none; width: 13px; height: 13px; margin-right: 6px; fill: currentColor; }
+  /* 온라인 웨비나 */
+  .ac-c .lo { background: none; box-shadow: inset 0 0 0 1px var(--bg2); color: var(--t4); }
+  @media (max-width: 760px) {
+    .ac-hd { padding: 8px 12px 2px; }
+    .ac-hd h1 { font-size: 21px; }
+    .ac-hd p { font-size: 13px; }
+    .ac-g { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .ac-g h3 { line-height: 24px; }
+    .ac-c { gap: 5px; }
+    .ac-c > * { height: auto; min-height: 30px; padding: 5px 10px; font-size: 12.5px; line-height: 20px; white-space: normal; }
+  }
+</style>

@@ -23,9 +23,9 @@ public/p/<슬러그>/          도구의 그림. tools/pull-<슬러그>.py 가 �
 src/layouts/Front.astro     홈과 이력서가 같이 쓰는 틀(메뉴, ⌘K, 글꼴과 색). 모양은 src/styles/home.css
 src/layouts/Shell.astro     도구와 노트가 같이 쓰는 틀(메뉴, ⌘K, 글꼴)
 src/components/About.astro  소개 글 (/about, /en/about)
+src/components/Activity.astro  활동 (/activity, /activity/en). 내용은 src/data/activity.ts
 src/components/Cv.astro     이력서 (/cv, /cv/en). 내용은 src/data/cv.ts, 모양과 인쇄(PDF)는 src/styles/cv.css
 public/cv/                  이력서 PDF. npm run cv-pdf 가 /cv 를 인쇄해 굽는다. 내용이나 모양을 고치면 다시 굽는다
-public/activity/         활동. 영문은 activity/en/
 public/kagong/           카공 소개와 개인정보 안내. 손으로 관리하는 HTML
 ```
 
