@@ -106,7 +106,7 @@
   @page { size: A4 portrait; margin: 15mm 18mm; }
   body:has(.cv) { background: #fff; }
   .w:has(.cv) { display: block; max-width: none; padding: 0; }
-  body:has(.cv) :is(.nv, footer, .pal) { display: none; }
+  body:has(.cv) :is(.nv, .pal) { display: none; }
   .cv {
     .pn, .he { padding: 0; margin: 18px 0 0; border-radius: 0; background: none; }
     .he { margin-top: 0; }
