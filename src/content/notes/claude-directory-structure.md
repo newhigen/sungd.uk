@@ -1,5 +1,6 @@
 ---
 title: .claude 디렉토리 구조
+titleEn: The .claude Directory
 pubDate: 2026-03-28
 tags:
   - Claude

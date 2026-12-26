@@ -5,7 +5,8 @@ const en = Astro.props.lang === 'en';
 const data = await shelf();
 const of = (y: number, m: number) => data!.books.filter((b) => b.y === y && b.m === m);
 const EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const num = (n: number) => (en ? `${n.toLocaleString('en')} contribution${n === 1 ? '' : 's'}` : `컨트리뷰션 ${n.toLocaleString('en')}개`);
+// 깃헙 말 그대로 한국어 화면에서도 영어로 적는다
+const num = (n: number) => `${n.toLocaleString('en')} contribution${n === 1 ? '' : 's'}`;
 const sum = (l: [string, number, number?][]) => l.reduce((a, x) => a + (x[2] ?? 0), 0);
 // 개수를 못 읽은 날(지난 배포가 남긴 값)에는 개수 자리를 비운다
 const total = data?.days.every((x) => x[2] !== undefined) ? sum(data.days) : 0;
@@ -26,7 +27,7 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
 ---
 {data && (
   <div class="pn">
-    <div class="sec"><h2><i>$</i> git log <b>--all</b></h2><span class="hs-l"><a class="hs-gh" href="https://github.com/newhigen" target="_blank" rel="noopener noreferrer" title={total ? (en ? `${num(total)} in the last year` : `최근 1년 ${num(total)}`) : undefined}>{total ? <>code {total.toLocaleString('en')}<span class="hs-yr">/yr</span> →</> : 'GitHub →'}</a><a href="https://writing.sungd.uk/books/" target="_blank" rel="noopener noreferrer">books {data.total} →</a></span></div>
+    <div class="sec"><h2><i>$</i> git log <b>--all</b></h2><span class="hs-l"><a class="hs-gh" href="https://github.com/newhigen" target="_blank" rel="noopener noreferrer" title={total ? `${num(total)} in the last year` : undefined}>{total ? <>code {total.toLocaleString('en')}<span class="hs-yr">/yr</span> →</> : 'GitHub →'}</a><a href="https://writing.sungd.uk/books/" target="_blank" rel="noopener noreferrer">books {data.total} →</a></span></div>
     <div class="hs">
       <div class="hs-w">
         <div class="hs-nm" aria-hidden="true">

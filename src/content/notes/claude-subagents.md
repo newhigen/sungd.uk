@@ -1,5 +1,6 @@
 ---
 title: Subagent
+titleEn: Subagents
 pubDate: 2026-03-28
 tags:
   - Claude

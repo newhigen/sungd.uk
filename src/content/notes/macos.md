@@ -1,5 +1,6 @@
 ---
 title: MacOS
+titleEn: macOS
 pubDate: 2025-11-28
 tags:
   - 개발

@@ -1,5 +1,6 @@
 ---
 title: 모바일로 로컬 개발 서버 접속하기
+titleEn: Local Dev Server on a Phone
 pubDate: 2026-04-04
 tags:
   - 개발

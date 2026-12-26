@@ -8,9 +8,9 @@ import ToolMotion from './ToolMotion.astro';
 import HomeShelf from './HomeShelf.astro';
 import { EXPERIENCE, EDUCATION, HOME_TOOLS, LINKS } from '../data/home';
 import { recent } from '../data/recent';
-const LOG = await recent();
 const { lang = 'ko' } = Astro.props;
 const en = lang === 'en';
+const LOG = await recent(en);
 const L = (v: { ko: string; en: string }) => (en ? v.en : v.ko);
 const nd = (d: Date) => d.toISOString().slice(2, 10).replaceAll('-', '.');
 // 아이콘과 전체 개수는 /tools, /notes 와 같은 자료에서 읽는다
@@ -79,9 +79,9 @@ const t = {
 
     <div class="two">
       <div class="pn">
-        <div class="sec"><h2><i>$</i> ls <b>notes/</b></h2><a href="/notes/">all {notes.length} →</a></div>
+        <div class="sec"><h2><i>$</i> ls <b>notes/</b>{en && ' # in Korean'}</h2><a href="/notes/">all {notes.length} →</a></div>
         {notes.slice(0, 4).map((n) => (
-          <a class="mini" href={`/notes/${n.id}/`}><span class="dt">{nd(n.data.pubDate)}</span><span>{n.data.title}</span></a>
+          <a class="mini" href={`/notes/${n.id}/`}><span class="dt">{nd(n.data.pubDate)}</span><span>{en ? n.data.titleEn : n.data.title}</span></a>
         ))}
       </div>
       <div class="pn">
