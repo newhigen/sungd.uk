@@ -1,0 +1,78 @@
+name: 가나 2주
+nameEn: Kana in Two Weeks
+line: 히라가나와 가타카나를 그림으로 외우고 듣고 쓰는 폰용 공부 앱
+short: 하루 한 묶음 가나 떼기
+kind: 웹 앱
+since: '2026. 12'
+status: 사용 중
+group: reading
+icon: /p/japanese-kana/icon.svg
+problem:
+  t: 연상법 영상만으로는 외우기 어려웠다
+  s: 글자마다 그림을 떠올리는 방법은 쉬운데, 영상은 한 글자씩 골라 보거나 확인할 수 없다.
+did:
+  t: 글자 획 위에 그림을 겹쳐 그렸다
+  s: 하루 한 묶음을 카드로 익히고 퀴즈, 쓰기, 빨리 읽기로 확인한다. 틀린 글자는 다음 날 다시 나온다.
+result:
+  t: 하루 한 묶음씩, 열두 묶음이면 끝난다
+  s: 배운 글자로만 된 낱말이 하나씩 열려 바로 읽어 본다.
+screen:
+  src: /p/japanese-kana/card.webp
+  alt: 가나 카드. 히라가나 あ 획 위에 우유병을 안은 아기 그림이 겹쳐 있다
+  shape: phone
+  caption: 연상은 와보라 「1시간만에 끝내는 히라가나」와 azwin 「가타카나 쉽게 외우기」에서 가져왔다. 글꼴은 Klee One.
+  pins:
+    - { y: 24, t: 획 위에 겹친 그림, s: '헷갈리는 글자와 첫 묶음, 모두 26자' }
+    - { y: 40.8, t: 누르면 소리가 난다 }
+    - { y: 59.5, t: 헷갈리는 짝, s: 눌러서 바로 견준다 }
+    - { y: 69.5, t: 내 연상, s: 직접 지으면 그것이 먼저 뜬다 }
+more:
+  - { src: /p/japanese-kana/chart.webp, label: 글자표 }
+day:
+  - when: 새 글자를 본 뒤
+    t: 바로 퀴즈로 확인한다
+    s: 틀리면 연상을 다시 보여 주고 내일 또 낸다
+    img: /p/japanese-kana/quiz2.webp
+  - when: 퀴즈를 마치고
+    t: 소리를 듣고 손으로 쓴다
+    s: 정답 글자를 겹쳐 보고 맞았는지 스스로 정한다
+    img: /p/japanese-kana/write2.webp
+  - when: 잠깐 틈이 날 때
+    t: 30초 동안 읽는다
+    s: 연상을 거치지 않고 바로 읽히는지 본다
+    img: /p/japanese-kana/speed.webp
+span: 하루 저녁에 만들고 그림을 세 번 갈았다
+log:
+  - d: 12/14
+    t: 카드와 퀴즈
+    plus: 글자 카드, 퀴즈, 글자표, 낱말 읽기를 한 화면 앱으로 만들었다
+    shots:
+      - { src: /p/japanese-kana/log/first-card.webp, label: 첫 카드 }
+      - { src: /p/japanese-kana/log/first-quiz.webp, label: 첫 퀴즈 }
+  - d: 12/14
+    t: 연상을 영상에서
+    plus: 가나 외우는 영상 둘의 연상으로 바꾸고 카드마다 출처를 적었다
+  - d: 12/14
+    t: 이모지로는 안 외워진다
+    minus: 이모지는 글자 옆에 따로 있어 획과 이어지지 않았다
+    plus: 획의 생김새를 따라 그림을 겹쳐 그렸다
+    lesson: 그림이 획을 설명해야 글자가 떠오른다
+    shots:
+      - { src: /p/japanese-kana/log/emoji-a.webp, label: 이모지 }
+      - { src: /p/japanese-kana/log/grid.webp, label: 획의 좌표 }
+      - { src: /p/japanese-kana/log/draw-a.webp, label: 겹쳐 그린 첫 그림 }
+  - d: 12/14
+    t: 옆으로 넘기기
+    minus: 카드를 하나씩 닫고 열어 넘겨 보기 어려웠다
+    plus: 옆으로 밀면 다음 글자가 나온다
+  - d: 12/14
+    t: 쓰기와 빨리 읽기
+    plus: 학습법을 찾아 소리 듣고 쓰기와 30초 읽기를 더했다
+  - d: 12/14
+    t: 그림을 다시 그렸다
+    minus: 첫 그림은 선이 성겨 무엇인지 알기 어려웠다
+    plus: 헷갈리는 16자와 첫 묶음 10자를 색을 넣어 새로 그렸다
+    shots:
+      - { src: /p/japanese-kana/log/art-first.webp, label: 전 }
+      - { src: /p/japanese-kana/log/art10.webp, label: 첫 묶음 10자 }
+      - { src: /p/japanese-kana/log/art16.webp, label: 헷갈리는 16자 }
