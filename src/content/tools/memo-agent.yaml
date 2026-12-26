@@ -82,7 +82,7 @@ log:
     lesson: 넣어도 돌아오는 게 없으면 안 쓰게 된다
     shots:
       - { src: /p/memo-agent/log/backlog.webp, label: 밀린 13장 시안 }
-      - { src: /p/memo-agent/log/revive-ideas.webp, label: 고치는 방향 셋 }
+      - { src: /p/memo-agent/log/revive-ideas.webp, label: 고치는 방향 시안 셋 }
   - d: 12/25
     t: 깃털과 쪽지
     minus: 어두운 판의 깃털은 무슨 앱인지 안 읽혔다
@@ -97,7 +97,7 @@ log:
     shots:
       - { src: /p/memo-agent/log/side-ideas.webp, label: 나란히 보는 시안 넷 }
       - { src: /p/memo-agent/log/side.webp, label: 나란히 보기 }
-      - { src: /p/memo-agent/log/notify.webp, label: 아침 알림 }
+      - { src: /p/memo-agent/log/notify.webp, label: 아침 알림, size: small }
   - d: 12/25
     t: 밀린 것은 묻지 않기
     minus: 안 고른 카드가 매주 그대로 다시 왔다
@@ -116,8 +116,8 @@ log:
     plus: 저녁 알림에서 정리 대기를 한 장씩 비우게 했다
     lesson: 카드를 밀어 넘기면 잘못 밀린다. 단추로만 고른다
     shots:
-      - { src: /p/memo-agent/log/evening.webp, label: 저녁 알림 }
-      - { src: /p/memo-agent/log/saturday.webp, label: 토요일은 셋만 }
+      - { src: /p/memo-agent/log/evening.webp, label: 저녁 알림, size: small }
+      - { src: /p/memo-agent/log/saturday.webp, label: 토요일은 셋만, size: small }
       - { src: /p/memo-agent/log/pick.webp, label: 밀어 넘기던 시안 }
       - { src: /p/memo-agent/log/tidy.webp, label: 단추로 고르기 }
   - d: 12/25
@@ -137,7 +137,7 @@ log:
     shots:
       - { src: /p/memo-agent/log/widget.webp, label: 홈 위젯 }
       - { src: /p/memo-agent/log/rec.webp, label: 위젯에서 녹음 }
-      - { src: /p/memo-agent/log/rec-notice.webp, label: 녹음 알림 }
+      - { src: /p/memo-agent/log/rec-notice.webp, label: 녹음 알림, size: small }
   - d: 12/26
     t: 공유하고 한 줄
     minus: 공유로 넣은 링크는 왜 남겼는지가 안 남았다
