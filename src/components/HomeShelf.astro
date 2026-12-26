@@ -10,14 +10,10 @@ const num = (n: number) => `${n.toLocaleString('en')} contribution${n === 1 ? ''
 const sum = (l: [string, number, number?][]) => l.reduce((a, x) => a + (x[2] ?? 0), 0);
 // 개수를 못 읽은 날(지난 배포가 남긴 값)에는 개수 자리를 비운다
 const total = data?.days.every((x) => x[2] !== undefined) ? sum(data.days) : 0;
-// 주는 깃헙처럼 일요일부터. 달이 갈리는 주는 양쪽 달에서 같은 합을 보인다
-const sun = (d: string) => { const t = new Date(`${d}T00:00Z`); return +t - t.getUTCDay() * 864e5; };
-const week = (d: string) => sum(data!.days.filter((x) => sun(x[0]) === sun(d)));
 // 첫 달은 며칠만 있어 빼고 최근 열두 달
 const months = [...new Set(data?.days.map((x) => x[0].slice(0, 7)))].slice(-12).map((ym) => {
   const l = data!.days.filter((x) => x[0].startsWith(ym)), off = new Date(`${l[0][0]}T00:00Z`).getUTCDay();
-  const w = [...new Set(l.map((x) => sun(x[0])))].map((s) => l.filter((x) => sun(x[0]) === s));
-  return { m: +ym.slice(5), w, off, n: w.length, c: sum(l), b: of(+ym.slice(0, 4), +ym.slice(5)) };
+  return { m: +ym.slice(5), l, off, n: Math.ceil((l.length + off) / 7), c: sum(l), b: of(+ym.slice(0, 4), +ym.slice(5)) };
 });
 const head = (m: number, n: number, c: number) => (en ? `${EN[m - 1]}, ${n || 'no'} book${n === 1 ? '' : 's'}` : n ? `${m}월 ${n}권` : `${m}월에 읽은 책 없음`) + (total ? `, ${num(c)}` : '');
 const cols = months.reduce((a, m) => a + m.n, 0);
@@ -36,9 +32,9 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
         </div>
         <div class="hs-pc" style={`--tc:${cols}`} role="img" aria-label={en ? 'Commits and books read over the last twelve months' : '최근 열두 달의 커밋과 읽은 책'}>
           {months.map((m) => (
-            <div class="hs-mo" style={`--n:${m.n}`} data-h={head(m.m, m.b.length, m.c)}>
+            <div class="hs-mo" style={`--n:${m.n}`} data-h={head(m.m, m.b.length, m.c)} data-c={total ? num(m.c) : undefined}>
               <span class="hs-c">{m.b.map((b) => <i style={`background:${b.c};height:${(17 + Math.min(b.p, 520) / 520 * 17).toFixed(1)}px`} data-t={b.t} />)}</span>
-              <span class="hs-g">{m.w.map((w, j) => <span class="hs-wk" data-t={total ? num(week(w[0][0])) : undefined}>{w.map(([, k], i) => <i class={`k${k}`} style={j ? undefined : `grid-row:${m.off + 1 + i}`} />)}</span>)}</span>
+              <span class="hs-g">{m.l.map(([, k], i) => <i class={`k${k}`} style={i ? undefined : `grid-row:${m.off + 1}`} />)}</span>
               <span class="hs-m">{m.m}</span>
             </div>
           ))}
@@ -103,21 +99,20 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
   .hs-mo { --ce: calc((100cqw - 11 * var(--mg) - (var(--tc) - 12) * var(--g)) / var(--tc)); flex: none; width: calc(var(--n) * var(--ce) + (var(--n) - 1) * var(--g)); transition: opacity .16s; }
   .hs-c { display: flex; align-items: flex-end; justify-content: center; gap: 1px; height: 36px; margin-bottom: 3px; }
   .hs-c i { flex: 1 1 0; max-width: 7px; border-radius: 1.5px; box-shadow: inset 0 0 0 .5px rgba(23, 23, 23, .16); }
-  .hs-g { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--g); }
-  .hs-wk { position: relative; display: grid; grid-template-rows: repeat(7, var(--ce)); gap: var(--g); transition: opacity .16s; }
+  .hs-g { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, var(--ce)); grid-auto-columns: minmax(0, 1fr); gap: var(--g); }
   .hs-g i { border-radius: 2px; }
   .hs-pc i { position: relative; }
   .hs-pc .hs-m { display: block; margin-top: 5px; }
 
-  /* 달에 올리면 그 달만 또렷하게. 책에는 제목, 잔디에는 그 주의 컨트리뷰션 수 */
+  /* 달에 올리면 그 달만 또렷하게. 책에는 제목, 잔디에는 그달의 컨트리뷰션 수. 그달 책을 가리지 않게 책 위에 띄운다 */
   @media (hover: hover) {
     .hs-pc:has(.hs-mo:hover) .hs-mo:not(:hover) { opacity: .22; }
     .hs-mo:hover { position: relative; z-index: 2; }
     .hs-mo:hover .hs-m { color: var(--t1); font-weight: 600; }
-    .hs-g:has(.hs-wk:hover) .hs-wk:not(:hover) { opacity: .4; }
-    .hs-c i:hover::after, .hs-wk[data-t]:hover::after { content: attr(data-t); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); z-index: 3; padding: 3px 8px; border-radius: 6px; background: var(--t1); color: #fff; font: 12px/1.4 var(--sans); white-space: nowrap; }
-    .hs-mo:nth-child(-n + 2) :is(i, .hs-wk):hover::after { left: 0; transform: none; }
-    .hs-mo:nth-last-child(-n + 2) :is(i, .hs-wk):hover::after { left: auto; right: 0; transform: none; }
+    .hs-c i:hover::after, .hs-mo[data-c]:has(.hs-g:hover)::after { content: attr(data-t); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); z-index: 3; padding: 3px 8px; border-radius: 6px; background: var(--t1); color: #fff; font: 12px/1.4 var(--sans); white-space: nowrap; }
+    .hs-mo[data-c]:has(.hs-g:hover)::after { content: attr(data-c); bottom: calc(100% + 1px); }
+    .hs-mo:nth-child(-n + 2)::after, .hs-mo:nth-child(-n + 2) i:hover::after { left: 0; transform: none; }
+    .hs-mo:nth-last-child(-n + 2)::after, .hs-mo:nth-last-child(-n + 2) i:hover::after { left: auto; right: 0; transform: none; }
   }
 
   /* 폰에서 누른 달의 책 목록 */
@@ -128,7 +123,7 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
   .hs-pop i { flex: none; width: 4px; height: 11px; margin-top: 3px; border-radius: 1px; box-shadow: 0 0 0 .5px rgba(255, 255, 255, .4); }
   .hs-tap .hs-mo:not(.on) { opacity: .22; }
   .hs-tap .on .hs-m { color: var(--t1); font-weight: 600; }
-  .hs-tap .hs-pc :is(i, .hs-wk)::after { display: none; }
+  .hs-tap .hs-pc :is(i, .hs-mo)::after { display: none; }
 
   /* 한 주씩 켜진다. 빈 칸이 먼저 보이고(hs-wait) 색이 들어오며 그달 책이 꽂힌다(hs-go). --x, --y, --j 는 home-motion.ts */
   .hs-wait .hs-g i { background: var(--k0); }

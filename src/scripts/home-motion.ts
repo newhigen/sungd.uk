@@ -1,4 +1,4 @@
-// 홈의 움직임. 들어오면 이름이 쳐지고, 내려가면 절 제목의 명령이 쳐진 뒤 내용이 나온다.
+// 홈의 움직임. 들어오면 역할이 쳐지고, 내려가면 절 제목의 명령이 쳐진 뒤 내용이 나온다.
 // 켤지는 Home.astro 의 <head> 가 정한다(html.hm-hold). 꺼져 있으면 처음부터 다 보인다
 export {};   // 모듈로 두어 motion.ts 와 이름이 겹치지 않게 한다
 const root = document.documentElement;
@@ -37,9 +37,9 @@ function dim(e: HTMLElement) {
 }
 
 if (root.classList.contains('hm-hold')) {
-  const [name, ...rest] = all('.hero > div:first-child > *');
+  const [role, ...rest] = all('.hero > div:first-child > *');
   hide(rest);
-  type(name, 150, () => show(rest, 90));
+  type(role, 90, () => show(rest, 90));
 
   // 폰에서는 로그도 다른 절처럼 맨 아래에 선다
   const heads = all(matchMedia('(max-width: 760px)').matches ? '.sec h2, .log .lh span' : '.sec h2');
