@@ -1,4 +1,5 @@
 name: 독서 성향 분석
+nameEn: Reading Profile
 line: 읽은 책 목록으로 관심이 어느 분야로 옮겨 갔는지 본다
 short: 읽은 책으로 본 관심사
 kind: 분석 리포트

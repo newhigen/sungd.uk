@@ -1,5 +1,7 @@
 ---
-// 홈 맨 아래 판. 달마다 커밋 잔디 위에 읽은 책을 꽂는다. 폰은 같은 그림을 작게 보이고, 달을 누르면 그달 책을 목록으로 띄운다.
+// 홈 맨 아래 판. 달마다 커밋 잔디 위에 읽은 책을 꽂고, 아래에 그달 만들기 시작한 도구를 매단다. 폰은 같은 그림을 작게 보이고, 달을 누르면 그달 책과 도구를 목록으로 띄운다.
+import { getCollection } from 'astro:content';
+import ToolIcon from './ToolIcon.astro';
 import { shelf } from '../data/shelf';
 const en = Astro.props.lang === 'en';
 const data = await shelf();
@@ -10,16 +12,24 @@ const num = (n: number) => `${n.toLocaleString('en')} contribution${n === 1 ? ''
 const sum = (l: [string, number, number?][]) => l.reduce((a, x) => a + (x[2] ?? 0), 0);
 // 개수를 못 읽은 날(지난 배포가 남긴 값)에는 개수 자리를 비운다
 const total = data?.days.every((x) => x[2] !== undefined) ? sum(data.days) : 0;
+// 쓰는 것 먼저, 같은 것끼리는 개발 과정의 첫 날짜 순서
+const tools = (await getCollection('tools')).map(({ id, data: d }) => {
+  const [y, m] = d.since.split('.').map(Number);
+  const day = Math.min(99, ...d.log.map((x) => x.d.split('/').map(Number)).filter((x) => x[0] === m && x[1]).map((x) => x[1]));
+  return { id, y, m, day, ko: d.name, off: d.status !== '사용 중', n: en ? d.nameEn : d.name, icon: d.icon, pad: d.iconPad };
+}).sort((a, b) => +a.off - +b.off || a.day - b.day || a.ko.localeCompare(b.ko, 'ko'));
 // 첫 달은 며칠만 있어 빼고 최근 열두 달
 const months = [...new Set(data?.days.map((x) => x[0].slice(0, 7)))].slice(-12).map((ym) => {
   const l = data!.days.filter((x) => x[0].startsWith(ym)), off = new Date(`${l[0][0]}T00:00Z`).getUTCDay();
-  return { m: +ym.slice(5), l, off, n: Math.ceil((l.length + off) / 7), c: sum(l), b: of(+ym.slice(0, 4), +ym.slice(5)) };
+  return { m: +ym.slice(5), l, off, n: Math.ceil((l.length + off) / 7), c: sum(l), b: of(+ym.slice(0, 4), +ym.slice(5)), t: tools.filter((x) => x.y === +ym.slice(0, 4) && x.m === +ym.slice(5)) };
 });
-const head = (m: number, n: number, c: number) => (en ? `${EN[m - 1]}, ${n || 'no'} book${n === 1 ? '' : 's'}` : n ? `${m}월 ${n}권` : `${m}월에 읽은 책 없음`) + (total ? `, ${num(c)}` : '');
+const most = Math.max(...months.map((x) => x.t.length));
+const head = (m: number, n: number, k: number, c: number) => (en ? `${EN[m - 1]}, ${n || 'no'} book${n === 1 ? '' : 's'}` : n ? `${m}월 ${n}권` : `${m}월에 읽은 책 없음`) + (k ? (en ? `, ${k} tool${k === 1 ? '' : 's'}` : `, 도구 ${k}개`) : '') + (total ? `, ${num(c)}` : '');
 const cols = months.reduce((a, m) => a + m.n, 0);
-// GitHub Octicons (mark-github, book)
+// GitHub Octicons (mark-github, book, tools)
 const GH = 'M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656c0-.781.281-1.625.75-2.188c-.203-.515-.172-1.609.063-2.062c.625-.078 1.468.25 1.968.703c.594-.187 1.219-.281 1.985-.281c.765 0 1.39.094 1.953.265c.484-.437 1.344-.765 1.969-.687c.218.422.25 1.515.046 2.047c.5.593.766 1.39.766 2.203c0 1.922-1.453 3.375-3.547 3.64c.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03C16 3.61 12.406 0 7.984 0C3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156c-1.031 0-1.64-.562-2.078-1.609c-.172-.422-.36-.672-.719-.719c-.187-.015-.25-.093-.25-.187c0-.188.313-.328.625-.328c.453 0 .844.281 1.25.86c.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656';
 const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324l.004-5.073l-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574M8.755 4.75l-.004 7.322a3.75 3.75 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25';
+const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.328.929.923.902 1.64v.008l-.164 3.337a.75.75 0 1 1-1.498-.073l.163-3.33c.002-.085-.05-.216-.207-.316A6 6 0 0 1 2 6a5.99 5.99 0 0 1 2.567-4.92 1.48 1.48 0 0 1 1.673-.04c.462.296.76.827.76 1.423v2.82c0 .082.041.16.11.206l.75.51a.25.25 0 0 0 .28 0l.75-.51A.25.25 0 0 0 9 5.282V2.463c0-.596.298-1.127.76-1.423a1.48 1.48 0 0 1 1.673.04A5.99 5.99 0 0 1 14 6a6 6 0 0 1-2.786 5.068c-.157.1-.209.23-.207.315l.163 3.33a.752.752 0 0 1-1.094.714.75.75 0 0 1-.404-.64l-.164-3.345c-.027-.717.384-1.312.902-1.64A4.5 4.5 0 0 0 12.5 6a4.49 4.49 0 0 0-1.933-3.696c-.024.017-.067.067-.067.16v2.818a1.75 1.75 0 0 1-.767 1.448l-.75.51a1.75 1.75 0 0 1-1.966 0l-.75-.51A1.75 1.75 0 0 1 5.5 5.282V2.463c0-.092-.043-.142-.067-.159';
 ---
 {data && (
   <div class="pn">
@@ -28,14 +38,16 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
       <div class="hs-w">
         <div class="hs-nm" aria-hidden="true">
           <span class="hs-nb"><svg viewBox="0 0 16 16"><path d={BK} /></svg>books</span>
-          <span><svg viewBox="0 0 16 16"><path d={GH} /></svg>code</span>
+          <span class="hs-ng"><svg viewBox="0 0 16 16"><path d={GH} /></svg>code</span>
+          <span class="hs-nt" style={`--r3:${Math.ceil(most / 3)};--r2:${Math.ceil(most / 2)}`}><svg viewBox="0 0 16 16"><path d={TL} /></svg>tools</span>
         </div>
-        <div class="hs-pc" style={`--tc:${cols}`} role="img" aria-label={en ? 'Commits and books read over the last twelve months' : '최근 열두 달의 커밋과 읽은 책'}>
+        <div class="hs-pc" style={`--tc:${cols}`} role="group" aria-label={en ? 'Commits, books read and tools started over the last twelve months' : '최근 열두 달의 커밋과 읽은 책, 만든 도구'}>
           {months.map((m) => (
-            <div class="hs-mo" style={`--n:${m.n}`} data-h={head(m.m, m.b.length, m.c)} data-c={total ? num(m.c) : undefined}>
+            <div class="hs-mo" style={`--n:${m.n}`} data-h={head(m.m, m.b.length, m.t.length, m.c)} data-c={total ? num(m.c) : undefined}>
               <span class="hs-c">{m.b.map((b) => <i style={`background:${b.c};height:${(17 + Math.min(b.p, 520) / 520 * 17).toFixed(1)}px`} data-t={b.t} />)}</span>
               <span class="hs-g">{m.l.map(([, k], i) => <i class={`k${k}`} style={i ? undefined : `grid-row:${m.off + 1}`} />)}</span>
               <span class="hs-m">{m.m}</span>
+              {m.t.length > 0 && <span class="hs-a">{m.t.map((x) => <a href={`/tools/${x.id}/`} aria-label={x.n} data-t={x.n}><ToolIcon icon={x.icon} pad={x.pad} /></a>)}</span>}
             </div>
           ))}
         </div>
@@ -45,7 +57,7 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
 )}
 
 <script>
-  // 손가락으로 누르면 가장 가까운 달을 골라 그달 책을 목록으로 띄운다. 책등이 3px 이라 하나씩은 못 누른다
+  // 손가락으로 누르면 가장 가까운 달을 골라 그달 책과 도구를 목록으로 띄운다. 책등은 3px, 도구는 11px 이라 하나씩은 못 누른다
   const hs = document.querySelector<HTMLElement>('.hs'), pc = hs?.querySelector<HTMLElement>('.hs-pc');
   if (hs && pc) {
     const pop = document.createElement('div');
@@ -57,6 +69,7 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
       if ((e as PointerEvent).pointerType === 'mouse') return;
       let next: HTMLElement | undefined;
       if (pc.contains(e.target as Node)) {
+        e.preventDefault();
         const far = (m: Element) => { const b = m.getBoundingClientRect(); return Math.abs(e.clientX - (b.left + b.right) / 2); };
         next = [...pc.querySelectorAll<HTMLElement>('.hs-mo')].reduce((a, b) => (far(b) < far(a) ? b : a));
       }
@@ -73,6 +86,9 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
         row.append(bar, x.dataset.t!);
         return row;
       }));
+      const made = on.querySelector('.hs-a')?.cloneNode(true) as HTMLElement | undefined;
+      made?.querySelectorAll('a').forEach((x) => x.append(x.dataset.t!));
+      if (made) pop.append(made);
       const w = pc.parentElement!.getBoundingClientRect(), m = on.getBoundingClientRect();
       pop.style.left = `${Math.max(0, Math.min(w.width - pop.offsetWidth, (m.left + m.right) / 2 - w.left - pop.offsetWidth / 2))}px`;
     });
@@ -93,7 +109,10 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
   .hs-nm span { display: flex; align-items: center; gap: 6px; font: 500 12px/16px var(--mono); color: var(--t2); }
   .hs-nm svg { display: block; width: 15px; height: 15px; fill: var(--t1); }
   .hs-nm .hs-nb { height: 39px; align-items: flex-end; padding-bottom: 3px; }
-  .hs-nm span:last-child { flex: 1; margin-bottom: 21px; }
+  .hs-nm .hs-ng { flex: 1; margin-bottom: 21px; }
+  /* 도구 줄 수만큼 자리를 비우고 첫 줄 아이콘에 맞춘다 */
+  .hs-nm .hs-nt { height: calc(8px + var(--r3) * 15.5px - 2.5px); align-items: flex-start; padding-top: 6.5px; }
+  .hs-nt svg { margin-top: .5px; }
   /* 칸 크기는 판 폭에서 달 사이(--mg × 11)와 칸 사이(--g)를 뺀 나머지를 나눈 값. 달마다 주 수가 달라도 칸이 같다 */
   .hs-pc { --mg: 9px; --g: 2px; display: flex; gap: var(--mg); container-type: inline-size; }
   .hs-mo { --ce: calc((100cqw - 11 * var(--mg) - (var(--tc) - 12) * var(--g)) / var(--tc)); flex: none; width: calc(var(--n) * var(--ce) + (var(--n) - 1) * var(--g)); transition: opacity .16s; }
@@ -101,41 +120,49 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
   .hs-c i { flex: 1 1 0; max-width: 7px; border-radius: 1.5px; box-shadow: inset 0 0 0 .5px rgba(23, 23, 23, .16); }
   .hs-g { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, var(--ce)); grid-auto-columns: minmax(0, 1fr); gap: var(--g); }
   .hs-g i { border-radius: 2px; }
-  .hs-pc i { position: relative; }
+  .hs-pc :is(i, .hs-a a) { position: relative; }
   .hs-pc .hs-m { display: block; margin-top: 5px; }
 
-  /* 달에 올리면 그 달만 또렷하게. 책에는 제목, 잔디에는 그달의 컨트리뷰션 수. 그달 책을 가리지 않게 책 위에 띄운다 */
+  /* 그달에 만들기 시작한 도구. 달보다 넓어 가운데를 맞춘다 */
+  .hs-a { display: grid; grid-template-columns: repeat(3, 13px); gap: 2.5px; width: max-content; margin: 8px 0 0 50%; transform: translateX(-50%); }
+  .hs-a a { display: block; }
+  .hs-a .sx-ic { width: 13px; height: 13px; font-size: 11px; line-height: 1; background: none; }
+
+  /* 달에 올리면 그 달만 또렷하게. 책과 도구에는 이름, 잔디에는 그달의 컨트리뷰션 수. 그달 책을 가리지 않게 책 위에 띄운다 */
   @media (hover: hover) {
     .hs-pc:has(.hs-mo:hover) .hs-mo:not(:hover) { opacity: .22; }
     .hs-mo:hover { position: relative; z-index: 2; }
     .hs-mo:hover .hs-m { color: var(--t1); font-weight: 600; }
-    .hs-c i:hover::after, .hs-mo[data-c]:has(.hs-g:hover)::after { content: attr(data-t); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); z-index: 3; padding: 3px 8px; border-radius: 6px; background: var(--t1); color: #fff; font: 12px/1.4 var(--sans); white-space: nowrap; }
+    .hs-pc :is(i, a):hover::after, .hs-mo[data-c]:has(.hs-g:hover)::after { content: attr(data-t); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); z-index: 3; padding: 3px 8px; border-radius: 6px; background: var(--t1); color: #fff; font: 12px/1.4 var(--sans); white-space: nowrap; }
     .hs-mo[data-c]:has(.hs-g:hover)::after { content: attr(data-c); bottom: calc(100% + 1px); }
-    .hs-mo:nth-child(-n + 2)::after, .hs-mo:nth-child(-n + 2) i:hover::after { left: 0; transform: none; }
-    .hs-mo:nth-last-child(-n + 2)::after, .hs-mo:nth-last-child(-n + 2) i:hover::after { left: auto; right: 0; transform: none; }
+    .hs-mo:nth-child(-n + 2)::after, .hs-mo:nth-child(-n + 2) :is(i, a):hover::after { left: 0; transform: none; }
+    .hs-mo:nth-last-child(-n + 2)::after, .hs-mo:nth-last-child(-n + 2) :is(i, a):hover::after { left: auto; right: 0; transform: none; }
   }
 
   /* 말풍선은 살짝 올라오며 뜬다 */
   @media (prefers-reduced-motion: no-preference) {
-    .hs-c i:hover::after, .hs-mo:has(.hs-g:hover)::after, .hs-tap .hs-pop { animation: hs-tip .16s ease-out; }
+    .hs-pc :is(i, a):hover::after, .hs-mo:has(.hs-g:hover)::after, .hs-tap .hs-pop { animation: hs-tip .16s ease-out; }
     @keyframes hs-tip { from { opacity: 0; translate: 0 4px; } }
   }
 
-  /* 폰에서 누른 달의 책 목록 */
+  /* 폰에서 누른 달의 책과 도구 목록 */
   .hs-pop { display: none; position: absolute; bottom: calc(100% + 4px); z-index: 3; width: max-content; max-width: min(270px, 100%); padding: 8px 11px 9px; border-radius: 9px; background: var(--t1); color: #fff; font: 12px/1.45 var(--sans); }
   .hs-tap .hs-pop { display: block; }
   .hs-pop b { font-weight: 600; }
   .hs-pop span { display: flex; gap: 7px; margin-top: 3px; }
   .hs-pop i { flex: none; width: 4px; height: 11px; margin-top: 3px; border-radius: 1px; box-shadow: 0 0 0 .5px rgba(255, 255, 255, .4); }
+  .hs-pop .hs-a { display: flex; flex-wrap: wrap; gap: 0 12px; width: auto; margin: 5px 0 0; transform: none; }
+  .hs-pop .hs-a a { display: flex; align-items: center; gap: 5px; padding: 3px 0; color: inherit; }
+  .hs-pop .hs-a .sx-ic { margin: 0; }
   .hs-tap .hs-mo:not(.on) { opacity: .22; }
   .hs-tap .on .hs-m { color: var(--t1); font-weight: 600; }
-  .hs-tap .hs-pc :is(i, .hs-mo)::after { display: none; }
+  .hs-tap .hs-pc :is(i, a, .hs-mo)::after { display: none; }
 
-  /* 한 주씩 켜진다. 빈 칸이 먼저 보이고(hs-wait) 색이 들어오며 그달 책이 꽂힌다(hs-go). --x, --y, --j 는 front-motion.ts */
+  /* 한 주씩 켜진다. 빈 칸이 먼저 보이고(hs-wait) 색이 들어오며 그달 책이 꽂히고 도구가 놓인다(hs-go). --x, --y, --j 는 front-motion.ts */
   .hs-wait .hs-g i { background: var(--k0); }
-  .hs-wait .hs-c i { opacity: 0; }
+  .hs-wait :is(.hs-c i, .hs-a a) { opacity: 0; }
   .hs-go .hs-g i { animation: hs-lit .5s both calc(var(--x) * 15ms + var(--y) * 12ms); }
-  .hs-go .hs-c i { animation: hs-drop .46s cubic-bezier(.3, 1.35, .5, 1) both calc(var(--x) * 15ms + var(--j) * 38ms + 260ms); }
+  .hs-go .hs-pc :is(.hs-c i, .hs-a a) { animation: hs-drop .46s cubic-bezier(.3, 1.35, .5, 1) both calc(var(--x) * 15ms + var(--j) * 38ms + 260ms); }
   @keyframes hs-lit { from { background: var(--k0); } }
   @keyframes hs-drop { from { opacity: 0; transform: translateY(-16px); } }
 
@@ -145,11 +172,19 @@ const BK = 'M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.74 3.74 
     .hs-w { column-gap: 8px; }
     .hs-nm span { gap: 4px; font-size: 10.5px; }
     .hs-nm svg { width: 12px; height: 12px; }
-    .hs-nm span:last-child { margin-bottom: 19px; }
+    .hs-nm .hs-ng { margin-bottom: 19px; }
+    .hs-nm .hs-nt { height: calc(6px + var(--r2) * 12.5px - 1.5px); padding-top: 3.5px; }
+    .hs-nt svg { margin-top: 2px; }
     .hs-pc { --mg: 3px; --g: 1px; }
     .hs-c { gap: .5px; }
     .hs-c i { max-width: 4px; border-radius: 1px; }
     .hs-g i { border-radius: 1.2px; }
     .hs-pc .hs-m { margin-top: 3px; font-size: 10px; }
+    .hs-pc .hs-a { grid-template-columns: repeat(2, 11px); gap: 1.5px; margin-top: 6px; }
+    .hs-pc .hs-a .sx-ic { width: 11px; height: 11px; font-size: 9.5px; }
+  }
+  @media (max-width: 380px) {
+    .hs-pc .hs-a { grid-template-columns: repeat(2, 10px); gap: 1.5px 1px; }
+    .hs-pc .hs-a .sx-ic { width: 10px; font-size: 9px; }
   }
 </style>

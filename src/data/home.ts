@@ -24,27 +24,27 @@ export const EDUCATION = [
   { period: '2015 – 2020', logo: 'unist', degree: { ko: '컴퓨터공학 학사', en: 'B.S. in Computer Science' }, school: { ko: '울산과학기술원', en: 'UNIST' } },
 ];
 
-// 홈에 세울 도구. 한국어 이름과 설명, 갈래, 상태는 src/content/tools/<슬러그>.yaml 에서 읽는다. 여기는 순서와 영문만
+// 홈에 세울 도구. 한국어 이름과 설명, 갈래, 상태는 src/content/tools/<슬러그>.yaml 에서 읽는다. 영어 이름도 거기 있다(nameEn). 여기는 순서와 영문 설명만
 export const HOME_TOOLS = [
-  { slug: 'claude-watch', name: 'Claude Watch', line: 'Tells which open AI session is waiting on me', short: 'Which AI waits on me' },
-  { slug: 'now-web', name: 'Now', line: "Pick and answer AI sessions and today's to-dos on one screen", short: 'Sessions and to-dos' },
-  { slug: 'switchboard', name: 'Switchboard', line: 'Type one sentence and it reaches the session doing that work', short: 'Route work by text' },
-  { slug: 'session-tabs', name: 'Now Chat', line: 'Read and answer terminal AI sessions as chat bubbles', short: 'AI sessions as chat' },
-  { slug: 'server-console', name: 'Mac Server Console', line: 'See every server on the Mac and close what is not needed', short: 'Close idle servers' },
-  { slug: 'galaxy-voice-bridge', name: 'Galaxy Voice Bridge', line: 'Speak into the phone and text lands at the computer cursor', short: 'Phone mic for my PC' },
-  { slug: 'sleep-now', name: 'Sleep Now', line: 'When you would wake if you lay down now, on the phone all night', short: 'When would I wake' },
-  { slug: 'wallcal', name: 'Wallcal', line: 'A home screen calendar that never cuts off at month end', short: 'Three weeks ahead' },
-  { slug: 'coupons', name: 'Coupons', line: 'Screenshot a coupon and get a reminder before it expires', short: 'Before they expire' },
-  { slug: 'pack-up', name: 'Pack Up', line: 'Umbrella or sunscreen in one line, ten days on one screen', short: 'Umbrella today?' },
-  { slug: 'whooing-tools', name: 'Ledger Autofill', line: 'Drafts categories from bank exports and asks only the unclear ones', short: 'Ledger from Excel' },
-  { slug: 'career-radar', name: 'Career Radar', line: 'What one role asks for across many companies, on one page', short: 'What one role needs' },
-  { slug: 'traffic-board', name: 'Traffic Board', line: 'Visits to six sites on one board, minus me and the bots', short: 'Who visits my sites' },
-  { slug: 'book-analysis', name: 'Reading Profile', line: 'How my reading moved between fields over the years', short: 'Where reading went' },
-  { slug: 'travel', name: 'Trip Planner', line: 'Timing, cost, route and stamina on one screen', short: 'Weigh trip options' },
-  { slug: 'kagong', name: 'Kagong', line: 'Makes your music sound like it plays from café speakers', short: 'Music as if in a café' },
-  { slug: 'maccal', name: 'Mac Calendar', line: 'A large week-by-week calendar that never breaks at month end', short: 'Big weekly calendar' },
-  { slug: 'pause-on-mic', name: 'Pause on Mic', line: 'Music stops when I start talking and resumes when I finish', short: 'Pause music to talk' },
-  { slug: 'book-hunt', name: 'Book Hunt', line: 'Compares libraries, stores and e-books for one title', short: 'Where to get a book' },
+  { slug: 'claude-watch', line: 'Tells which open AI session is waiting on me', short: 'Which AI waits on me' },
+  { slug: 'now-web', line: "Pick and answer AI sessions and today's to-dos on one screen", short: 'Sessions and to-dos' },
+  { slug: 'switchboard', line: 'Type one sentence and it reaches the session doing that work', short: 'Route work by text' },
+  { slug: 'session-tabs', line: 'Read and answer terminal AI sessions as chat bubbles', short: 'AI sessions as chat' },
+  { slug: 'server-console', line: 'See every server on the Mac and close what is not needed', short: 'Close idle servers' },
+  { slug: 'galaxy-voice-bridge', line: 'Speak into the phone and text lands at the computer cursor', short: 'Phone mic for my PC' },
+  { slug: 'sleep-now', line: 'When you would wake if you lay down now, on the phone all night', short: 'When would I wake' },
+  { slug: 'wallcal', line: 'A home screen calendar that never cuts off at month end', short: 'Three weeks ahead' },
+  { slug: 'coupons', line: 'Screenshot a coupon and get a reminder before it expires', short: 'Before they expire' },
+  { slug: 'pack-up', line: 'Umbrella or sunscreen in one line, ten days on one screen', short: 'Umbrella today?' },
+  { slug: 'whooing-tools', line: 'Drafts categories from bank exports and asks only the unclear ones', short: 'Ledger from Excel' },
+  { slug: 'career-radar', line: 'What one role asks for across many companies, on one page', short: 'What one role needs' },
+  { slug: 'traffic-board', line: 'Visits to six sites on one board, minus me and the bots', short: 'Who visits my sites' },
+  { slug: 'book-analysis', line: 'How my reading moved between fields over the years', short: 'Where reading went' },
+  { slug: 'travel', line: 'Timing, cost, route and stamina on one screen', short: 'Weigh trip options' },
+  { slug: 'kagong', line: 'Makes your music sound like it plays from café speakers', short: 'Music as if in a café' },
+  { slug: 'maccal', line: 'A large week-by-week calendar that never breaks at month end', short: 'Big weekly calendar' },
+  { slug: 'pause-on-mic', line: 'Music stops when I start talking and resumes when I finish', short: 'Pause music to talk' },
+  { slug: 'book-hunt', line: 'Compares libraries, stores and e-books for one title', short: 'Where to get a book' },
 ];
 
 // 소개의 링크 아이콘. 이력서도 같이 쓴다

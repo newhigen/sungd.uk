@@ -35,7 +35,7 @@ function dim(e: HTMLElement) {
   e.querySelectorAll<HTMLElement>('.hs-mo').forEach((m) => {
     const days = m.querySelectorAll<HTMLElement>('.hs-g i'), off = parseInt(days[0].style.gridRow) - 1;
     days.forEach((d, i) => { d.style.setProperty('--x', `${x + Math.floor((i + off) / 7)}`); d.style.setProperty('--y', `${(i + off) % 7}`); });
-    m.querySelectorAll<HTMLElement>('.hs-c i').forEach((b, j) => { b.style.setProperty('--x', `${x}`); b.style.setProperty('--j', `${j}`); });
+    ['.hs-c i', '.hs-a a'].forEach((s) => m.querySelectorAll<HTMLElement>(s).forEach((b, j) => { b.style.setProperty('--x', `${x}`); b.style.setProperty('--j', `${j}`); }));
     x += Math.ceil((days.length + off) / 7);
   });
   e.classList.add('hs-wait');

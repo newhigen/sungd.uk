@@ -1,4 +1,5 @@
 name: Claude 대시보드 패치
+nameEn: Claude Dashboard Patches
 line: 고쳐 쓰는 상태줄이 업데이트에도 지워지지 않는다
 short: 업데이트에도 남는 상태줄
 kind: 터미널 상태줄

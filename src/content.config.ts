@@ -8,6 +8,7 @@ const tools = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/content/tools' }),
   schema: z.strictObject({
     name: z.string(),
+    nameEn: z.string(),                     // 영문 홈에 뜨는 이름
     line: z.string(),                       // 검색 결과와 공유 카드, 홈에 뜨는 한 줄
     short: z.string().max(16),   // 목록 카드 한 줄
     kind: z.string(),

@@ -1,4 +1,5 @@
 name: 여행 계획 대시보드
+nameEn: Trip Planner
 line: 시기와 비용, 동선, 체력을 한 화면에 얹어 갈림길마다 견준다
 short: 여행 갈림길 견주기
 kind: 분석 대시보드

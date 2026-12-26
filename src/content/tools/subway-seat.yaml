@@ -1,4 +1,5 @@
 name: 지하철 착석
+nameEn: Subway Seat
 line: 몇 시 차를 타야 급행에 앉아 가는지 골라 준다
 short: 앉아 갈 수 있는 차 고르기
 kind: 안드로이드 앱과 워치 앱
