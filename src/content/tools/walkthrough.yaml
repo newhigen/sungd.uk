@@ -1,4 +1,5 @@
 name: Walkthrough
+nameEn: Walkthrough
 line: AI가 준 사이트 조작 순서를 그 사이트 옆에 띄운다
 short: 조작 순서를 사이트 옆에
 kind: 크롬 확장

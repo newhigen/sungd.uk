@@ -1,4 +1,5 @@
 name: 선거 공약 분석
+nameEn: Election Pledges
 line: 새 공약보다 지난 임기에 약속을 얼마나 지켰는지를 먼저 본다
 short: 지난 공약 지켰나 보기
 kind: 분석 대시보드

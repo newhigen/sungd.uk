@@ -1,4 +1,5 @@
 name: 쿠폰함
+nameEn: Coupons
 line: 받은 쿠폰을 캡처만 해 두면 끝나기 전에 알려 준다
 short: 쿠폰 끝나기 전 알림
 kind: 안드로이드 앱

@@ -1,4 +1,5 @@
 name: 맥 서버 콘솔
+nameEn: Mac Server Console
 line: 맥에 떠 있는 서버를 모두 보고 필요 없는 것을 닫는다
 short: 떠 있는 서버 정리
 kind: 웹 콘솔

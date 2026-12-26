@@ -1,4 +1,5 @@
 name: 오늘 뭐 써볼까
+nameEn: AI Pick
 line: 새로 나온 AI 모델의 점수와 비용을 한 화면에서 견준다
 short: AI 모델 점수와 비용 비교
 kind: 웹사이트

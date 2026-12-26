@@ -1,4 +1,5 @@
 name: Claude 워밍업
+nameEn: Claude Warmup
 line: 출근 전에 첫 메시지를 보내 하루에 쓸 한도를 늘렸다
 short: 하루에 쓸 한도 늘리기
 kind: 예약 실행 스크립트

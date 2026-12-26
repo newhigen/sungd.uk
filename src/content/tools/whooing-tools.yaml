@@ -1,4 +1,5 @@
 name: 가계부 자동 기입
+nameEn: Ledger Autofill
 line: 은행과 카드 엑셀을 읽어 분류 초안을 만들고, 헷갈리는 거래만 묻는다
 short: 엑셀로 가계부 채우기
 kind: 웹 도구

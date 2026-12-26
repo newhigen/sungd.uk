@@ -1,4 +1,5 @@
 name: 리딩 어시스턴트
+nameEn: Reading Assistant
 line: 웹 글을 열면 AI가 핵심 문장에 먼저 밑줄을 긋고 문단마다 요지를 단다
 short: 웹 글에 먼저 밑줄 긋기
 kind: 크롬 확장

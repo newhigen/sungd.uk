@@ -1,4 +1,5 @@
 name: Now 대화창
+nameEn: Now Chat
 line: 터미널에서 도는 AI 세션을 말풍선으로 읽고 답한다
 short: AI 세션을 말풍선으로
 kind: 웹 대화창

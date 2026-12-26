@@ -16,7 +16,7 @@ const nd = (d: Date) => d.toISOString().slice(2, 10).replaceAll('-', '.');
 // 아이콘과 전체 개수는 /tools, /notes 와 같은 자료에서 읽는다
 const tools = await getCollection('tools');
 const face = Object.fromEntries(tools.map((x) => [x.id, x.data]));
-const picks = HOME_TOOLS.map(({ slug, ...x }) => ({ ...face[slug], ...(en ? x : {}), id: slug, pad: face[slug].iconPad }));
+const picks = HOME_TOOLS.map(({ slug, ...x }) => ({ ...face[slug], ...(en ? { ...x, name: face[slug].nameEn } : {}), id: slug, pad: face[slug].iconPad }));
 const notes = (await getCollection('notes')).sort((a, b) => +b.data.pubDate - +a.data.pubDate);
 const t = {
   name: en ? 'Sungduk Cho' : '조성덕',
