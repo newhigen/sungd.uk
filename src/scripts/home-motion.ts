@@ -33,7 +33,6 @@ function dim(e: HTMLElement) {
     m.querySelectorAll<HTMLElement>('.hs-c i').forEach((b, j) => { b.style.setProperty('--x', `${x}`); b.style.setProperty('--j', `${j}`); });
     x += Math.ceil((days.length + off) / 7);
   });
-  e.querySelectorAll<HTMLElement>('.hs-n').forEach((c, i) => { c.style.setProperty('--x', `${(i % 12) * 3}`); c.style.setProperty('--y', `${Math.floor(i / 12) * 2}`); });
   e.classList.add('hs-wait');
 }
 
