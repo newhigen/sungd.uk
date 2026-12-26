@@ -1,0 +1,140 @@
+---
+// 이력서(/cv/, /cv/en/). 화면은 홈과 같은 흰 판과 시간줄, 인쇄와 PDF 는 A4 두 쪽(cv.css 의 print).
+// 내용은 src/data/cv.ts 한 곳. PDF 는 npm run cv-pdf 가 이 화면을 인쇄해 굽는다.
+import Front from '../layouts/Front.astro';
+import { LINKS } from '../data/home';
+import { SUMMARY, JOBS, SKILLS, EDUCATION, AWARDS, PAPERS, LANGUAGES } from '../data/cv';
+import '../styles/cv.css';
+
+const { lang = 'ko' } = Astro.props;
+const en = lang === 'en';
+const L = (v: { ko: string; en: string }) => (en ? v.en : v.ko);
+const EMAIL = 'newhigen@gmail.com';
+const name = en ? 'Sungduk Cho' : '조성덕';
+const pdf = en ? '/cv/en/sungduk-cho-cv-en.pdf' : '/cv/sungduk-cho-cv.pdf';
+// 절 제목. 화면에는 명령, 인쇄에는 이름
+const HEAD = {
+  about: ['cat', 'about', en ? 'Summary' : '소개'],
+  jobs: ['cat', 'experience', en ? 'Experience' : '경력'],
+  skills: ['cat', 'skills', en ? 'Skills' : '스킬'],
+  edu: ['cat', 'education', en ? 'Education' : '학력'],
+  awards: ['ls', 'awards/', en ? 'Awards' : '수상'],
+  papers: ['ls', 'papers/', en ? 'Publications' : '논문'],
+  lang: ['cat', 'languages', en ? 'Languages' : '외국어'],
+};
+// 논문 저자에서 내 이름만 진하게
+const authors = (v: string) => v.split(/(Sungduk Cho\*?)/);
+const icon = { mail: 'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 7l9 6 9-6', globe: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18' };
+---
+<Front lang={lang} paths={{ ko: '/cv/', en: '/cv/en/' }} title="cv — sungd.uk" ogType="profile" ga="G-ZG9YP9KQ4X"
+  description={en ? 'Sungduk Cho — AI Engineer @ OncoVisio. Resume' : '조성덕 — AI Engineer @ OncoVisio. 이력서'}
+  ogTitle={en ? 'Sungduk Cho — AI Engineer' : '조성덕 — AI Engineer'}
+  ogDescription={en ? 'AI Engineer @ OncoVisio. I research medical imaging AI and turn it into products.' : 'AI Engineer @ OncoVisio. 의료영상 AI를 연구하고 제품으로 만듭니다.'}>
+  <main class="cv">
+    <section class="pn he">
+      <div class="ph">
+        <h1>{name}</h1>
+        <div class="role">AI Engineer at <b>OncoVisio</b></div>
+        <div class="ct">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon.mail} /></svg>{EMAIL}</span>
+          <a href="https://sungd.uk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon.globe} /></svg>sungd.uk</a>
+          {['LinkedIn', 'GitHub', 'Google Scholar'].map((n) => LINKS.find((l) => l.n === n)!).map((l) => (
+            <a href={l.u}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={l.d} /></svg>{l.n}</a>
+          ))}
+        </div>
+      </div>
+      <h2 class="pr">{HEAD.about[2]}</h2>
+      <p class="intro">{L(SUMMARY)}</p>
+      <div class="lp">
+        {['LinkedIn', 'GitHub', 'Google Scholar'].map((n) => LINKS.find((l) => l.n === n)!).map((l) => (
+          <a class="ci" href={l.u} target="_blank" rel="noopener noreferrer" aria-label={l.n} title={l.n}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={l.d} /></svg></a>
+        ))}
+        <button class="pl ml" id="ml" type="button" title={en ? 'Click to copy' : '누르면 복사'} data-done={en ? 'Copied' : '복사했어요'}>{EMAIL}</button>
+        <a class="pl pk" href={pdf} download aria-label={en ? 'Download PDF' : '이력서 PDF 받기'}>pdf ↓</a>
+      </div>
+    </section>
+
+    <section class="pn">
+      <div class="sec"><h2><span><i>$</i> {HEAD.jobs[0]} <b>{HEAD.jobs[1]}</b></span><em>{HEAD.jobs[2]}</em></h2></div>
+      {JOBS.map((j) => (
+        <div class="j">
+          <div class="rl"><span class:list={['nd', { cu: !j.to }]}>{j.logo ? <img src={`/orgs/${j.logo}.png`} alt="" /> : <i />}</span></div>
+          <div class="mn">
+            <div class="tp">
+              <div class="ti"><b>{j.role}</b><span class="og">{L(j.org)}</span></div>
+              <div class="wh">{j.duration && <span class="du">{L(j.duration)}</span>}<span class="dt">{j.from} – {j.to ?? <span class="now">{en ? 'Present' : '현재'}</span>}</span></div>
+            </div>
+            {j.note && <p class="gr dl">{L(j.note)}</p>}
+            {j.groups.map((g) => (
+              <div class="gr">
+                <div class="gh"><span><b>{L(g.name)}</b>{g.sub && <em>{L(g.sub)}</em>}</span>{g.date && <span class="dt">{g.date}</span>}</div>
+                <ul>{g.items.map((x) => <li>{L(x)}{x.cite && <sup class="cite"><a href={`#cv-${x.cite}`}>[{x.cite}]</a></sup>}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section class="pn">
+      <div class="sec"><h2><span><i>$</i> {HEAD.skills[0]} <b>{HEAD.skills[1]}</b></span><em>{HEAD.skills[2]}</em></h2></div>
+      {SKILLS.map((k) => <div class="sk"><b>{k.name}</b><span class="ch">{k.list.map((x) => <i>{x}</i>)}</span></div>)}
+    </section>
+
+    <div class="two">
+      <section class="pn">
+        <div class="sec"><h2><span><i>$</i> {HEAD.edu[0]} <b>{HEAD.edu[1]}</b></span><em>{HEAD.edu[2]}</em></h2></div>
+        {EDUCATION.map((e) => (
+          <div class="ed"><span class="dt">{e.period}</span><span class="et"><img class="lg" src={`/orgs/${e.logo}.png`} alt="" /><b>{L(e.degree)}</b><small>{L(e.school)}</small></span></div>
+        ))}
+      </section>
+      <section class="pn lng">
+        <div class="sec"><h2><span><i>$</i> {HEAD.lang[0]} <b>{HEAD.lang[1]}</b></span><em>{HEAD.lang[2]}</em></h2></div>
+        {LANGUAGES.map((x) => <div class="aw"><div><b>{L(x.name)}</b><em>{L(x.level)}</em></div><span class="dt">{x.date}</span></div>)}
+      </section>
+    </div>
+
+    <section class="pn p2">
+      <div class="sec"><h2><span><i>$</i> {HEAD.awards[0]} <b>{HEAD.awards[1]}</b></span><em>{HEAD.awards[2]}</em></h2></div>
+      {AWARDS.map((a) => (
+        <div class="aw"><div><b>{a.url ? <a href={a.url} target="_blank" rel="noopener noreferrer">{L(a.name)}</a> : L(a.name)}</b><em>{L(a.by)}</em></div><span class="dt">{a.year}</span></div>
+      ))}
+    </section>
+
+    <section class="pn">
+      <div class="sec"><h2><span><i>$</i> {HEAD.papers[0]} <b>{HEAD.papers[1]}</b></span><em>{HEAD.papers[2]}</em></h2></div>
+      {PAPERS.map((g) => (
+        <>
+          <h3 class="pg">{L(g.kind)}</h3>
+          {g.list.map((x) => (
+            <div class="pb" id={`cv-${x.id}`}>
+              <span class="cd">{x.id}</span>
+              <div>
+                <div class="pt"><a href={x.url} target="_blank" rel="noopener noreferrer">{x.title}</a></div>
+                <div class="au">{authors(x.authors).map((v, i) => (i % 2 ? <span class="me">{v}</span> : v))} <span>{x.venue}</span></div>
+              </div>
+              <span class="dt">{x.year}</span>
+            </div>
+          ))}
+        </>
+      ))}
+      <div class="fn">* Equal contribution</div>
+    </section>
+
+    <section class="pn pr">
+      <div class="sec"><h2><em>{HEAD.lang[2]}</em></h2></div>
+      {LANGUAGES.map((x) => <div class="aw"><div><b>{L(x.name)}</b><em>{L(x.level)}</em></div><span class="dt">{x.date}</span></div>)}
+    </section>
+  </main>
+
+  <script>
+    // 이메일은 메일 앱 대신 눌러서 복사
+    const ml = document.getElementById('ml') as HTMLButtonElement, mail = ml.textContent!;
+    ml.onclick = async () => {
+      await navigator.clipboard.writeText(mail);
+      ml.style.width = `${ml.offsetWidth}px`;
+      ml.textContent = ml.dataset.done!;
+      setTimeout(() => { ml.textContent = mail; ml.style.width = ''; }, 1200);
+    };
+  </script>
+</Front>

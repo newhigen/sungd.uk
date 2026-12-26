@@ -20,9 +20,11 @@ src/styles/motion.css     도구 목록과 한 편의 움직임. 동작은 src/s
 src/content/{why,making}/   개발기 전체(/tools/<슬러그>/log). 옛 부품은 src/legacy/
 src/content/notes/          노트 (/notes)
 public/p/<슬러그>/          도구의 그림. tools/pull-<슬러그>.py 가 앱 저장소에서 가져온다
+src/layouts/Front.astro     홈과 이력서가 같이 쓰는 틀(메뉴, ⌘K, 글꼴과 색). 모양은 src/styles/home.css
 src/layouts/Shell.astro     도구와 노트가 같이 쓰는 틀(메뉴, ⌘K, 글꼴)
 src/components/About.astro  소개 글 (/about, /en/about)
-public/cv/               이력서 — 손으로 관리하는 HTML. 영문은 cv/en/
+src/components/Cv.astro     이력서 (/cv, /cv/en). 내용은 src/data/cv.ts, 모양과 인쇄(PDF)는 src/styles/cv.css
+public/cv/                  이력서 PDF. npm run cv-pdf 가 /cv 를 인쇄해 굽는다. 내용이나 모양을 고치면 다시 굽는다
 public/activity/         활동. 영문은 activity/en/
 public/kagong/           카공 소개와 개인정보 안내. 손으로 관리하는 HTML
 ```
@@ -38,6 +40,5 @@ main 에 머지하면 `.github/workflows/deploy.yml` 이 빌드해 GitHub Pages 
 - `src/legacy/styles/site.css` 는 옛 개발기에만 쓴다. 새 화면은 `shell.css`, `tool.css`, `note.css` 에 접두어(`sx-`, `tl-`, `nt-`)를 붙여 쓴다.
 - 카공 개인정보 안내(`/kagong/privacy/`)는 크롬 웹 스토어가 가리키는 주소다. 옮기거나 지우지 않는다.
 - 이력서 내용은 본인 확인 없이 바꾸지 않는다. `resume-studio` 의 master 데이터가 더 최신이어도 항목별로 묻는다.
-- 이력서는 한국어와 영문을 같이 고친다. 같은 구조와 클래스를 쓴다.
-- 경력 기간은 `data-from` / `data-to` 만 넣는다. 오늘 날짜 기준으로 자동 계산된다.
+- 이력서는 한국어와 영문을 같이 고친다. `src/data/cv.ts` 에 나란히 있다. 경력 개월 수(`duration`)는 손으로 적는다.
 - 변천사는 `HISTORY.md`, 재편 배경은 `docs/reorg/`.

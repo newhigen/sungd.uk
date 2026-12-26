@@ -2,10 +2,11 @@
 // sungd.uk 홈. 왼쪽 소개와 오른쪽 최근 한 일, 경력, 만든 도구, 노트와 학력을 한 장에. 한국어(/)와 영문(/en/)이 같이 쓴다.
 // 예전 소개 글은 About.astro(/about/)에 있다.
 import { getCollection } from 'astro:content';
+import Front from '../layouts/Front.astro';
 import ToolGroups from './ToolGroups.astro';
 import ToolMotion from './ToolMotion.astro';
 import HomeShelf from './HomeShelf.astro';
-import { EXPERIENCE, EDUCATION, HOME_TOOLS } from '../data/home';
+import { EXPERIENCE, EDUCATION, HOME_TOOLS, LINKS } from '../data/home';
 import { recent } from '../data/recent';
 const LOG = await recent();
 const { lang = 'ko' } = Astro.props;
@@ -20,290 +21,22 @@ const notes = (await getCollection('notes')).sort((a, b) => +b.data.pubDate - +a
 const t = {
   name: en ? 'Sungduk Cho' : '조성덕',
   intro: en ? 'I build medical imaging AI into products, and build the tools I use at work.' : '의료영상 AI를 제품으로 만들고, 일하면서 쓰는 도구를 직접 만듭니다.',
-  activity: en ? 'Activity' : '활동',
   cv: en ? '/cv/en/' : '/cv/',
   about: en ? '/en/about/' : '/about/',
-  activityHref: en ? '/activity/en/' : '/activity/',
-};
-const LINKS = [
-  { n: 'GitHub', u: 'https://github.com/newhigen', d: 'M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3' },
-  { n: 'LinkedIn', u: 'https://linkedin.com/in/sungdukcho', d: 'M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z' },
-  { n: 'Google Scholar', u: 'https://scholar.google.com/citations?user=ivMQozwAAAAJ', d: 'M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.44L24 9.5z' },
-];
-
-// ⌘K 찾기가 쓰는 자료
-const pal = {
-  tools: picks.map((x) => ({ n: x.name, u: `/tools/${x.id}/` })),
-  notes: notes.map((n) => ({ n: n.data.title, u: `/notes/${n.id}/` })),
-  pages: [[en ? 'CV' : '이력서', t.cv], [en ? 'About' : '소개', t.about], [t.activity, t.activityHref]],
-  en,
 };
 ---
-<!doctype html>
-<html lang={lang}>
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="google-site-verification" content="VLi2Q2MCHzrYvm80ry_lSLF1AueEC0iJDzkSxVWIqY8" />
-  <meta name="description" content={en ? 'Sungduk Cho — AI Engineer at OncoVisio. Experience, tools I built, and notes.' : '조성덕 — AI Engineer @ OncoVisio. 경력과 만든 도구, 노트.'} />
-  <title>sungd.uk</title>
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="sungd.uk" />
-  <meta property="og:title" content={en ? 'Sungduk Cho — AI Engineer' : '조성덕 — AI Engineer'} />
-  <meta property="og:description" content={t.intro} />
-  <meta property="og:url" content={en ? 'https://sungd.uk/en/' : 'https://sungd.uk/'} />
-  <link rel="alternate" hreflang="ko" href="https://sungd.uk/" />
-  <link rel="alternate" hreflang="en" href="https://sungd.uk/en/" />
-  <link rel="icon" type="image/png" href="/favicon-dark.png?v=5" media="(prefers-color-scheme: dark)" />
-  <link rel="icon" type="image/png" href="/favicon-light.png?v=5" media="(prefers-color-scheme: light)" />
-  <link rel="icon" type="image/png" href="/favicon.png?v=5" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NM2EX11WS1"></script>
-  <script is:inline>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    (function(){
-      try {
-        var m = new URLSearchParams(location.search).get('me');
-        if (m === '1') document.cookie = 'sd_owner=1; domain=.sungd.uk; path=/; max-age=63072000; samesite=lax; secure';
-        if (m === '0') document.cookie = 'sd_owner=; domain=.sungd.uk; path=/; max-age=0; samesite=lax; secure';
-      } catch (e) {}
-      window.__sdOwner = /(?:^|;\s*)sd_owner=1(?:;|$)/.test(document.cookie);
-    })();
-    gtag('set', 'user_properties', { visitor_type: window.__sdOwner ? 'owner' : 'visitor' });
-    gtag('config', 'G-NM2EX11WS1');
-    gtag('config', 'GT-KT4BFVVJ');
-  </script>
-
-  <style is:global>
-    :root {
-      --t1: #171717; --t2: #454545; --t3: #636363; --t4: #6F6F6F;
-      --ac: #2860EA;
-      --bg: #F0F3F7; --bg2: #E5E9F0; --bg3: #D7DDE7;
-      --sans: "Plus Jakarta Sans", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      --mono: "Geist Mono", "Pretendard", ui-monospace, monospace;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--t1); font-family: var(--sans); line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; text-decoration: none; }
-    .w { max-width: 808px; margin: 0 auto; padding: 0 24px; }
-
-    .nav { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-    .nl, .nr2 { display: flex; align-items: center; gap: 28px; }
-    .nl { align-items: baseline; }
-    .nr2 { gap: 16px; }
-    .logo { font: 600 13px var(--mono); }
-    .logo::first-letter { color: var(--ac); }
-    .nav nav { display: flex; align-items: center; gap: 18px; font: 500 12px var(--mono); color: var(--t2); }
-    .nav nav a:hover { color: var(--t1); }
-    .kb { font: 500 11px var(--mono); color: var(--t3); background: var(--bg2); border: 1px solid rgba(0, 0, 0, .08); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
-    .lang { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: var(--t3); }
-    .lang svg { display: block; width: 15px; height: 15px; }
-    .lang:hover { color: var(--t1); }
-
-    .hero { display: grid; grid-template-columns: 1fr 357px; gap: 36px; align-items: start; margin-top: 8px; padding: 30px 28px; background: #fff; border-radius: 22px; }
-    .hero h1 { font-size: 32px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; margin-top: 6px; }
-    .role { color: var(--t3); font-size: 14px; margin: 8px 0 22px; }
-    .role b { font-weight: 500; color: var(--t1); }
-    .intro { font-size: 15px; line-height: 1.75; color: var(--t2); max-width: 330px; }
-    .lp { display: flex; align-items: center; gap: 6px; margin-top: 22px; }
-    .lp a { display: flex; align-items: center; justify-content: center; height: 34px; border-radius: 999px; }
-    .lp .ci { width: 34px; background: var(--bg); color: var(--t3); }
-    .lp .ci:hover { color: var(--t1); }
-    .lp .ci svg { display: block; width: 15px; height: 15px; }
-    .lp .pl { padding: 0 16px; font: 500 12px var(--mono); background: var(--bg); color: var(--t1); }
-    .lp .pl:hover { background: var(--bg3); }
-    .lp .ci + .pl { margin-left: 8px; }
-    .lp .pk, .lp .pk:hover { background: var(--t1); color: #fff; }
-    .lp .pk:hover { background: #3A3A3A; }
-    .lp .cvt { position: relative; }
-    .log { background: var(--bg); border-radius: 12px; padding: 14px 16px 10px; }
-    .log .lh { display: flex; justify-content: space-between; align-items: baseline; font: 500 12px var(--mono); color: var(--t1); margin-bottom: 6px; }
-    .log .lh i { font-style: normal; color: var(--ac); }
-    .log .lh b { font-weight: inherit; }
-    .log .lh a { font-family: var(--sans); color: var(--ac); }
-    .log .lh a:hover { color: var(--t1); }
-    .log .lr { display: grid; grid-template-columns: 62px 1fr auto; gap: 10px; align-items: baseline; padding: 6px 0; font-size: 12.5px; line-height: 1.5; }
-    .log .lt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .log .ls, .log .lr .dt { font: 11px/1.5 var(--mono); letter-spacing: 0; color: var(--t4); }
-    /* 사이트마다 둘씩. 둘째 줄은 이름을 빼고 옅게 붙인다 */
-    .log .lr:has(+ .l2) { padding-bottom: 1px; }
-    .log .l2 { padding-top: 1px; }
-    .log .l2 .lt { font-size: 12px; color: var(--t4); }
-    .log a.lr:hover .lt { text-decoration: underline; text-underline-offset: 3px; }
-
-    /* 절마다 흰 판 하나. 첫 줄과 끝 줄은 제 여백을 빼고 판의 여백만 남긴다 */
-    .pn { background: #fff; border-radius: 22px; padding: 26px 28px; margin-top: 14px; }
-    .pn > :last-child { padding-bottom: 0; }
-    .sec { display: flex; justify-content: space-between; align-items: center; margin: 0 0 22px; }
-    .sec + .mini, .sec + .tl-gr { padding-top: 0; }
-    .sec + .mini { margin-top: -5px; }
-    .sec + .row { margin-top: -2px; }
-    /* 절 제목은 기호를 강조색, 명령을 옅게, 이름을 굵게 */
-    .sec h2 { font: 400 13px/28px var(--mono); height: 28px; color: var(--t4); }
-    .sec h2 i { font-style: normal; color: var(--ac); }
-    .sec h2 b { font-weight: 600; color: var(--t1); }
-    .sec a, .now { color: var(--ac); }
-    .sec a { font: 400 12px var(--mono); }
-    .sec a:hover { color: var(--t1); }
-
-    .dt { font: 400 12px/24px var(--mono); color: var(--t4); letter-spacing: .04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .lg { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -2px; margin-right: 5px; object-fit: contain; }
-    /* 경력은 로고로 잇는 시간줄. 오른쪽 끝 윗줄에 개월, 아랫줄에 연도. 지금 회사는 로고 대신 파란 점 */
-    .row { display: flex; gap: 16px; align-items: baseline; }
-    .rl { flex: none; width: 32px; align-self: stretch; margin-top: -4px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .nd { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; }
-    .nd img { width: 18px; height: 18px; object-fit: contain; border-radius: 4px; display: block; }
-    .nd.cu { background: #DFE8FF; }
-    .nd.cu i { width: 9px; height: 9px; border-radius: 50%; background: var(--ac); }
-    .row:not(:last-child) .rl::after { content: ""; flex: 1; width: 2px; border-radius: 2px; background: var(--bg2); margin-bottom: 8px; }
-    .mn { flex: 1; min-width: 0; padding-bottom: 24px; }
-    .row:last-child .mn { padding-bottom: 0; }
-    .tp { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; height: 24px; }
-    .ti { font-size: 16px; line-height: 24px; min-width: 0; }
-    .ti b { font-weight: 650; }
-    .og { font-size: 14px; font-weight: 500; color: var(--t3); margin-left: 9px; }
-    .wh { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 8px; height: 24px; }
-    .wh .dt { font-size: 11.5px; line-height: 20px; letter-spacing: .02em; }
-    .du { font: 600 13px/20px var(--sans); color: var(--t1); white-space: nowrap; }
-    .ds { font-size: 14px; color: var(--t3); line-height: 1.67; margin-top: 4px; }
-
-
-    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .mini { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 10px 0; font-size: 14px; align-items: baseline; }
-    a.mini { padding: 5px 0; }
-    .mini.ed { grid-template-columns: 92px 1fr; }
-    .mini .dt { font-size: 12px; }
-    .mini small { display: block; color: var(--t4); font-size: 12px; }
-    a.mini:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
-
-    /* 도구는 갈래마다 한 줄, 이름 칩으로. 설명은 올리면 뜨고, 안 쓰는 것은 all 로 본다 */
-    .pn .tl-gr { grid-template-columns: 117px minmax(0, 1fr); gap: 20px; padding: 0; }
-    .pn .tl-gr + .tl-gr { margin-top: 12px; }
-    .pn .tl-gl span, .pn .tl-tg .ln { display: none; }
-    .pn .tl-gl { display: flex; align-items: center; min-height: 34px; }
-    .pn .tl-gl b { font-size: 13.5px; line-height: 17px; }
-    .pn .tl-tg { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pn .tl-tg > a { align-items: center; gap: 7px; height: 34px; padding: 0 12px 0 8px; border-radius: 9px; background: var(--bg); transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s; }
-    .pn .tl-tg > a:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(23, 23, 23, .05), 0 6px 16px rgba(23, 23, 23, .1); }
-    .pn .tl-tg b { font-size: 13px; font-weight: 500; line-height: 1; color: var(--t2); }
-    .pn .tl-tg .sx-ic { width: 22px; height: 22px; font-size: 12px; background: none; }
-
-    footer { display: flex; justify-content: flex-end; gap: 14px; align-items: baseline; margin-top: 56px; padding: 24px 0 48px; color: var(--t4); font-size: 12px; font-weight: 500; }
-    footer a:hover { color: var(--t1); }
-
-    .pal { position: fixed; inset: 0; background: rgba(10, 12, 16, .35); display: none; align-items: flex-start; justify-content: center; padding-top: 14vh; z-index: 9; }
-    .pal.on { display: flex; }
-    .pal > div { width: min(560px, 92vw); background: #fff; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .25); overflow: hidden; }
-    .pal input { width: 100%; border: 0; padding: 16px 18px; font: 15px "Pretendard", sans-serif; outline: 0; border-bottom: 1px solid #eee; }
-    .pal ul { list-style: none; padding: 6px; }
-    .pal li a { padding: 8px 12px; border-radius: 7px; font-size: 14px; display: flex; justify-content: space-between; }
-    .pal li.on a, .pal li a:hover { background: var(--bg2); }
-    .pal li span { color: var(--t4); font-size: 12px; }
-
-    /* 움직임. 동작은 scripts/home-motion.ts. 스크립트가 안 떠도 1.2초 뒤엔 보인다 */
-    .hm-hold .hero > div:first-child > *, .hm-hold .pn > * { animation: hm-hold 1.2s step-end; }
-    @keyframes hm-hold { from { opacity: 0; } }
-    .hm-hid { opacity: 0; }
-    .hm-up { animation: hm-up .52s cubic-bezier(.2, .8, .2, 1) both; }
-    @keyframes hm-up { from { opacity: 0; transform: translateY(14px); } }
-    .hm-cur::after { content: ""; display: inline-block; width: .5em; height: 1em; margin-left: 3px; vertical-align: -.14em; background: currentColor; }
-
-    @media (max-width: 760px) {
-      .w { padding: 0 10px; }
-      .nav { padding: 0 8px; }
-      .nl { gap: 14px; } .nr2 { gap: 10px; }
-      .logo { font-size: 12.5px; }
-      .nav nav { gap: 11px; font-size: 11.5px; }
-      .lang { font-size: 11.5px; }
-      .dt, .mini .dt { font-size: 11.5px; }
-      .nav nav .hide-m, .kb { display: none; }
-      /* 로그는 첫 화면에서 빼 맨 아래(footer 위)로 보낸다 */
-      .w { display: flex; flex-direction: column; }
-      .hero { display: contents; }
-      .hero > div:first-child { margin-top: 4px; }
-      .hero > div:first-child, .log, .pn { background: #fff; border-radius: 18px; }
-      .hero > div:first-child { padding: 20px 12px; }
-      .pn { padding: 18px 12px; margin-top: 10px; }
-      .hero h1 { font-size: 26px; margin-top: 0; }
-      .role { font-size: 13px; margin: 4px 0 12px; }
-      .intro { line-height: 1.7; max-width: none; }
-      .lp { margin-top: 16px; }
-      .lp a { height: 30px; }
-      .lp .ci { width: 30px; }
-      .lp .pl { font-size: 11.5px; }
-      .lp .cvt { top: -1px; }
-      .log { order: 1; padding: 18px 12px; margin-top: 10px; }
-      .log .lh { align-items: center; margin-bottom: 16px; }
-      .log .lh span { color: var(--t4); }
-      .log .lh b { font-weight: 600; color: var(--t1); }
-      .log .lh a { font: 400 12px var(--mono); }
-      .log .lh + .lr { padding-top: 0; margin-top: -4px; }
-      .log .lr:has(+ .l2) { padding-bottom: 6px; }
-      .log .l2 { display: none; }
-      footer { order: 2; margin-top: 20px; font-size: 11.5px; }
-      .sec { margin-bottom: 16px; }
-      /* 폰은 갈래마다 셋까지 */
-      .sec:has(+ .tl-gr) { margin-bottom: 12px; }
-      .pn .tl-gr { grid-template-columns: 64px minmax(0, 1fr); gap: 8px; }
-      .pn .tl-gr + .tl-gr { margin-top: 10px; }
-      .pn .tl-tg > a:nth-child(n + 4) { display: none; }
-      .pn .tl-gl { min-height: 30px; }
-      .pn .tl-gl b { font-size: 12px; line-height: 15px; }
-      .pn .tl-tg { gap: 5px; }
-      .pn .tl-tg > a { gap: 5px; height: 30px; padding: 0 9px 0 6px; border-radius: 8px; }
-      .pn .tl-tg b { font-size: 12.5px; }
-      .pn .tl-tg .sx-ic { width: 20px; height: 20px; font-size: 11px; }
-      .sec + .mini.ed { margin-top: -2px; }
-      .sec h2, .log .lh span { font: 400 12.5px/26px var(--mono); height: 26px; }
-      .row { gap: 12px; }
-      .mn { padding-bottom: 20px; }
-      .tp, .wh { height: auto; }
-      .tp { gap: 12px; }
-      .wh { gap: 3px; }
-      .wh .dt { font-size: 11px; }
-      .du { font-size: 12.5px; }
-      .ti { font-size: 15px; line-height: 22px; }
-      .ti b { display: block; }
-      .og { font-size: 13px; line-height: 20px; margin-left: 0; }
-      .ds { font-size: 13px; line-height: 1.62; }
-      .two { grid-template-columns: 1fr; gap: 0; }
-      .mini { grid-template-columns: 72px 1fr; padding: 6px 0; font-size: 13px; }
-      a.mini { padding: 4px 0; }
-      .mini.ed { grid-template-columns: 89px 1fr; }
-      .mini small { font-size: 11.5px; }
-    }
-  </style>
-  <ToolMotion />
-  <script is:inline>
-    // 뒤로 왔거나 도구 글에서 오면 카드가 이어져야 하니 움직임을 켜지 않는다
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward'
-      && !document.referrer.startsWith(location.origin + '/tools/')) document.documentElement.classList.add('hm-hold');
-  </script>
-  <script>import '../scripts/home-motion.ts';</script>
-</head>
-<body>
-  <div class="w">
-    <header class="nav">
-      <div class="nl">
-        <a class="logo" href={en ? '/en/' : '/'}>~/sungd.uk</a>
-        <nav>
-          <a href="/tools/">tools</a>
-          <a href="/notes/">notes</a>
-          <a class="hide-m" href="https://writing.sungd.uk" target="_blank" rel="noopener noreferrer">writing</a>
-        </nav>
-      </div>
-      <div class="nr2">
-        <button class="kb" id="kb" type="button" aria-label={en ? 'Search' : '찾기'}>⌘K</button>
-        <a class="lang" href={en ? '/' : '/en/'} lang={en ? 'ko' : 'en'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>{en ? 'KO' : 'EN'}</a>
-      </div>
-    </header>
+<Front lang={lang} paths={{ ko: '/', en: '/en/' }} title="sungd.uk"
+  description={en ? 'Sungduk Cho — AI Engineer at OncoVisio. Experience, tools I built, and notes.' : '조성덕 — AI Engineer @ OncoVisio. 경력과 만든 도구, 노트.'}
+  ogTitle={en ? 'Sungduk Cho — AI Engineer' : '조성덕 — AI Engineer'} ogDescription={t.intro}>
+  <Fragment slot="head">
+    <ToolMotion />
+    <script is:inline>
+      // 뒤로 왔거나 도구 글에서 오면 카드가 이어져야 하니 움직임을 켜지 않는다
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward'
+        && !document.referrer.startsWith(location.origin + '/tools/')) document.documentElement.classList.add('hm-hold');
+    </script>
+    <script>import '../scripts/home-motion.ts';</script>
+  </Fragment>
     <section class="hero">
       <div>
         <h1>{t.name}</h1>
@@ -362,36 +95,4 @@ const pal = {
     </div>
 
     <HomeShelf lang={lang} />
-
-    <footer>
-      <a href={t.activityHref}>{t.activity}</a>
-      <a href={en ? '/' : '/en/'} lang={en ? 'ko' : 'en'}>{en ? 'KO' : 'EN'}</a>
-      <span>sungd.uk</span>
-    </footer>
-  </div>
-
-  <div class="pal" id="pal"><div><input placeholder={en ? 'Find tools, notes, pages' : '도구, 노트, 페이지 찾기'} aria-label={en ? 'Search' : '찾기'} /><ul></ul></div></div>
-
-  <script is:inline define:vars={{ T: pal }}>
-    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    // ⌘K 찾기
-    const P = document.getElementById('pal'), pin = P.querySelector('input'), ul = P.querySelector('ul');
-    const items = T.tools.map((x) => [x.n, T.en ? 'Tool' : '도구', x.u]).concat(T.notes.map((x) => [x.n, T.en ? 'Note' : '노트', x.u]), T.pages.map((x) => [x[0], T.en ? 'Page' : '페이지', x[1]]));
-    let found = [];
-    const draw = () => {
-      const q = pin.value.trim().toLowerCase();
-      found = items.filter((x) => x[0].toLowerCase().includes(q)).slice(0, 8);
-      ul.innerHTML = found.map((x, k) => `<li class="${k ? '' : 'on'}"><a href="${x[2]}">${esc(x[0])}<span>${x[1]}</span></a></li>`).join('');
-    };
-    const open = () => { P.classList.add('on'); pin.value = ''; draw(); pin.focus(); };
-    document.getElementById('kb').onclick = open;
-    addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }
-      if (e.key === 'Escape') P.classList.remove('on');
-    });
-    pin.oninput = draw;
-    pin.onkeydown = (e) => { if (e.key === 'Enter' && found[0]) location.href = found[0][2]; };
-    P.onclick = (e) => { if (e.target === P) P.classList.remove('on'); };
-  </script>
-</body>
-</html>
+</Front>

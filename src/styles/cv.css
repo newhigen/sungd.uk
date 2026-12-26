@@ -1,0 +1,157 @@
+/* 이력서(/cv/). 홈의 모양(home.css) 위에 이력서에만 있는 것을 더한다. 맨 아래 print 가 PDF 의 모양이다 */
+.cv {
+  .he h1 { font-size: 32px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+  .role { margin: 8px 0 18px; }
+  .intro { max-width: none; }
+  .lp { flex-wrap: wrap; }
+  .lp button { display: flex; align-items: center; justify-content: center; height: 34px; border: 0; border-radius: 999px; cursor: pointer; }
+  .lp .ml { letter-spacing: -.01em; }
+  .ct, .pr, .sec h2 em { display: none; }
+  .he { margin-top: 8px; }
+
+  .dt { font: 400 11.5px/20px var(--mono); letter-spacing: .02em; }
+  .j { display: flex; gap: 16px; align-items: baseline; }
+  .j:not(:last-child) .rl::after { content: ""; flex: 1; width: 2px; border-radius: 2px; background: var(--bg2); margin-bottom: 8px; }
+  .mn { padding-bottom: 28px; }
+  .j:last-child .mn { padding-bottom: 0; }
+  .tp { height: auto; }
+  .wh { flex-direction: row; gap: 10px; align-items: baseline; height: auto; }
+  .gr { margin-top: 14px; }
+  .tp + .gr { margin-top: 8px; }
+  .gh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; line-height: 22px; }
+  .gh b { font-weight: 600; }
+  .gh em { font-style: normal; font-size: 13px; color: var(--t4); margin-left: 8px; }
+  .gh .dt { font-size: 11px; }
+  .dl { font-size: 14px; line-height: 1.67; color: var(--t3); }
+  ul { list-style: none; margin-top: 3px; }
+  li { position: relative; padding-left: 14px; margin-top: 2px; font-size: 14px; line-height: 1.67; color: var(--t2); }
+  li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 4px; height: 4px; border-radius: 50%; background: #A9B2C0; }
+  .cite { font: 500 10px/1 var(--mono); color: var(--ac); margin-left: 4px; vertical-align: .35em; }
+
+  .sk { display: grid; grid-template-columns: 137px minmax(0, 1fr); gap: 16px; align-items: baseline; font-size: 14px; line-height: 24px; }
+  .sk + .sk { margin-top: 8px; }
+  .sk b { font-size: 13.5px; font-weight: 600; }
+  .ch { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ch i { font: 500 13px/28px var(--sans); padding: 0 10px; border-radius: 8px; background: var(--bg); color: var(--t2); }
+
+  .ed { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: baseline; font-size: 14px; }
+  .ed + .ed { margin-top: 12px; }
+  .et b { font-weight: 500; }
+  .et small { display: block; font-size: 12px; color: var(--t4); }
+  .aw { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 14px; line-height: 22px; }
+  .aw + .aw { margin-top: 9px; }
+  .aw b { font-weight: 600; }
+  .aw em { font-style: normal; font-size: 13px; color: var(--t4); margin-left: 8px; }
+
+  .pg { font-size: 12.5px; font-weight: 600; color: var(--t4); margin: 18px 0 6px; }
+  .sec + .pg { margin-top: 0; }
+  .pb { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; font-size: 14px; line-height: 21px; scroll-margin-top: 24px; }
+  .pb + .pb { margin-top: 10px; }
+  .cd { font: 500 11.5px/20px var(--mono); color: var(--ac); }
+  .pt { font-weight: 500; }
+  .pt a:hover, .aw a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .au { font-size: 12.5px; line-height: 19px; color: var(--t4); margin-top: 1px; }
+  .au .me { font-weight: 600; color: var(--t1); }
+  .fn { font-size: 12px; color: var(--t4); margin-top: 12px; }
+}
+
+@media screen and (max-width: 760px) {
+  .cv {
+    .he { margin-top: 10px; padding: 20px 12px; }
+    .he h1 { font-size: 26px; }
+    .role { margin: 4px 0 12px; }
+    .intro { font-size: 13px; line-height: 1.65; }
+    .lp { gap: 5px; margin-top: 13px; }
+    .lp button { height: 30px; }
+    .lp .ml { font-size: 11.5px; padding: 0 12px; margin-left: 2px; }
+    .lp .pk { padding: 0 13px; }
+    .pn:not(.he) { padding: 16px 12px; }
+    .sec { margin-bottom: 12px; }
+    .dt { font-size: 11px; }
+    .j { gap: 12px; }
+    .mn { padding-bottom: 16px; }
+    .wh { flex-direction: column; gap: 3px; align-items: flex-end; }
+    .gr { margin-top: 9px; }
+    .tp + .gr { margin-top: 5px; }
+    .gh { font-size: 12.5px; line-height: 18px; }
+    .gh em { display: block; margin-left: 0; font-size: 11.5px; line-height: 16px; }
+    .gh .dt { font-size: 10.5px; letter-spacing: 0; }
+    li, .dl { font-size: 12.5px; line-height: 1.5; }
+    li { margin-top: 1px; padding-left: 12px; }
+    .sk { grid-template-columns: 112px minmax(0, 1fr); gap: 8px; line-height: 20px; }
+    .sk + .sk { margin-top: 6px; }
+    .sk b { font-size: 12.5px; }
+    .ch { gap: 4px; }
+    .ch i { font-size: 11.5px; line-height: 23px; padding: 0 7px; border-radius: 7px; }
+    .ed { font-size: 12.5px; }
+    .ed + .ed { margin-top: 7px; }
+    .et small { font-size: 11.5px; }
+    .aw { font-size: 12.5px; line-height: 18px; }
+    .aw + .aw { margin-top: 6px; }
+    .aw em { display: block; margin-left: 0; font-size: 11.5px; line-height: 16px; }
+    .pg { margin: 12px 0 4px; font-size: 12px; }
+    .pb { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; font-size: 12.5px; line-height: 17px; }
+    .pb + .pb { margin-top: 7px; }
+    .au { font-size: 11.5px; line-height: 16px; }
+    .fn { font-size: 11.5px; margin-top: 8px; }
+  }
+}
+
+/* 인쇄와 PDF — A4 두 쪽, 한 단. 판과 시간줄을 걷고 명령 대신 절 이름을 쓴다.
+   A4 의 글 폭이 658px 이라 home.css 의 폰 규칙도 걸린다. 그래서 바뀌는 값을 여기서 모두 다시 적는다 */
+@media print {
+  @page { size: A4 portrait; margin: 15mm 18mm; }
+  body:has(.cv) { background: #fff; }
+  .w:has(.cv) { display: block; max-width: none; padding: 0; }
+  body:has(.cv) :is(.nav, footer, .pal) { display: none; }
+  .cv {
+    .pn, .he { padding: 0; margin: 18px 0 0; border-radius: 0; background: none; }
+    .he { margin-top: 0; }
+    .lp, .rl, .lng, .sec h2 span, .lg { display: none; }
+    .pr, .sec h2 em { display: block; }
+    .ct { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 12px; max-width: 300px; margin-left: auto; font-size: 12.5px; color: var(--t2); }
+    .ct > * { display: inline-flex; align-items: center; gap: 5px; }
+    .ct svg { display: block; width: 12px; height: 12px; color: var(--t3); }
+    .ph { display: flex; align-items: last baseline; gap: 12px; }
+    .he h1 { font-size: 28px; line-height: 1.1; white-space: nowrap; }
+    .role { flex: none; margin: 0; font-size: 14px; }
+    .intro { font-size: 13px; line-height: 20px; }
+    h2.pr, .sec h2 { height: auto; margin: 0 0 4px; font: 700 15px/24px var(--sans); color: var(--ac); }
+    h2.pr { margin-top: 18px; }
+    .sec { display: block; margin: 0; }
+    .sec h2 em { font-style: normal; }
+
+    .dt { font-size: 11.5px; }
+    .gh .dt { font-size: 11px; }
+    .j { display: block; }
+    .mn { padding-bottom: 12px; }
+    .tp { gap: 16px; }
+    .ti { font-size: 14.5px; line-height: 22px; }
+    .ti b { display: inline; }
+    .og { font-size: 13.5px; margin-left: 9px; }
+    .wh .dt { font-size: 11.5px; }
+    .du { font-size: 12px; }
+    .gr { margin-top: 8px; }
+    .tp + .gr { margin-top: 4px; }
+    li, .dl, .gh, .sk, .ed, .aw, .pb { font-size: 13px; line-height: 20px; }
+    li { margin-top: 1px; }
+    .sk { grid-template-columns: 124px 1fr; }
+    .sk + .sk { margin-top: 1px; }
+    .sk b { font-size: 13px; }
+    .ch { display: block; }
+    .ch i { font: inherit; padding: 0; background: none; }
+    .ch i + i::before { content: ", "; }
+    .two { display: block; }
+    .ed { display: flex; flex-direction: row-reverse; justify-content: space-between; }
+    .ed + .ed { margin-top: 2px; }
+    .et b { font-weight: 600; }
+    .et small { display: inline; font-size: 13px; color: var(--t2); margin-left: 8px; }
+    .aw + .aw { margin-top: 3px; }
+    .pg { margin: 12px 0 3px; font-size: 12px; }
+    .pb + .pb { margin-top: 5px; }
+    .au { font-size: 12px; line-height: 18px; }
+    .fn { margin-top: 6px; }
+    .p2 { break-before: page; margin-top: 0; }
+    .gr, .aw, .pb { break-inside: avoid; }
+  }
+}

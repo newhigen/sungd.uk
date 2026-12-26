@@ -1,0 +1,124 @@
+---
+// 홈(/)과 이력서(/cv/)가 같이 쓰는 틀. 위 메뉴, ⌘K 찾기, 아래 줄, 글꼴과 색. 한국어와 영문이 같이 쓴다.
+import { getCollection } from 'astro:content';
+import { HOME_TOOLS } from '../data/home';
+import '../styles/home.css';
+
+interface Props {
+  lang: string;
+  paths: { ko: string; en: string };   // 이 화면의 한국어와 영문 주소
+  title: string;
+  description: string;
+  ogTitle: string;
+  ogDescription: string;
+  ogType?: string;
+  ga?: string;                         // 이력서는 전부터 따로 재던 GA 속성을 이어 쓴다
+}
+const { lang, paths, title, description, ogTitle, ogDescription, ogType = 'website', ga = 'G-NM2EX11WS1' } = Astro.props;
+const en = lang === 'en';
+const url = (p: string) => new URL(p, Astro.site).href;
+const alt = en ? paths.ko : paths.en;
+const activity = en ? ['Activity', '/activity/en/'] : ['활동', '/activity/'];
+
+// ⌘K 찾기가 쓰는 자료
+const names = Object.fromEntries((await getCollection('tools')).map((x) => [x.id, x.data.name]));
+const notes = (await getCollection('notes')).sort((a, b) => +b.data.pubDate - +a.data.pubDate);
+const pal = {
+  tools: HOME_TOOLS.map((x) => ({ n: (en && x.name) || names[x.slug], u: `/tools/${x.slug}/` })),
+  notes: notes.map((n) => ({ n: n.data.title, u: `/notes/${n.id}/` })),
+  pages: [en ? ['CV', '/cv/en/'] : ['이력서', '/cv/'], en ? ['About', '/en/about/'] : ['소개', '/about/'], activity],
+  en,
+};
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-site-verification" content="VLi2Q2MCHzrYvm80ry_lSLF1AueEC0iJDzkSxVWIqY8" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+  <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content="sungd.uk" />
+  <meta property="og:title" content={ogTitle} />
+  <meta property="og:description" content={ogDescription} />
+  <meta property="og:url" content={url(en ? paths.en : paths.ko)} />
+  <link rel="alternate" hreflang="ko" href={url(paths.ko)} />
+  <link rel="alternate" hreflang="en" href={url(paths.en)} />
+  <link rel="icon" type="image/png" href="/favicon-dark.png?v=5" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" href="/favicon-light.png?v=5" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" href="/favicon.png?v=5" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}></script>
+  <script is:inline define:vars={{ ga }}>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    (function(){
+      try {
+        var m = new URLSearchParams(location.search).get('me');
+        if (m === '1') document.cookie = 'sd_owner=1; domain=.sungd.uk; path=/; max-age=63072000; samesite=lax; secure';
+        if (m === '0') document.cookie = 'sd_owner=; domain=.sungd.uk; path=/; max-age=0; samesite=lax; secure';
+      } catch (e) {}
+      window.__sdOwner = /(?:^|;\s*)sd_owner=1(?:;|$)/.test(document.cookie);
+    })();
+    gtag('set', 'user_properties', { visitor_type: window.__sdOwner ? 'owner' : 'visitor' });
+    gtag('config', ga);
+    gtag('config', 'GT-KT4BFVVJ');
+  </script>
+  <slot name="head" />
+</head>
+<body>
+  <div class="w">
+    <header class="nav">
+      <div class="nl">
+        <a class="logo" href={en ? '/en/' : '/'}>~/sungd.uk</a>
+        <nav>
+          <a href="/tools/">tools</a>
+          <a href="/notes/">notes</a>
+          <a class="hide-m" href="https://writing.sungd.uk" target="_blank" rel="noopener noreferrer">writing</a>
+        </nav>
+      </div>
+      <div class="nr2">
+        <button class="kb" id="kb" type="button" aria-label={en ? 'Search' : '찾기'}>⌘K</button>
+        <a class="lang" href={alt} lang={en ? 'ko' : 'en'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>{en ? 'KO' : 'EN'}</a>
+      </div>
+    </header>
+    <slot />
+    <footer>
+      <a href={activity[1]}>{activity[0]}</a>
+      <a href={alt} lang={en ? 'ko' : 'en'}>{en ? 'KO' : 'EN'}</a>
+      <span>sungd.uk</span>
+    </footer>
+  </div>
+
+  <div class="pal" id="pal"><div><input placeholder={en ? 'Find tools, notes, pages' : '도구, 노트, 페이지 찾기'} aria-label={en ? 'Search' : '찾기'} /><ul></ul></div></div>
+
+  <script is:inline define:vars={{ T: pal }}>
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    // ⌘K 찾기
+    const P = document.getElementById('pal'), pin = P.querySelector('input'), ul = P.querySelector('ul');
+    const items = T.tools.map((x) => [x.n, T.en ? 'Tool' : '도구', x.u]).concat(T.notes.map((x) => [x.n, T.en ? 'Note' : '노트', x.u]), T.pages.map((x) => [x[0], T.en ? 'Page' : '페이지', x[1]]));
+    let found = [];
+    const draw = () => {
+      const q = pin.value.trim().toLowerCase();
+      found = items.filter((x) => x[0].toLowerCase().includes(q)).slice(0, 8);
+      ul.innerHTML = found.map((x, k) => `<li class="${k ? '' : 'on'}"><a href="${x[2]}">${esc(x[0])}<span>${x[1]}</span></a></li>`).join('');
+    };
+    const open = () => { P.classList.add('on'); pin.value = ''; draw(); pin.focus(); };
+    document.getElementById('kb').onclick = open;
+    addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }
+      if (e.key === 'Escape') P.classList.remove('on');
+    });
+    pin.oninput = draw;
+    pin.onkeydown = (e) => { if (e.key === 'Enter' && found[0]) location.href = found[0][2]; };
+    P.onclick = (e) => { if (e.target === P) P.classList.remove('on'); };
+  </script>
+</body>
+</html>
