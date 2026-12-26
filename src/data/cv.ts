@@ -43,7 +43,7 @@ export const JOBS = [
     ],
   },
   {
-    role: 'Graduate Researcher', org: { ko: 'HVCL 연구실 @ 고려대', en: 'HVCL @ Korea Univ.' }, logo: 'korea', from: '2019-06', to: '2022-02', duration: { ko: '2년 9개월', en: '2 yrs 9 mos' },
+    role: 'Graduate Researcher', org: { ko: '고성능비주얼컴퓨팅 연구실', en: 'High-performance Visual Computing Lab' }, logo: 'korea', from: '2019-06', to: '2022-02', duration: { ko: '2년 9개월', en: '2 yrs 9 mos' },
     groups: [
       {
         name: { ko: 'Interactive Segmentation 연구', en: 'Interactive Segmentation Research' }, sub: null, date: null,
