@@ -1,5 +1,5 @@
 ---
-// 홈 맨 아래 판. PC 는 달마다 커밋 잔디 위에 읽은 책을 꽂고, 폰은 달마다 읽은 권수를 칸으로 보인다.
+// 홈 맨 아래 판. PC 는 달마다 커밋 잔디 위에 읽은 책을 꽂고, 폰은 잔디만 한 줄로 두고 그 아래에 달마다 읽은 권수를 칸으로 보인다.
 import { shelf } from '../data/shelf';
 const en = Astro.props.lang === 'en';
 const data = await shelf();
@@ -39,27 +39,30 @@ const last = data ? Math.max(...data.books.map((b) => b.y)) : 0;
 )}
 
 <style is:global>
+  /* 커밋은 깃헙 잔디의 초록, 책 권수는 파랑 */
   .hs { --k0: #EDF0F5; }
-  .hs .k0 { background: var(--k0); } .hs .k1 { background: #C7D7FF; } .hs .k2 { background: #8FB0FF; } .hs .k3 { background: #5583F5; } .hs .k4 { background: #2860EA; }
+  .hs .k0 { background: var(--k0); } .hs .k1 { background: #ACEEBB; } .hs .k2 { background: #4AC26B; } .hs .k3 { background: #2DA44E; } .hs .k4 { background: #116329; }
   .hs-m, .hs-y { font: 400 11px/16px var(--mono); color: var(--t4); text-align: center; }
-  /* 칸 크기는 판 폭에서 달 사이(9px × 11)와 칸 사이(2px)를 뺀 나머지를 나눈 값. 달마다 주 수가 달라도 칸이 같다 */
-  .hs-pc { display: flex; gap: 9px; container-type: inline-size; }
-  .hs-mo { --ce: calc((100cqw - 99px - (var(--tc) - 12) * 2px) / var(--tc)); flex: none; width: calc(var(--n) * var(--ce) + (var(--n) - 1) * 2px); transition: opacity .16s; }
+  /* 칸 크기는 판 폭에서 달 사이(--mg × 11)와 칸 사이(--g)를 뺀 나머지를 나눈 값. 달마다 주 수가 달라도 칸이 같다 */
+  .hs-pc { --mg: 9px; --g: 2px; display: flex; gap: var(--mg); container-type: inline-size; }
+  .hs-mo { --ce: calc((100cqw - 11 * var(--mg) - (var(--tc) - 12) * var(--g)) / var(--tc)); flex: none; width: calc(var(--n) * var(--ce) + (var(--n) - 1) * var(--g)); transition: opacity .16s; }
   .hs-c { display: flex; align-items: flex-end; justify-content: center; gap: 1px; height: 36px; margin-bottom: 3px; }
   .hs-c i { flex: 1 1 0; max-width: 7px; border-radius: 1.5px; box-shadow: inset 0 0 0 .5px rgba(23, 23, 23, .16); }
-  .hs-g { display: grid; grid: repeat(7, auto) / auto-flow minmax(0, 1fr); gap: 2px; }
+  .hs-g { display: grid; grid: repeat(7, auto) / auto-flow minmax(0, 1fr); gap: var(--g); }
   .hs-g i { aspect-ratio: 1; border-radius: 2px; }
   .hs-pc i { position: relative; }
   .hs-pc .hs-m { display: block; margin-top: 5px; }
   .hs-ph { display: none; }
 
   /* 달에 올리면 그 달만 또렷하게, 칸과 책에는 날짜와 제목 */
-  .hs-pc:has(.hs-mo:hover) .hs-mo:not(:hover) { opacity: .22; }
-  .hs-mo:hover { position: relative; z-index: 2; }
-  .hs-mo:hover .hs-m { color: var(--t1); font-weight: 600; }
-  .hs-pc i:hover::after { content: attr(data-t); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); z-index: 3; padding: 3px 8px; border-radius: 6px; background: var(--t1); color: #fff; font: 12px/1.4 var(--sans); white-space: nowrap; }
-  .hs-mo:nth-child(-n + 2) i:hover::after { left: 0; transform: none; }
-  .hs-mo:nth-last-child(-n + 2) i:hover::after { left: auto; right: 0; transform: none; }
+  @media (hover: hover) {
+    .hs-pc:has(.hs-mo:hover) .hs-mo:not(:hover) { opacity: .22; }
+    .hs-mo:hover { position: relative; z-index: 2; }
+    .hs-mo:hover .hs-m { color: var(--t1); font-weight: 600; }
+    .hs-pc i:hover::after { content: attr(data-t); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); z-index: 3; padding: 3px 8px; border-radius: 6px; background: var(--t1); color: #fff; font: 12px/1.4 var(--sans); white-space: nowrap; }
+    .hs-mo:nth-child(-n + 2) i:hover::after { left: 0; transform: none; }
+    .hs-mo:nth-last-child(-n + 2) i:hover::after { left: auto; right: 0; transform: none; }
+  }
 
   /* 한 주씩 켜진다. 빈 칸이 먼저 보이고(hs-wait) 색이 들어오며 그달 책이 꽂힌다(hs-go). --x, --y, --j 는 home-motion.ts */
   .hs-wait .hs-g i, .hs-wait .hs-n.hs-n { background: var(--k0); }
@@ -72,8 +75,11 @@ const last = data ? Math.max(...data.books.map((b) => b.y)) : 0;
   @keyframes hs-fade { from { opacity: 0; } }
 
   @media (max-width: 760px) {
-    .hs-pc, .hs-p { display: none; }
-    .hs-ph { display: grid; grid-template-columns: 29px repeat(12, minmax(0, 1fr)) 17px; gap: 6px 3px; align-items: center; }
+    .hs-c { display: none; }
+    .hs-pc { --mg: 3.5px; --g: 1px; }
+    .hs-g i { border-radius: 1.2px; }
+    .hs-pc .hs-m { margin-top: 3px; font-size: 10px; }
+    .hs-ph { display: grid; margin-top: 16px; grid-template-columns: 29px repeat(12, minmax(0, 1fr)) 17px; gap: 6px 3px; align-items: center; }
     .hs-n { height: 28px; border-radius: 5px; background: var(--k0); font: 500 11px/28px var(--mono); text-align: center; color: var(--t2); }
     .hs-n u { text-decoration: none; }
     .hs-n.n1 { background: #DCE6FF; } .hs-n.n2 { background: #B5CAFF; } .hs-n.n3 { background: #86A8FF; color: #171717; } .hs-n.n4 { background: #2860EA; color: #fff; }
