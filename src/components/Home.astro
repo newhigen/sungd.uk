@@ -222,8 +222,17 @@ const pal = {
       .log .lh + .lr { padding-top: 0; margin-top: -4px; }
       footer { order: 2; margin-top: 20px; font-size: 11.5px; }
       .sec { margin-bottom: 16px; }
-      .tl-tg > a { padding: 9px 7px; gap: 7px; }
-      .sec + .tl-gr { margin-top: -9px; }
+      /* 폰의 도구는 갈래마다 한 줄, 이름 칩으로 셋까지. 나머지는 all 로 본다 */
+      .sec:has(+ .tl-gr) { margin-bottom: 12px; }
+      .pn .tl-gr { grid-template-columns: 64px minmax(0, 1fr); gap: 8px; padding: 0; }
+      .pn .tl-gr + .tl-gr { margin-top: 10px; }
+      .pn .tl-gr:not(:has(.tl-tg > a)), .pn .tl-gl span, .pn .tl-tg .ln, .pn .tl-rest, .pn .tl-tg > a:nth-child(n + 4) { display: none; }
+      .pn .tl-gl { display: flex; align-items: center; min-height: 30px; }
+      .pn .tl-gl b { font-size: 12px; line-height: 15px; }
+      .pn .tl-tg { display: flex; flex-wrap: wrap; gap: 5px; }
+      .pn .tl-tg > a { align-items: center; gap: 5px; height: 30px; padding: 0 9px 0 6px; border-radius: 8px; }
+      .pn .tl-tg b { font-size: 12.5px; font-weight: 500; line-height: 1; color: var(--t2); }
+      .pn .tl-tg .sx-ic { width: 20px; height: 20px; font-size: 11px; background: none; filter: none; }
       .sec + .mini.ed { margin-top: -2px; }
       .sec h2, .log .lh span { font: 400 12.5px/26px var(--mono); height: 26px; }
       .row { grid-template-columns: 1fr; gap: 2px; padding: 9px 0; }
