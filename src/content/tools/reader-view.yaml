@@ -1,0 +1,77 @@
+name: 읽기 모드
+nameEn: Reader View
+line: 웹 글에서 본문만 남겨 내가 고른 글꼴과 줄 길이로 읽는다
+short: 웹 글을 내 글꼴로
+kind: 크롬 확장
+since: '2026. 11'
+status: 완료
+group: reading
+icon: 👓
+problem:
+  t: 크롬 읽기 모드가 좁고 답답했다
+  s: 옆 패널에만 떠서 좁고 원하는 글꼴도 못 골랐다. 줄바꿈으로만 나눈 글은 한 덩어리로 보였다.
+did:
+  t: 본문만 화면 전체에 띄우는 확장을 만들었다
+  s: 줄이 바뀐 자리마다 문단을 나누고, 글꼴과 줄 길이와 간격을 직접 고르게 했다.
+result:
+  t: 단축키 한 번이면 내 모양으로 바뀐다
+  s: 고른 값은 저장돼서 다음 글도 같은 모양으로 열린다.
+screen:
+  src: /p/reader-view/now.webp
+  alt: 흰 바탕에 본문만 남은 글과 오른쪽에 글꼴, 바탕, 크기, 문단을 고르는 설정 창
+  shape: wide
+  caption: 예시로 쓴 글을 열고 설정 창을 펼친 화면이다.
+  pins:
+    - { y: 13, x: 77, t: 미리 맞춘 모양 넷, s: '기본, 책, 촘촘, 집중' }
+    - { y: 42.5, x: 77, t: 폭은 글자 수로 정한다, s: 한 줄에 몇 자가 들어갈지 고른다 }
+    - { y: 57.5, x: 77, t: 문단 나누는 방식, s: 사이를 띄우거나 첫 줄을 들여 쓴다 }
+    - { y: 85.7, x: 77, t: 읽는 문단만 진하게, s: 내리면 진한 문단이 따라 바뀐다 }
+more:
+  - { src: /p/reader-view/book.webp, label: 책 }
+  - { src: /p/reader-view/dense.webp, label: 촘촘 }
+  - { src: /p/reader-view/focus.webp, label: 집중 }
+span: 11월 7일 하루에 만들었다. 화면은 그때 코드에 예시 글을 넣어 다시 찍었다
+log:
+  - d: 11/7
+    t: 본문만 화면 전체에
+    minus: 크롬 읽기 모드는 옆 패널이라 좁았다
+    plus: 본문만 뽑아 화면 전체에 띄웠다
+    shots:
+      - { src: /p/reader-view/log/page.webp, label: 원래 페이지 }
+      - { src: /p/reader-view/log/first.webp, label: 첫 화면 }
+  - d: 11/7
+    t: 한 덩어리로 붙던 글
+    minus: 줄바꿈으로만 나눈 글은 문단이 붙어 보였다
+    plus: 줄이 바뀐 자리마다 문단으로 나눴다
+    shots:
+      - { src: /p/reader-view/log/lump.webp, label: 나누기 전 }
+      - { src: /p/reader-view/log/split.webp, label: 나눈 뒤 }
+  - d: 11/7
+    t: 글꼴을 확장 안에
+    minus: 바깥 글꼴을 막아 둔 사이트가 있다
+    plus: 글꼴 세 가지를 확장에 넣어 어디서든 나온다
+  - d: 11/7
+    t: 자꾸 닫히던 설정 창
+    minus: 하나 고를 때마다 설정 창이 닫혔다
+    plus: 창은 그대로 두고 값만 바꾸게 했다
+    shots:
+      - { src: /p/reader-view/log/first-panel.webp, label: 첫 설정 창 }
+  - d: 11/7
+    t: 폭을 글자 수로
+    minus: 색과 글꼴만 바꿔서는 읽기 편해지지 않았다
+    plus: 한 줄 글자 수를 정하면 폭이 따라오게 했다
+    lesson: 글꼴을 고르기 전에 한 줄 길이부터 맞춘다
+    shots:
+      - { src: /p/reader-view/log/presets.webp, label: 고르던 시안 }
+  - d: 11/7
+    t: 양쪽 맞춤의 빈틈
+    minus: 줄 끝을 맞추자 띄어쓰기가 크게 벌어졌다
+    plus: 책처럼 낱말 중간에서도 줄을 바꾼다
+    shots:
+      - { src: /p/reader-view/log/just-before.webp, label: 벌어진 띄어쓰기 }
+      - { src: /p/reader-view/log/just-after.webp, label: 고친 뒤 }
+  - d: 11/7
+    t: 직접 고른 기본값
+    plus: 21px 글자, 한 줄 60자, 줄 간격 1.75배로 정했다
+    shots:
+      - { src: /p/reader-view/log/now.webp, label: 지금 기본 화면 }
