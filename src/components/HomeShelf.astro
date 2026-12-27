@@ -32,7 +32,7 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
 ---
 {data && (
   <div class="pn">
-    <div class="sec"><h2><i>$</i> git log <b>--all</b></h2><span class="hs-l"><a class="hs-gh" href="https://github.com/newhigen" target="_blank" rel="noopener noreferrer" title={total ? `${num(total)} in the last year` : undefined}>{total ? <>code {total.toLocaleString('en')}<span class="hs-yr">/yr</span> →</> : 'GitHub →'}</a><a href="https://writing.sungd.uk/books/" target="_blank" rel="noopener noreferrer">books {data.total} →</a></span></div>
+    <div class="sec"><h2><i>$</i> git log <b>--all</b></h2><span class="hs-l"><a class="hs-gh" href="https://github.com/newhigen" target="_blank" rel="noopener noreferrer" title={total ? data.by?.map(([n, c]) => `${n} ${c.toLocaleString('en')}`).join(' + ') ?? `${num(total)} in the last year` : undefined}>{total ? <>code {total.toLocaleString('en')}<span class="hs-yr">/yr</span> →</> : 'GitHub →'}</a><a href="https://writing.sungd.uk/books/" target="_blank" rel="noopener noreferrer">books {data.total} →</a></span></div>
     <div class="hs" data-no={en ? 'None' : '없음'}>
       <div class="hs-w">
         <div class="hs-nm" aria-hidden="true">
