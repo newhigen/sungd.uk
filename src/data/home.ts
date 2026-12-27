@@ -27,6 +27,7 @@ export const EDUCATION = [
 // 홈에 세울 도구. 한국어 이름과 설명, 갈래, 상태는 src/content/tools/<슬러그>.yaml 에서 읽는다. 영어 이름도 거기 있다(nameEn). 여기는 순서와 영문 설명만
 // 폰은 갈래마다 앞의 셋만 보인다. 새 도구를 앞에 둔다
 export const HOME_TOOLS = [
+  { slug: 'attendance', line: 'Logs work hours from Wi-Fi and location, one bar for each day', short: 'Hours that log themselves' },
   { slug: 'memo-agent', line: 'Thoughts dropped in from phone or watch come back linked to old notes', short: 'Thoughts that return' },
   { slug: 'todo-app', line: 'Tasks and events on one daily timeline, with the phone ringing on its own', short: 'Today on a timeline' },
   { slug: 'visited-map', line: 'Paints places I have been and shows old photos when I pass by again', short: 'Places I went, again' },
