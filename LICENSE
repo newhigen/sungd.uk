@@ -26,3 +26,4 @@ SOFTWARE.
 
 - 이력서 본문 (`public/index.html`·`public/en/index.html`)
 - 프로젝트 소개 글 (`src/content/projects/`)
+- 카공 소개 (`public/kagong/`) — 코드, 그림, 문구 모두. 소리 파일은 CC0
