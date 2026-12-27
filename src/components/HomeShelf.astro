@@ -197,12 +197,14 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
   .hs-tap .on .hs-m { color: var(--t1); font-weight: 600; }
   .hs-tap .hs-pc :is(i, a, .hs-mo)::after { display: none; }
 
-  /* 한 주씩 켜진다. 빈 칸이 먼저 보이고(hs-wait) 색이 들어오며 그달 책이 꽂히고 도구가 놓인다(hs-go). --x, --y, --j 는 front-motion.ts */
-  .hs-wait .hs-g i { background: var(--k0); }
+  /* 한 주씩 켜진다. 빈 칸이 먼저 보이고(hs-wait) 색이 들어오며 그달 책이 꽂히고 도구가 놓인다(hs-go). 색은 주마다 묶은 겹(hs-wk)이다. --x, --x0, --w, --j 는 front-motion.ts */
+  :is(.hs-wait, .hs-go) .hs-g i { background: var(--k0); }
   .hs-wait :is(.hs-c i, .hs-a a) { opacity: 0; }
-  .hs-go .hs-g i { animation: hs-lit .5s both calc(var(--x) * 15ms + var(--y) * 12ms); }
+  .hs-go .hs-mo { position: relative; }
+  .hs-wk { position: absolute; left: calc(var(--w) * (var(--ce) + var(--g))); width: var(--ce); display: grid; grid-template-rows: repeat(7, var(--ce)); gap: var(--g); pointer-events: none; animation: hs-lit .5s both calc((var(--x0) + var(--w)) * 15ms + 36ms); }
+  .hs-wk i { border-radius: 2px; }
   .hs-go .hs-pc :is(.hs-c i, .hs-a a) { animation: hs-drop .46s cubic-bezier(.3, 1.35, .5, 1) both calc(var(--x) * 15ms + var(--j) * 38ms + 260ms); }
-  @keyframes hs-lit { from { background: var(--k0); } }
+  @keyframes hs-lit { from { opacity: 0; } }
   @keyframes hs-drop { from { opacity: 0; transform: translateY(-16px); } }
 
   @media (max-width: 760px) {
@@ -217,7 +219,7 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
     .hs-pc { --mg: 3px; --g: 1px; }
     .hs-c { gap: .5px; }
     .hs-c i { max-width: 4px; border-radius: 1px; }
-    .hs-g i { border-radius: 1.2px; }
+    :is(.hs-g, .hs-wk) i { border-radius: 1.2px; }
     .hs-pc .hs-m { margin-top: 3px; font-size: 10px; }
     .hs-pc .hs-a { grid-template-columns: repeat(2, 11px); gap: 1.5px; margin-top: 6px; }
     .hs-pc .hs-a .sx-ic { width: 11px; height: 11px; font-size: 9.5px; }
