@@ -67,7 +67,7 @@ if (root.classList.contains('hm-hold')) {
 
   // 소개, 이력서, 활동
   const kids = (g: Element) => [...g.children] as HTMLElement[];
-  const chips = all('.ab-tl, .ac-c, .sk .ch'), covers = all('.ab-cv'), jobs = all('.cv .j');
+  const chips = all('.ab-dy, .ac-c, .sk .ch'), covers = all('.ab-cv'), jobs = all('.cv .j');
   hide([...chips, ...covers].flatMap(kids).concat(jobs));
   seen(chips, (g) => show(kids(g), 22));
   seen(covers, (g) => show(kids(g), 38, 0, 'hm-drop'));
