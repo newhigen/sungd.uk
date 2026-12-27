@@ -4,6 +4,7 @@
 import Front from '../layouts/Front.astro';
 import { LINKS } from '../data/home';
 import { SUMMARY, JOBS, SKILLS, EDUCATION, AWARDS, PAPERS, LANGUAGES } from '../data/cv';
+import { CONFERENCES, EVENTS, COURSES } from '../data/activity';
 import '../styles/cv.css';
 
 const { lang = 'ko' } = Astro.props;
@@ -119,6 +120,11 @@ const icon = { mail: 'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2
         </>
       ))}
       <div class="fn">* Equal contribution</div>
+    </section>
+
+    <section class="pn ac">
+      <div class="sec"><h2><i>$</i> ls <b>activity/</b></h2><a href={en ? '/activity/en/' : '/activity/'}>all {CONFERENCES.reduce((n, c) => n + c.visits.length, 0) + EVENTS.length + COURSES.length} →</a></div>
+      <div class="ch">{CONFERENCES.map((c) => <i title={L(c.name)}>{c.short}</i>)}</div>
     </section>
 
     <section class="pn pr">
