@@ -10,11 +10,17 @@ const { lang = 'ko' } = Astro.props;
 const en = lang === 'en';
 const out = { target: '_blank', rel: 'noopener noreferrer' };
 const cv = en ? '/cv/en/' : '/cv/';
-// 칩에 쓰는 짧은 이름. 아이콘은 도구 글에서 읽는다
-const TOOLS = [
-  ['now-web', 'Now', 'Now'], ['claude-watch', '워치', 'Watch'], ['switchboard', '교환대', 'Switchboard'], ['session-tabs', '대화창', 'Chat'],
-  ['galaxy-voice-bridge', '음성', 'Voice'], ['kagong', '카공', 'Kagong'], ['pillbox', '건강', 'Health'], ['wallcal', '한달', 'Wallcal'],
-  ['pack-up', '준비물', 'Pack Up'], ['sleep-now', '수면', 'Sleep'], ['coupons', '쿠폰함', 'Coupons'], ['whooing-tools', '가계부', 'Ledger'],
+// 지금도 쓰는 도구를 쓰는 때마다 한 줄로. [슬러그]는 아이콘과 이름으로 바뀐다. 이름은 도구 글에서 읽는다
+const DAY = en ? [
+  ['Morning', '[pack-up] tells me when to take an umbrella, and [pillbox] logs the pills I take.'],
+  ['Out', '[subway-seat] picks a train I can sit on, [listen-study] plays my lessons, [watch-face] shows when it will rain, and [coupons] brings up the barcode.'],
+  ['At work', 'I pick AI sessions in [now-web], dictate with [galaxy-voice-bridge], keep the same shortcuts with [mac-like], and leave [kagong] playing. [attendance] logs my hours.'],
+  ['Anytime', '[todo-app] and [wallcal] show my schedule, and [memo-agent] keeps my thoughts. [books] finds a book, and [whooing-tools] enters my spending.'],
+] : [
+  ['아침', '[pack-up]로 우산을 챙기고, [pillbox]에 먹은 약을 적습니다.'],
+  ['밖에서', '[subway-seat]으로 탈 차를 고르고, [listen-study]를 듣고, [watch-face]에서 비 소식을 보고, [coupons]에서 바코드를 엽니다.'],
+  ['일할 때', '[now-web]에서 AI 세션을 고르고, [galaxy-voice-bridge]로 받아쓰고, [mac-like]로 단축키를 맞추고, [kagong]을 틀어 둡니다. 일한 시간은 [attendance]이 적습니다.'],
+  ['틈틈이', '[todo-app]과 [wallcal]로 일정을 보고, [memo-agent]에 생각을 남깁니다. 책은 [books]에서 찾고, 지출은 [whooing-tools]으로 옮깁니다.'],
 ];
 const face = Object.fromEntries((await getCollection('tools')).map((x) => [x.id, x.data]));
 const books = await covers(12);
@@ -36,20 +42,22 @@ const years = (x: (typeof EXPERIENCE)[number]) => `${x.from.slice(0, 4)}–${x.t
 
     <section class="pn ab-d">
       <p>{en
-        ? <><b>I research medical imaging AI and turn it into products.</b> I am the first AI engineer at OncoVisio, building an agentic AI platform and ML pipelines. Before that, I took chest <span>X-ray</span> and lung CT finding models from research to product at VUNO, and researched interactive segmentation at Korea University. I enjoy it most when a model ships in a product, and when I build the groundwork that lets a team experiment without redoing work. My full background is in <a href={cv}>cv</a>.</>
-        : <><b>의료영상 AI를 연구하고 제품으로 만듭니다.</b> 지금은 OncoVisio의 첫 AI 엔지니어로 agentic AI 플랫폼과 ML 파이프라인을 만듭니다. 그전에는 뷰노에서 흉부 X-ray와 폐 CT 소견 모델을 연구부터 제품 탑재까지 맡았고, 고려대 대학원에서 Interactive segmentation을 연구했습니다. 모델이 제품에 실리고, 팀이 같은 일을 되풀이하지 않고 실험할 수 있는 기반을 만들 때 가장 즐겁습니다. 전체 경력은 <a href={cv}>cv</a>에 있습니다.</>}</p>
+        ? <><b>I research medical imaging AI and turn it into products.</b> I am the first AI engineer at OncoVisio, building an agentic AI platform and ML pipelines. Before that, I took chest <span>X-ray</span> and lung CT finding models from research to product at VUNO, and researched interactive segmentation at Korea University. I enjoy it most when a model ships in a product, and when I build the groundwork that lets a team experiment without redoing work. Lately I am interested in handing repetitive work over to AI agents. My full background is in <a href={cv}>cv</a>.</>
+        : <><b>의료영상 AI를 연구하고 제품으로 만듭니다.</b> 지금은 OncoVisio의 첫 AI 엔지니어로 agentic AI 플랫폼과 ML 파이프라인을 만듭니다. 그전에는 뷰노에서 흉부 X-ray와 폐 CT 소견 모델을 연구부터 제품 탑재까지 맡았고, 고려대 대학원에서 Interactive segmentation을 연구했습니다. 모델이 제품에 실리고, 팀이 같은 일을 되풀이하지 않고 실험할 수 있는 기반을 만들 때 가장 즐겁습니다. 요즘은 사람이 되풀이하던 일을 AI agent에 맡기는 방법에 관심이 많습니다. 전체 경력은 <a href={cv}>cv</a>에 있습니다.</>}</p>
       <ul class="ab-jb">
         {EXPERIENCE.map((x) => <li>{x.logo ? <img src={`/orgs/${x.logo}.png`} alt="" /> : <i></i>}{org(x)}<time>{years(x)}</time></li>)}
       </ul>
     </section>
 
-    <section class="pn ab-d">
+    <section class="pn">
       <p>{en
-        ? <><b>I build tools that fit the way I work.</b> <a href="/tools/claude-watch/">Claude Watch</a> tells me which AI session is waiting on me, <a href="/tools/now-web/">Now</a> puts sessions and to-dos on one screen, and <a href="/tools/galaxy-voice-bridge/">Galaxy Voice Bridge</a> types on my computer what I say into my phone. The tools are in <a href="/tools/">tools</a>, dev notes in <a href="/notes/">notes</a>, and new AI tools in <a href="https://ai.sungd.uk" {...out}>ai</a>, all in Korean.</>
-        : <><b>내 방식에 맞는 도구를 만들어 씁니다.</b> 나를 기다리는 AI 세션을 알려 주는 <a href="/tools/claude-watch/">Claude 워치</a>, 세션과 할 일을 한 화면에 모은 <a href="/tools/now-web/">Now</a>, 폰에 말하면 컴퓨터에 글로 적히는 <a href="/tools/galaxy-voice-bridge/">갤럭시 음성 브리지</a> 같은 것입니다. 만든 도구는 <a href="/tools/">tools</a>, 개발 메모는 <a href="/notes/">notes</a>, 새로 나온 AI 도구는 <a href="https://ai.sungd.uk" {...out}>ai</a>에 모읍니다.</>}</p>
-      <div class="ab-tl">
-        {TOOLS.map(([id, ko, name]) => <a href={`/tools/${id}/`} title={en ? undefined : face[id].line}><ToolIcon icon={face[id].icon} pad={face[id].iconPad} />{en ? name : ko}</a>)}
-      </div>
+        ? <><b>I build the tools I use.</b> These are the ones I still use. The full list is in <a href="/tools/">tools</a> and what I learned building them is in <a href="/notes/">notes</a>, both in Korean.</>
+        : <><b>쓸 도구를 직접 만듭니다.</b> 만들어 보고 지금도 쓰는 것만 골랐습니다. 전체는 <a href="/tools/">tools</a>에, 만들며 배운 것은 <a href="/notes/">notes</a>에 있습니다.</>}</p>
+      <dl class="ab-dy">
+        {DAY.map(([when, text]) => (
+          <div><dt>{when}</dt><dd>{text.split(/\[(.+?)\]/).map((x, i) => (i % 2 ? <a href={`/tools/${x}/`} title={en ? undefined : face[x].line}><ToolIcon icon={face[x].icon} pad={face[x].iconPad} /><b>{en ? face[x].nameEn : face[x].name}</b></a> : x))}</dd></div>
+        ))}
+      </dl>
     </section>
 
     <section class:list={['pn', { 'ab-d': books.length }]}>
@@ -95,10 +103,15 @@ const years = (x: (typeof EXPERIENCE)[number]) => `${x.from.slice(0, 4)}–${x.t
   .ab-jb i::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ac); }
   .ab-jb time { margin-left: auto; font: 400 12px var(--mono); color: var(--t4); }
 
-  .ab-tl { display: flex; flex-wrap: wrap; gap: 6px; }
-  .ab-tl a { display: flex; align-items: center; gap: 6px; height: 29px; padding: 0 9px; border-radius: 9px; background: var(--bg); font-size: 12px; font-weight: 500; }
-  .ab-tl a:hover { background: var(--bg3); }
-  .ab-tl :global(.sx-ic) { width: 16px; height: 16px; font-size: 13px; line-height: 16px; border-radius: 4px; background: none; }
+  /* 도구. 왼쪽은 쓰는 때, 오른쪽은 문장 */
+  .ab-dy { display: grid; gap: 8px; margin-top: 18px; font-size: 15px; line-height: 1.9; color: var(--t2); }
+  .ab-dy div { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 20px; }
+  :global(html[lang="en"]) .ab-dy div { grid-template-columns: 52px minmax(0, 1fr); }
+  .ab-dy dt { font-size: 13px; font-weight: 500; line-height: 28.5px; color: var(--t4); }
+  .ab-dy dd a { white-space: nowrap; color: var(--t1); }
+  .ab-dy dd a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+  .ab-dy b { font-weight: 600; }
+  .ab-dy :global(.sx-ic) { display: inline-flex; position: relative; top: -1px; width: 19px; height: 19px; margin: 0 4px 0 2px; border-radius: 5px; background: none; font-size: 15px; line-height: 19px; vertical-align: middle; }
 
   .ab-bk { display: grid; gap: 11px; }
   .ab-cv { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
@@ -115,6 +128,10 @@ const years = (x: (typeof EXPERIENCE)[number]) => `${x.from.slice(0, 4)}–${x.t
     .ab-ln a { width: 30px; height: 30px; }
     .ab-d { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     section > p { font-size: 14px; line-height: 1.75; }
+    .ab-dy { margin-top: 14px; font-size: 14px; line-height: 1.85; }
+    .ab-dy div { gap: 14px; }
+    .ab-dy dt { font-size: 12.5px; line-height: 26px; }
+    .ab-dy :global(.sx-ic) { width: 17px; height: 17px; font-size: 13.5px; }
     .ab-cv { gap: 9px; }
   }
 </style>

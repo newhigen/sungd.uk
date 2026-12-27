@@ -108,7 +108,7 @@ a.mini:hover span:last-child { text-decoration: underline; text-underline-offset
 .pal li span { color: var(--t4); font-size: 12px; }
 
 /* 움직임. 동작은 scripts/front-motion.ts. 스크립트가 안 떠도 1.2초 뒤엔 보인다 */
-.hm-hold .hero > div:first-child > *, .hm-hold .hero ~ .pn > *, .hm-hold .log .lr, .hm-hold :is(.ab-tl, .ab-cv, .ac-c, .sk .ch) > *, .hm-hold .cv .j { animation: hm-hold 1.2s step-end; }
+.hm-hold .hero > div:first-child > *, .hm-hold .hero ~ .pn > *, .hm-hold .log .lr, .hm-hold :is(.ab-dy, .ab-cv, .ac-c, .sk .ch) > *, .hm-hold .cv .j { animation: hm-hold 1.2s step-end; }
 @keyframes hm-hold { from { opacity: 0; } }
 .hm-hid { opacity: 0; }
 .hm-up { animation: hm-up .36s cubic-bezier(.2, .8, .2, 1) backwards; }
@@ -119,7 +119,7 @@ a.mini:hover span:last-child { text-decoration: underline; text-underline-offset
 /* 올리면 색만 부드럽게, 칩과 단추는 누르면 살짝 눌린다 */
 a, button { transition: color .15s, background-color .15s, transform .2s cubic-bezier(.2, .8, .2, 1); }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.tl-tg > a, .ab-tl a, .ab-ln a, .ac-c a, .lp > *):active { transform: scale(.96); transition-duration: .06s; }
+  :is(.tl-tg > a, .ab-ln a, .ac-c a, .lp > *):active { transform: scale(.96); transition-duration: .06s; }
 }
 .hm-cur::after { content: ""; display: inline-block; width: .5em; height: 1em; margin-left: 3px; vertical-align: -.14em; background: currentColor; }
 
