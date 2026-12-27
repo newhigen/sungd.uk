@@ -1,5 +1,5 @@
 ---
-// 홈 맨 아래 판. 달마다 커밋 잔디 위에 읽은 책을 꽂고, 아래에 그달 만들기 시작한 도구를 매단다. 폰은 같은 그림을 작게 보인다. 달을 누르면 그달 커밋 개수와 책, 도구를 목록으로 띄운다.
+// 홈 맨 아래 판. 달마다 커밋 잔디 위에 읽은 책을 꽂고, 아래에 그달 만들기 시작한 도구를 매단다. 폰은 같은 그림을 작게 보인다. 달을 누르면 그달 커밋 개수와 책, 도구를 목록으로 띄운다. PC 는 올리기만 해도 뜨고 세 칸으로 넓다.
 import { getCollection } from 'astro:content';
 import ToolIcon from './ToolIcon.astro';
 import { shelf } from '../data/shelf';
@@ -56,7 +56,7 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
 )}
 
 <script>
-  // 누르면 가장 가까운 달을 골라 그달 책과 도구를 띄운다. 폰에서 책등은 3px, 도구는 11px 이라 하나씩은 못 누른다. 마우스로 도구를 누르면 그 도구 글로 간다
+  // PC 는 올린 달, 폰은 누르면 가장 가까운 달을 골라 그달 책과 도구를 띄운다. 폰에서 책등은 3px, 도구는 11px 이라 하나씩은 못 누른다. 마우스로 도구를 누르면 그 도구 글로 간다
   const hs = document.querySelector<HTMLElement>('.hs'), pc = hs?.querySelector<HTMLElement>('.hs-pc');
   if (hs && pc) {
     const pop = document.createElement('div');
@@ -71,19 +71,20 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
       return e;
     };
     // 묶음 하나. 이름과 개수, 없으면 「없음」
-    const group = (name: string, n: number | string) => {
-      const h = add(pop, 'p', 'hs-ph', ` ${n}`);
+    const group = (to: Element, name: string, n: number | string) => {
+      const h = add(to, 'p', 'hs-ph', ` ${n}`);
       h.prepend(Object.assign(document.createElement('b'), { textContent: name }));
-      if (!n) add(pop, 'p', 'hs-no', hs.dataset.no);
+      if (!n) add(to, 'p', 'hs-no', hs.dataset.no);
     };
-    let on: HTMLElement | undefined;
+    let on: HTMLElement | undefined, byHover = false;
     const still = matchMedia('(prefers-reduced-motion: reduce)');
     const move = (e: Element, frames: Keyframe[], duration: number, easing = 'cubic-bezier(.2, .8, .2, 1)') => e.animate(frames, { duration: still.matches ? 0 : duration, easing }).finished.catch(() => {});
     // 창은 누른 달에서 솟고, 다른 달을 누르면 그리로 미끄러지고, 닫으면 가라앉는다
-    const open = async (next?: HTMLElement) => {
+    const open = async (next?: HTMLElement, hover = false) => {
       const was = on && pop.getBoundingClientRect();
       on?.classList.remove('on');
-      on = next === on ? undefined : next;
+      on = !hover && next === on ? undefined : next;
+      byHover = hover;
       if (!on) {
         if (was) await move(pop, [{}, { opacity: 0, transform: 'translateY(6px) scale(.97)' }], 130, 'ease-in');
         if (!on) hs.classList.remove('hs-tap');
@@ -92,42 +93,68 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
       hs.classList.add('hs-tap');
       on.classList.add('on');
       pop.replaceChildren();
-      add(pop, 'p', 'hs-pt', on.dataset.h);
+      const [code, read, make] = [0, 1, 2].map(() => add(pop, 'div', ''));
+      add(code, 'p', 'hs-pt', on.dataset.h);
       // 하루에 막대 하나. 가장 많은 날만 진하다
       if (on.dataset.c) {
-        group('code', on.dataset.c);
-        const days = on.dataset.d!.split(' ').map(Number), max = Math.max(...days), bar = add(pop, 'div', 'hs-pd');
+        group(code, 'code', on.dataset.c);
+        const days = on.dataset.d!.split(' ').map(Number), max = Math.max(...days), bar = add(code, 'div', 'hs-pd');
         bar.setAttribute('aria-hidden', 'true');
         days.forEach((n) => { add(bar, 'i', !n ? 'k0' : n === max ? 'k3' : 'k1').style.height = `${n / (max || 1) * 100}%`; });
       }
       const books = on.querySelectorAll<HTMLElement>('.hs-c i'), made = on.querySelector('.hs-a')?.cloneNode(true) as HTMLElement | undefined;
-      group('books', books.length);
+      group(read, 'books', books.length);
       books.forEach((x) => {
-        const row = add(pop, 'p', 'hs-pb', x.dataset.t);
+        const row = add(read, 'p', 'hs-pb', x.dataset.t);
         add(row, 'i', '').style.background = x.style.background;
       });
-      group('tools', made?.childElementCount ?? 0);
+      group(make, 'tools', made?.childElementCount ?? 0);
       made?.querySelectorAll('a').forEach((x) => x.append(x.dataset.t!));
-      if (made) pop.append(made);
+      if (made) make.append(made);
       const w = pc.parentElement!.getBoundingClientRect(), m = on.getBoundingClientRect();
       const mid = (m.left + m.right) / 2 - w.left, left = Math.max(0, Math.min(w.width - pop.offsetWidth, mid - pop.offsetWidth / 2));
       pop.style.left = `${left}px`;
       pop.style.transformOrigin = `${mid - left}px 100%`;
       pop.getAnimations().forEach((a) => a.cancel());
       if (was) {
-        move(pop, [{ transform: `translateX(${was.left - w.left - left}px)`, height: `${was.height}px`, overflow: 'hidden' }, { transform: 'none', height: `${pop.offsetHeight}px`, overflow: 'hidden' }], 300);
-        [...pop.children].forEach((e) => move(e, [{ opacity: 0 }, { opacity: 0, offset: .25 }, { opacity: 1 }], 300));
+        move(pop, [{ transform: `translateX(${was.left - w.left - left}px)`, height: `${was.height}px`, overflow: 'hidden' }, { transform: 'none', height: `${pop.offsetHeight}px`, overflow: 'hidden' }], hover ? 180 : 300);
+        [...pop.children].forEach((e) => move(e, [{ opacity: 0 }, { opacity: 0, offset: .25 }, { opacity: 1 }], hover ? 180 : 300));
       } else move(pop, [{ opacity: 0, transform: 'translateY(8px) scale(.9)' }, {}], 260, 'cubic-bezier(.3, 1.35, .5, 1)');
-      pop.scrollIntoView({ block: 'nearest' });
+      if (!hover) pop.scrollIntoView({ block: 'nearest' });
     };
+    const near = (x: number) => {
+      const far = (m: Element) => { const b = m.getBoundingClientRect(); return Math.abs(x - (b.left + b.right) / 2); };
+      return [...pc.querySelectorAll<HTMLElement>('.hs-mo')].reduce((a, b) => (far(b) < far(a) ? b : a));
+    };
+
+    // 마우스는 올리면 뜬다. 스쳐 지나갈 때는 안 뜨게 잠깐 멈춰야 열고, 창으로 옮겨 가는 동안은 안 닫는다
+    const wide = matchMedia('(hover: hover) and (min-width: 761px)');
+    const mouse = (e: PointerEvent) => e.pointerType === 'mouse' && wide.matches;
+    let timer = 0;
+    const later = (f: () => void, ms: number) => { clearTimeout(timer); timer = window.setTimeout(f, ms); };
+    pc.addEventListener('pointermove', (e) => {
+      if (!mouse(e)) return;
+      const at = e.target as Element, m = at.closest<HTMLElement>('.hs-mo') ?? near(e.clientX);
+      const go = () => {
+        if (m !== on) open(m, true);
+        // 올린 책이나 도구를 창에서 짚는다
+        pop.querySelector('.hot')?.classList.remove('hot');
+        const it = at.closest('.hs-c i, .hs-a a');
+        if (it) pop.querySelectorAll(it.matches('a') ? '.hs-a a' : '.hs-pb')[[...it.parentElement!.children].indexOf(it)]?.classList.add('hot');
+      };
+      if (!on) return later(go, 80);
+      clearTimeout(timer);
+      go();
+    });
+    pop.addEventListener('pointerenter', () => clearTimeout(timer));
+    [pc, pop].forEach((x) => x.addEventListener('pointerleave', (e) => { if (mouse(e)) later(() => on && open(), 220); }));
     addEventListener('keydown', (e) => { if (e.key === 'Escape') open(); });
     addEventListener('click', (e) => {
       const at = e.target as Element;
       if (pop.contains(at) || ((e as PointerEvent).pointerType === 'mouse' && at.closest('.hs-pc a'))) return;
       if (!pc.contains(at)) return open();
       e.preventDefault();
-      const far = (m: Element) => { const b = m.getBoundingClientRect(); return Math.abs(e.clientX - (b.left + b.right) / 2); };
-      open([...pc.querySelectorAll<HTMLElement>('.hs-mo')].reduce((a, b) => (far(b) < far(a) ? b : a)));
+      if (!byHover) open(near(e.clientX));
     });
   }
 </script>
@@ -165,12 +192,15 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
   .hs-a a { display: block; }
   .hs-a .sx-ic { width: 13px; height: 13px; font-size: 11px; line-height: 1; background: none; }
 
-  /* 달에 올리면 그 달만 또렷하게. 책과 도구에는 이름, 잔디에는 그달의 컨트리뷰션 수. 그달 책을 가리지 않게 책 위에 띄운다 */
+  /* 달에 올리면 그 달만 또렷하게 */
   @media (hover: hover) {
-    .hs-pc { cursor: pointer; }
     .hs:not(.hs-tap) .hs-pc:has(.hs-mo:hover) .hs-mo:not(:hover) { opacity: .22; }
     .hs-mo:hover { position: relative; z-index: 2; }
     .hs-mo:hover .hs-m { color: var(--t1); font-weight: 600; }
+  }
+  /* 좁은 창에서는 창이 위를 다 덮어, 올리면 이름과 개수만 띄우고 창은 눌러서 연다 */
+  @media (hover: hover) and (max-width: 760px) {
+    .hs-pc { cursor: pointer; }
     .hs-pc :is(.hs-c i, a):hover::after, .hs-mo[data-c]:has(.hs-g:hover)::after { content: attr(data-t); position: absolute; left: var(--tl, 50%); right: var(--tr, auto); bottom: calc(100% + 6px); transform: translateX(var(--tx, -50%)); z-index: 3; padding: 3px 8px; border-radius: 6px; background: var(--t1); color: #fff; font: 12px/1.4 var(--sans); white-space: nowrap; }
     .hs-mo[data-c]:has(.hs-g:hover)::after { content: attr(data-c); bottom: calc(100% + 1px); }
     /* 양 끝 두 달은 가운데 대신 바깥 모서리에 맞춘다 */
@@ -200,6 +230,17 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
   .hs-pop .hs-a a { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 7px; border-radius: 8px; background: var(--bg); font-size: 12.5px; color: var(--t2); transition: background .16s; }
   .hs-pop .hs-a a:hover { background: var(--bg3); }
   .hs-pop .hs-a .sx-ic { width: 18px; height: 18px; margin: 0; font-size: 14px; }
+  .hs-pop .hs-pb.hot { font-weight: 600; }
+  .hs-pop .hs-a a.hot { background: var(--t1); color: #fff; }
+  /* 넓은 화면에서는 code, books, tools 를 나란히 둬 위쪽 판을 덜 가린다 */
+  @media (min-width: 761px) {
+    .hs-tap .hs-pop { display: grid; grid-template-columns: 166px 206px minmax(0, 1fr); gap: 0 20px; width: min(704px, 100%); }
+    .hs-pop > div { min-width: 0; }
+    .hs-pop .hs-ph { margin-top: 0; line-height: 22px; }
+    .hs-pop .hs-pt + .hs-ph { margin-top: 4px; line-height: 16px; }
+    .hs-pop .hs-a a { height: 27px; padding: 0 9px 0 6px; font-size: 12px; }
+    .hs-pop .hs-a .sx-ic { width: 16px; height: 16px; font-size: 13px; }
+  }
   .hs-tap .hs-mo:not(.on) { opacity: .22; }
   .hs-tap .hs-mo:not(.on):hover { opacity: .6; }
   .hs-tap .on .hs-m { color: var(--t1); font-weight: 600; }
