@@ -24,8 +24,16 @@ export const EDUCATION = [
   { period: '2015 – 2020', logo: 'unist', degree: { ko: '컴퓨터공학 학사', en: 'B.S. in Computer Science' }, school: { ko: '울산과학기술원', en: 'UNIST' } },
 ];
 
-// 홈에 세울 도구. 한국어 이름과 설명, 갈래, 상태는 src/content/tools/<슬러그>.yaml 에서 읽는다. 영어 이름도 거기 있다(nameEn). 여기는 순서와 영문 설명만
-// 폰은 갈래마다 앞의 셋만 보인다. 새 도구를 앞에 둔다
+// 홈의 도구 줄. 자주 쓰는 것은 이름 칩으로, 나머지는 HOME_MORE 에 아이콘만. 갈래는 홈에서만 쓰고 전체 목록의 갈래는 toolGroups.ts 다
+export const HOME_ROWS = [
+  { name: { ko: '일할 때', en: 'At work' }, tools: ['now-web', 'galaxy-voice-bridge', 'kagong', 'mac-like', 'attendance'] },
+  { name: { ko: '일정과 외출', en: 'Schedule' }, tools: ['todo-app', 'wallcal', 'pack-up', 'subway-seat', 'watch-face'] },
+  { name: { ko: '책과 기록', en: 'Reading' }, tools: ['memo-agent', 'books', 'listen-study'] },
+  { name: { ko: '생활', en: 'Life' }, tools: ['pillbox', 'coupons', 'whooing-tools'] },
+];
+export const HOME_MORE = ['claude-watch', 'switchboard', 'session-tabs', 'server-console', 'visited-map', 'maccal', 'sleep-now', 'japanese-kana', 'book-hunt', 'traffic-board'];
+
+// ⌘K 찾기에 뜨는 도구와 영문 설명. 홈에 세우는 도구는 여기에도 있어야 한다. 이름, 한국어 설명, 상태는 src/content/tools/<슬러그>.yaml 에서 읽는다
 export const HOME_TOOLS = [
   { slug: 'attendance', line: 'Logs work hours from Wi-Fi and location, one bar for each day', short: 'Hours that log themselves' },
   { slug: 'memo-agent', line: 'Thoughts dropped in from phone or watch come back linked to old notes', short: 'Thoughts that return' },
@@ -46,6 +54,8 @@ export const HOME_TOOLS = [
   { slug: 'wallcal', line: 'A home screen calendar that never cuts off at month end', short: 'Three weeks ahead' },
   { slug: 'coupons', line: 'Screenshot a coupon and get a reminder before it expires', short: 'Before they expire' },
   { slug: 'pack-up', line: 'Umbrella or sunscreen in one line, ten days on one screen', short: 'Umbrella today?' },
+  { slug: 'pillbox', line: 'Tap the pill case on the home screen and it logs what I took', short: 'Tap to log my pills' },
+  { slug: 'subway-seat', line: 'Which train to catch to get a seat on the express', short: 'Trains with a seat' },
   { slug: 'whooing-tools', line: 'Drafts categories from bank exports and asks only the unclear ones', short: 'Ledger from Excel' },
   { slug: 'career-radar', line: 'What one role asks for across many companies, on one page', short: 'What one role needs' },
   { slug: 'traffic-board', line: 'Visits to six sites on one board, minus me and the bots', short: 'Who visits my sites' },

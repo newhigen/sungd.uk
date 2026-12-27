@@ -1,4 +1,4 @@
-// 도구 목록과 홈의 갈래. 무엇에 쓰는지로 나눈다. 순서가 곧 화면 순서다
+// 도구 목록의 갈래. 홈의 갈래는 home.ts 의 HOME_ROWS 다. 무엇에 쓰는지로 나눈다. 순서가 곧 화면 순서다
 export const GROUPS = [
   { id: 'session', name: { ko: '세션 관리', en: 'Sessions' }, sub: { ko: '켜 둔 AI 세션을 고르고 답하고 치우는 것', en: 'Pick, answer and close open AI sessions' } },
   { id: 'ai', name: { ko: 'AI 활용', en: 'Using AI' }, sub: { ko: 'AI를 더 잘 쓰려고 만든 것', en: 'Made to get more out of AI' } },
