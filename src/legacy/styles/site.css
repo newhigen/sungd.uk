@@ -1167,6 +1167,13 @@ a.prow:hover .rn { color: var(--link); }
 }
 .tml-open dt { padding-top: 0.1rem; font-size: 0.78rem; color: var(--ink-3); }
 .tml-open dd { margin: 0; color: var(--ink-2); }
+/* 폰에서는 그림 아래로 글을 내린다. 나란히 두면 글이 서너 글자마다 꺾이고 320px 에서는 잘린다 */
+@media (max-width: 560px) {
+  .tml-open { grid-template-columns: minmax(0, 1fr); }
+  .tml-open .shot:not(.none) { margin-bottom: 0.9rem; }
+  .tml-open dl { grid-template-columns: 3.2rem minmax(0, 1fr); }
+  .tml-open dd { overflow-wrap: anywhere; }
+}
 .tml figcaption { margin-top: 0.5rem; font-size: 0.8125rem; color: var(--ink-3); }
 
 /* ── 시안 판을 한 줄로 ────────────────────────────── */

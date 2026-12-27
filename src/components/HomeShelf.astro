@@ -171,10 +171,11 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
     .hs:not(.hs-tap) .hs-pc:has(.hs-mo:hover) .hs-mo:not(:hover) { opacity: .22; }
     .hs-mo:hover { position: relative; z-index: 2; }
     .hs-mo:hover .hs-m { color: var(--t1); font-weight: 600; }
-    .hs-pc :is(.hs-c i, a):hover::after, .hs-mo[data-c]:has(.hs-g:hover)::after { content: attr(data-t); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); z-index: 3; padding: 3px 8px; border-radius: 6px; background: var(--t1); color: #fff; font: 12px/1.4 var(--sans); white-space: nowrap; }
+    .hs-pc :is(.hs-c i, a):hover::after, .hs-mo[data-c]:has(.hs-g:hover)::after { content: attr(data-t); position: absolute; left: var(--tl, 50%); right: var(--tr, auto); bottom: calc(100% + 6px); transform: translateX(var(--tx, -50%)); z-index: 3; padding: 3px 8px; border-radius: 6px; background: var(--t1); color: #fff; font: 12px/1.4 var(--sans); white-space: nowrap; }
     .hs-mo[data-c]:has(.hs-g:hover)::after { content: attr(data-c); bottom: calc(100% + 1px); }
-    .hs-mo:nth-child(-n + 2)::after, .hs-mo:nth-child(-n + 2) :is(i, a):hover::after { left: 0; transform: none; }
-    .hs-mo:nth-last-child(-n + 2)::after, .hs-mo:nth-last-child(-n + 2) :is(i, a):hover::after { left: auto; right: 0; transform: none; }
+    /* 양 끝 두 달은 가운데 대신 바깥 모서리에 맞춘다 */
+    .hs-mo:nth-child(-n + 2) { --tl: 0; --tx: 0; }
+    .hs-mo:nth-last-child(-n + 2) { --tl: auto; --tr: 0; --tx: 0; }
   }
 
   /* 말풍선은 살짝 올라오며 뜬다 */
@@ -217,6 +218,7 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
   @media (max-width: 760px) {
     .hs-yr { display: none; }
     .hs-l { gap: 10px; }
+    .hs-pc :is(.hs-c i, a):hover::after { max-width: 50cqw; overflow: hidden; text-overflow: ellipsis; }
     .hs-w { column-gap: 8px; }
     .hs-nm span { gap: 4px; font-size: 10.5px; }
     .hs-nm svg { width: 12px; height: 12px; }
