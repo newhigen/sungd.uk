@@ -102,9 +102,9 @@
 .tl-axis .fg .icon img { border-radius: 23%; box-shadow: none; }
 .tl-axis .fb { flex: 0 0 100%; height: 0; margin: -7px 0; }
 .tl-axis figcaption { font-size: 12px; line-height: 17px; color: var(--t3); margin-top: 6px; }
-.tl-zoom { margin: auto; padding: 0; border: 0; background: none; max-width: 94vw; max-height: 94vh; cursor: zoom-out; outline: 0; }
+.tl-zoom { margin: auto; padding: 0; border: 0; background: none; max-width: 94vw; max-height: 94vh; cursor: zoom-out; outline: 0; overflow: visible; }
 .tl-zoom::backdrop { background: rgba(20, 20, 20, .82); }
-.tl-zoom img { display: block; margin: 0 auto; max-width: 94vw; max-height: calc(94vh - 36px); width: auto; height: auto; border-radius: 12px; }
+.tl-zoom img { display: block; margin: 0 auto; max-width: 94vw; max-height: calc(94vh - 36px); width: auto; height: auto; border-radius: 12px; transform-origin: 0 0; }
 .tl-zoom p { text-align: center; color: #fff; font-size: 13px; line-height: 20px; margin-top: 10px; }
 .tl-big { list-style: none; display: grid; gap: 16px; }
 .tl-big b { display: block; font-size: 17px; line-height: 26px; font-weight: 600; letter-spacing: -.01em; }
