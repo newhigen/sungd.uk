@@ -25,7 +25,16 @@ export const EDUCATION = [
 ];
 
 // 홈에 세울 도구. 한국어 이름과 설명, 갈래, 상태는 src/content/tools/<슬러그>.yaml 에서 읽는다. 영어 이름도 거기 있다(nameEn). 여기는 순서와 영문 설명만
+// 폰은 갈래마다 앞의 셋만 보인다. 새 도구를 앞에 둔다
 export const HOME_TOOLS = [
+  { slug: 'memo-agent', line: 'Thoughts dropped in from phone or watch come back linked to old notes', short: 'Thoughts that return' },
+  { slug: 'todo-app', line: 'Tasks and events on one daily timeline, with the phone ringing on its own', short: 'Today on a timeline' },
+  { slug: 'visited-map', line: 'Paints places I have been and shows old photos when I pass by again', short: 'Places I went, again' },
+  { slug: 'watch-face', line: 'One face with hands over large digits, one where the sun crosses the sky', short: 'Two faces I drew' },
+  { slug: 'mac-like', line: 'One Mac shortcut table that Windows, Ubuntu and a tablet all follow', short: 'Mac keys everywhere' },
+  { slug: 'listen-study', line: 'Pictures and captions follow the audio, then it returns as a quiz', short: 'Pictures follow along' },
+  { slug: 'books', line: 'Paper books and four e-book stores, searched on one page', short: 'Every book, one page' },
+  { slug: 'japanese-kana', line: 'A phone app for hiragana and katakana with pictures, sound and writing', short: 'One kana set a day' },
   { slug: 'claude-watch', line: 'Tells which open AI session is waiting on me', short: 'Which AI waits on me' },
   { slug: 'now-web', line: "Pick and answer AI sessions and today's to-dos on one screen", short: 'Sessions and to-dos' },
   { slug: 'switchboard', line: 'Type one sentence and it reaches the session doing that work', short: 'Route work by text' },
