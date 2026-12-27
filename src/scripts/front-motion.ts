@@ -34,11 +34,41 @@ function dim(e: HTMLElement) {
   let x = 0;
   e.querySelectorAll<HTMLElement>('.hs-mo').forEach((m) => {
     const days = m.querySelectorAll<HTMLElement>('.hs-g i'), off = parseInt(days[0].style.gridRow) - 1;
-    days.forEach((d, i) => { d.style.setProperty('--x', `${x + Math.floor((i + off) / 7)}`); d.style.setProperty('--y', `${(i + off) % 7}`); });
+    m.style.setProperty('--x0', `${x}`);
     ['.hs-c i', '.hs-a a'].forEach((s) => m.querySelectorAll<HTMLElement>(s).forEach((b, j) => { b.style.setProperty('--x', `${x}`); b.style.setProperty('--j', `${j}`); }));
     x += Math.ceil((days.length + off) / 7);
   });
   e.classList.add('hs-wait');
+}
+
+// 칸 365개를 따로 움직이면 느린 폰에서 끊긴다. 색 칸을 주마다 한 겹으로 묶어 회색 칸 위에 띄우고, 다 켜지면 걷는다
+function light(e: HTMLElement) {
+  const weeks: HTMLElement[] = [], first = e.querySelector<HTMLElement>('.hs-mo')!;
+  // 자리는 한 번만 잰다. 달마다 재면 그때마다 배치를 다시 계산한다
+  const top = first.querySelector('.hs-g')!.getBoundingClientRect().top - first.getBoundingClientRect().top;
+  e.querySelectorAll<HTMLElement>('.hs-g').forEach((g) => {
+    const days = g.querySelectorAll<HTMLElement>('i'), off = parseInt(days[0].style.gridRow) - 1;
+    days.forEach((d, i) => {
+      const w = Math.floor((i + off) / 7), y = (i + off) % 7;
+      if (!i || !y) {
+        const k = document.createElement('span');
+        k.className = 'hs-wk';
+        k.style.cssText = `--w:${w};top:${top}px`;
+        g.parentElement!.append(k);
+        weeks.push(k);
+      }
+      if (d.className === 'k0') return;
+      const c = document.createElement('i');
+      c.className = d.className;
+      c.style.gridRow = `${y + 1}`;
+      weeks.at(-1)!.append(c);
+    });
+  });
+  e.classList.replace('hs-wait', 'hs-go');
+  Promise.allSettled(e.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => {
+    e.classList.remove('hs-go');
+    weeks.forEach((k) => k.remove());
+  });
 }
 
 if (root.classList.contains('hm-hold')) {
@@ -61,7 +91,8 @@ if (root.classList.contains('hm-hold')) {
     h.classList.remove('hm-hid');
     type(h, 16);
     show(out.get(h)!, 45, 90);
-    h.closest('.pn')?.querySelector('.hs')?.classList.replace('hs-wait', 'hs-go');
+    const hs = h.closest('.pn')?.querySelector<HTMLElement>('.hs');
+    if (hs) light(hs);
   }), 200);
   addEventListener('beforeprint', () => all('.hs-wait').forEach((e) => e.classList.remove('hs-wait')));
 
