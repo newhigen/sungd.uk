@@ -153,17 +153,67 @@ const log = await Promise.all(d.log.map(async (x) => {
   <dialog class="tl-zoom" aria-label="그림 크게 보기"><img alt="" /><p></p></dialog>
 </Shell>
 <script>
-  // 개발 과정의 그림을 누르면 크게. 좌우 화살표로 넘기고 아무 데나 누르면 닫힌다
-  const box = document.querySelector<HTMLDialogElement>('.tl-zoom')!, all = [...document.querySelectorAll<HTMLElement>('.tl-axis figure')];
-  let at = 0;
+  // 개발 과정의 그림을 누르면 그 자리에서 커진다. 좌우 화살표나 그림의 양쪽 끝으로 넘기고, 다른 데를 누르면 제자리로 돌아간다
+  const box = document.querySelector<HTMLDialogElement>('.tl-zoom')!, big = box.querySelector('img')!, cap = box.querySelector('p')!;
+  const all = [...document.querySelectorAll<HTMLElement>('.tl-axis figure')], small = (i: number) => all[i].querySelector('img')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), ease = 'cubic-bezier(.2, .8, .2, 1)';
+  let at = 0, busy = false;
   const show = (i: number) => {
     at = (i + all.length) % all.length;
-    const src = all[at].querySelector('img')!, day = all[at].closest('.it')!.querySelector('.d')!.textContent;
-    box.querySelector('img')!.src = src.currentSrc || src.src;
-    box.querySelector('img')!.alt = src.alt;
-    box.querySelector('p')!.textContent = `${day}  ${src.alt}  (${at + 1}/${all.length})`;
+    const src = small(at), day = all[at].closest('.it')!.querySelector('.d')!.textContent;
+    big.src = src.currentSrc || src.src;
+    big.alt = src.alt;
+    cap.textContent = `${day}  ${src.alt}  (${at + 1}/${all.length})`;
+    return big.decode().catch(() => {});
   };
-  all.forEach((f, i) => f.querySelector('button')!.addEventListener('click', () => { show(i); box.showModal(); }));
-  box.addEventListener('click', () => box.close());
-  box.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+  // 작은 그림 자리. 화면이나 옆으로 미는 줄 밖이면 없다
+  const spot = () => {
+    const a = small(at).getBoundingClientRect(), b = big.getBoundingClientRect(), row = all[at].parentElement!.getBoundingClientRect();
+    if (a.bottom < 0 || a.top > innerHeight || a.right < row.left + 8 || a.left > row.right - 8) return;
+    return `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`;
+  };
+  const run = (frames: Keyframe[], duration: number, easing = ease) => big.animate(frames, { duration, easing, fill: 'forwards' }).finished.catch(() => {});
+  const open = async (i: number) => {
+    if (busy) return;
+    busy = true;
+    await show(i);
+    box.showModal();
+    if (!still.matches) {
+      const thumb = small(at), from = spot();
+      thumb.style.visibility = 'hidden';
+      cap.animate([{ opacity: 0 }, {}], 300);
+      await run([from ? { transform: from } : { opacity: 0 }, {}], 360);
+      thumb.style.visibility = '';
+    }
+    busy = false;
+  };
+  const turn = async (d: number) => {
+    if (busy) return;
+    if (still.matches) { show(at + d); return; }
+    busy = true;
+    await run([{}, { transform: `translateX(${-46 * d}px)`, opacity: 0 }], 110, 'ease-in');
+    await show(at + d);
+    busy = false;
+    run([{ transform: `translateX(${46 * d}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], 240);
+  };
+  const shut = async () => {
+    if (busy) return;
+    if (still.matches) { box.close(); return; }
+    busy = true;
+    big.getAnimations().forEach((a) => a.cancel());
+    box.classList.add('out');
+    const thumb = small(at), to = spot();
+    if (to) thumb.style.visibility = 'hidden';
+    await run([{}, to ? { transform: to } : { opacity: 0 }], to ? 280 : 180);
+    thumb.style.visibility = '';
+    box.close();
+  };
+  all.forEach((f, i) => f.querySelector('button')!.addEventListener('click', () => open(i)));
+  box.addEventListener('click', (e) => {
+    const r = big.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+    if (e.target === big && (x < .3 || x > .7)) turn(x < .3 ? -1 : 1); else shut();
+  });
+  box.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
+  box.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
+  box.addEventListener('close', () => { box.classList.remove('out'); big.getAnimations().forEach((a) => a.cancel()); busy = false; });
 </script>
