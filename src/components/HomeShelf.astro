@@ -1,5 +1,5 @@
 ---
-// 홈 맨 아래 판. 달마다 커밋 잔디 위에 읽은 책을 꽂고, 아래에 그달 만들기 시작한 도구를 매단다. 폰은 같은 그림을 작게 보인다. 달을 누르면 그달 책과 도구를 목록으로 띄운다.
+// 홈 맨 아래 판. 달마다 커밋 잔디 위에 읽은 책을 꽂고, 아래에 그달 만들기 시작한 도구를 매단다. 폰은 같은 그림을 작게 보인다. 달을 누르면 그달 커밋 개수와 책, 도구를 목록으로 띄운다.
 import { getCollection } from 'astro:content';
 import ToolIcon from './ToolIcon.astro';
 import { shelf } from '../data/shelf';
@@ -42,7 +42,7 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
         </div>
         <div class="hs-pc" style={`--tc:${cols}`} role="group" aria-label={en ? 'Commits, books read and tools started over the last twelve months' : '최근 열두 달의 커밋과 읽은 책, 만든 도구'}>
           {months.map((m) => (
-            <div class="hs-mo" style={`--n:${m.n}`} data-h={en ? EN[m.m - 1] : `${m.m}월`} data-c={total ? num(m.c) : undefined}>
+            <div class="hs-mo" style={`--n:${m.n}`} data-h={en ? EN[m.m - 1] : `${m.m}월`} data-c={total ? num(m.c) : undefined} data-d={total ? m.l.map((x) => x[2]).join(' ') : undefined}>
               <span class="hs-c">{m.b.map((b) => <i style={`background:${b.c};height:${(17 + Math.min(b.p, 520) / 520 * 17).toFixed(1)}px`} data-t={b.t} />)}</span>
               <span class="hs-g">{m.l.map(([, k], i) => <i class={`k${k}`} style={i ? undefined : `grid-row:${m.off + 1}`} />)}</span>
               <span class="hs-m">{m.m}</span>
@@ -71,7 +71,7 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
       return e;
     };
     // 묶음 하나. 이름과 개수, 없으면 「없음」
-    const group = (name: string, n: number) => {
+    const group = (name: string, n: number | string) => {
       const h = add(pop, 'p', 'hs-ph', ` ${n}`);
       h.prepend(Object.assign(document.createElement('b'), { textContent: name }));
       if (!n) add(pop, 'p', 'hs-no', hs.dataset.no);
@@ -92,8 +92,14 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
       hs.classList.add('hs-tap');
       on.classList.add('on');
       pop.replaceChildren();
-      const top = add(pop, 'p', 'hs-pt', on.dataset.h);
-      if (on.dataset.c) add(top, 'small', '', `+${on.dataset.c.split(' ')[0]}`);
+      add(pop, 'p', 'hs-pt', on.dataset.h);
+      // 하루에 막대 하나. 가장 많은 날만 진하다
+      if (on.dataset.c) {
+        group('code', on.dataset.c);
+        const days = on.dataset.d!.split(' ').map(Number), max = Math.max(...days), bar = add(pop, 'div', 'hs-pd');
+        bar.setAttribute('aria-hidden', 'true');
+        days.forEach((n) => { add(bar, 'i', !n ? 'k0' : n === max ? 'k3' : 'k1').style.height = `${n / (max || 1) * 100}%`; });
+      }
       const books = on.querySelectorAll<HTMLElement>('.hs-c i'), made = on.querySelector('.hs-a')?.cloneNode(true) as HTMLElement | undefined;
       group('books', books.length);
       books.forEach((x) => {
@@ -165,7 +171,7 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
     .hs:not(.hs-tap) .hs-pc:has(.hs-mo:hover) .hs-mo:not(:hover) { opacity: .22; }
     .hs-mo:hover { position: relative; z-index: 2; }
     .hs-mo:hover .hs-m { color: var(--t1); font-weight: 600; }
-    .hs-pc :is(i, a):hover::after, .hs-mo[data-c]:has(.hs-g:hover)::after { content: attr(data-t); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); z-index: 3; padding: 3px 8px; border-radius: 6px; background: var(--t1); color: #fff; font: 12px/1.4 var(--sans); white-space: nowrap; }
+    .hs-pc :is(.hs-c i, a):hover::after, .hs-mo[data-c]:has(.hs-g:hover)::after { content: attr(data-t); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); z-index: 3; padding: 3px 8px; border-radius: 6px; background: var(--t1); color: #fff; font: 12px/1.4 var(--sans); white-space: nowrap; }
     .hs-mo[data-c]:has(.hs-g:hover)::after { content: attr(data-c); bottom: calc(100% + 1px); }
     .hs-mo:nth-child(-n + 2)::after, .hs-mo:nth-child(-n + 2) :is(i, a):hover::after { left: 0; transform: none; }
     .hs-mo:nth-last-child(-n + 2)::after, .hs-mo:nth-last-child(-n + 2) :is(i, a):hover::after { left: auto; right: 0; transform: none; }
@@ -173,7 +179,7 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
 
   /* 말풍선은 살짝 올라오며 뜬다 */
   @media (prefers-reduced-motion: no-preference) {
-    .hs-pc :is(i, a):hover::after, .hs-mo:has(.hs-g:hover)::after { animation: hs-tip .16s ease-out; }
+    .hs-pc :is(.hs-c i, a):hover::after, .hs-mo:has(.hs-g:hover)::after { animation: hs-tip .16s ease-out; }
     @keyframes hs-tip { from { opacity: 0; translate: 0 4px; } }
   }
 
@@ -181,10 +187,11 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
   .hs-pop { display: none; position: absolute; bottom: calc(100% + 6px); z-index: 3; width: min(300px, 100%); padding: 12px 14px 13px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(23, 23, 23, .07), 0 10px 30px rgba(20, 30, 50, .18); font: 13px/21px var(--sans); color: var(--t1); scroll-margin: 12px; }
   .hs-tap .hs-pop { display: block; }
   .hs-pop p { margin: 0; }
-  .hs-pop .hs-pt { display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; font-weight: 700; line-height: 22px; }
-  .hs-pt small { font: 400 12px/20px var(--mono); color: #1F883D; }
+  .hs-pop .hs-pt { font-size: 15px; font-weight: 700; line-height: 22px; }
   .hs-pop .hs-ph { margin: 11px 0 5px; font: 500 11.5px/16px var(--mono); color: var(--t4); }
   .hs-ph b { font-weight: 600; color: var(--t1); }
+  .hs-pd { display: flex; align-items: flex-end; gap: 2px; height: 34px; margin-top: 2px; }
+  .hs-pd i { flex: 1; min-height: 2px; border-radius: 1.5px; }
   .hs-pop .hs-no { font-size: 12.5px; color: var(--t4); }
   .hs-pb { position: relative; padding-left: 12px; }
   .hs-pb i { position: absolute; left: 0; top: 4px; width: 4px; height: 13px; border-radius: 1px; box-shadow: inset 0 0 0 .5px rgba(23, 23, 23, .16); }
