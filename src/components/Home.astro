@@ -21,6 +21,7 @@ const notes = (await getCollection('notes')).sort((a, b) => +b.data.pubDate - +a
 const t = {
   name: en ? 'Sungduk Cho' : '조성덕',
   intro: en ? 'I build medical imaging AI into products, and build the tools I use at work.' : '의료영상 AI를 제품으로 만들고, 일하면서 쓰는 도구를 직접 만듭니다.',
+  about: en ? '/en/about/' : '/about/',
   cv: en ? '/cv/en/' : '/cv/',
 };
 ---
@@ -36,10 +37,11 @@ const t = {
         <div class="who">{t.name}</div>
         <p class="intro">{t.intro}</p>
         <div class="lp">
+          <a class="pl" href={t.about}><span class="cvt">about</span></a>
+          <a class="pl pk" href={t.cv}><span class="cvt">cv</span></a>
           {LINKS.map((l) => (
             <a class="ci" href={l.u} target="_blank" rel="noopener noreferrer" aria-label={l.n} title={l.n}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={l.d} /></svg></a>
           ))}
-          <a class="pl pk" href={t.cv}><span class="cvt">cv</span></a>
         </div>
       </div>
       <div class="log">
