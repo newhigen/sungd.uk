@@ -1,0 +1,165 @@
+name: 워치 페이스
+nameEn: Watch Faces
+line: 바늘과 큰 숫자를 겹친 시계 하나, 해가 하늘을 건너는 시계 하나
+short: 직접 그린 시계 화면 둘
+kind: 갤럭시 워치 시계 화면
+since: '2026. 10'
+status: 사용 중
+group: device
+icon: /p/watch-face/icon.webp
+problem:
+  t: 바늘 시계와 큰 숫자를 같이 보고 싶었다
+  s: 날씨와 배터리, 이번 시간이 얼마나 남았는지도 화면을 넘기지 않고 보고 싶었다.
+did:
+  t: 필요한 것만 골라 시계 화면 둘을 그렸다
+  s: 하나는 바늘 밑에 큰 숫자를 깔았다. 다른 하나는 낮엔 해가, 밤엔 달이 지평선 위를 건넌다.
+result:
+  t: 손목을 들면 시각과 날씨, 배터리가 한 화면에 있다
+  s: 비 올 확률은 높을 때만 뜬다. 따로 깔리는 화면 둘이라 언제든 바꿔 쓴다.
+screen:
+  src: /p/watch-face/faces.webp
+  alt: 시계 화면 둘. 왼쪽은 큰 숫자 위에 바늘, 오른쪽은 하늘을 건너는 해와 시각
+  shape: wide
+  caption: 워치에 까는 파일을 브라우저에서 예시 날짜와 날씨로 그렸다.
+  pins:
+    - { y: 15, x: 7.5, t: 띠는 다음 시까지 남은 만큼, s: 시간이 지날수록 짧아진다 }
+    - { y: 75.5, x: 37.5, t: 공기는 표정으로, s: '자외선, 미세먼지, 초미세먼지. 숫자로는 좋은지 나쁜지 몰랐다' }
+    - { y: 75.5, x: 30, t: 배터리는 짧은 막대 하나, s: 줄수록 빨개진다 }
+    - { y: 38, x: 56.6, t: 최저와 최고는 그 기온이 되는 자리에, s: 해 뜰 무렵이 가장 낮고 오후 3시쯤이 가장 높다 }
+    - { y: 45.5, x: 91.8, t: 파란 길은 비 오는 시간, s: 해가 파란 구간에 들어가면 비가 온다 }
+    - { y: 53, x: 97, t: 지평선이 배터리, s: 밝은 길이가 남은 양이다 }
+day:
+  - when: 비 오는 날
+    t: 언제 그치는지 길에서 본다
+    s: 하늘에 빗줄기가 내리고, 파란 구간이 끝나면 비도 끝난다
+    img: /p/watch-face/rain-now.webp
+    fit: true
+  - when: 자기 전
+    t: 내일 아침 최저와 비 올 확률을 본다
+    s: 확률은 30%가 넘을 때만 우산과 함께 뜬다
+    img: /p/watch-face/night.webp
+    fit: true
+  - when: 바늘 시계를 쓰는 날
+    t: 비 올 확률은 높을 때만 뜬다
+    s: 50%를 넘으면 날씨 아래에 한 줄이 붙는다
+    img: /p/watch-face/main-rain.webp
+    fit: true
+span: 10월에 나흘, 12월에 사흘. 시안을 61판까지 그렸다. 화면은 예시 날씨다
+log:
+  - d: 10/24
+    t: 바늘과 큰 숫자를 겹치다
+    minus: 바늘 시계와 큰 숫자 중 하나만 고르고 싶지 않았다
+    plus: 흐린 큰 숫자 위에 바늘을 놓고 바깥에 하루 고리를 둘렀다
+    shots:
+      - { src: /p/watch-face/log/first-ideas.webp, label: 고르던 시안 넷 }
+      - { src: /p/watch-face/log/first.webp, label: 첫 화면, size: small }
+  - d: 10/24
+    t: 하루 고리를 빼다
+    minus: 스물네 시간 고리가 열두 시간 숫자와 어긋나 헷갈렸다
+    plus: 고리를 걷고, 배터리는 줄수록 빨개지게 했다
+    shots:
+      - { src: /p/watch-face/log/no-ring.webp, label: 고리를 뺀 판, size: small }
+      - { src: /p/watch-face/log/batt-low.webp, label: 배터리가 적을 때, size: small }
+  - d: 10/24
+    t: 몇 시인지 한눈에
+    minus: 바늘이 흐린 숫자에 묻혀 몇 분인지 세기 어려웠다
+    plus: 분 눈금을 두르고 12, 3, 6, 9를 키우고 바늘을 늘였다
+    lesson: 정보를 더할 때는 필요한 때만 나타나는 쪽을 먼저 본다
+    shots:
+      - { src: /p/watch-face/log/ticks.webp, label: 눈금과 긴 바늘, size: small }
+      - { src: /p/watch-face/log/rain-only.webp, label: 비 올 때만 비구름, size: small }
+  - d: 10/24
+    t: 반투명한 바늘
+    minus: 흰 바늘이 밑에 깔린 숫자를 가렸다
+    plus: 다섯 단계를 찍어 견주고 59%로 낮췄다
+    lesson: 43%부터는 바늘이 회색 숫자와 섞여 안 보였다
+    shots:
+      - { src: /p/watch-face/log/hands-clear.webp, label: 비치는 바늘, size: small }
+  - d: 10/25
+    t: 숫자는 크게, 공기는 표정으로
+    minus: 가장 중요한 시각이 작고, 공기 상태는 글로 읽어야 했다
+    plus: 시각을 96에서 124로 키우고 단계마다 표정을 그렸다
+    shots:
+      - { src: /p/watch-face/log/big-digital.webp, label: 큰 숫자와 표정, size: small }
+  - d: 10/25
+    t: 바늘 색을 덜다
+    minus: 바늘 셋이 색이 다 달라 화면이 바빴다
+    plus: 시침과 분침은 무채색, 초침만 연한 분홍으로 바꿨다
+    lesson: 볼 일이 적은 초침이 진하면 오히려 거슬린다
+    shots:
+      - { src: /p/watch-face/log/hands-gray.webp, label: 연한 분홍 초침, size: small }
+  - d: 10/25
+    t: 네 칸을 두 기둥에
+    minus: 날짜와 디데이는 붙고 날씨와 표정은 벌어져 있었다
+    plus: 위아래 칸을 같은 세로줄 둘에 맞췄다
+    shots:
+      - { src: /p/watch-face/log/grid-before.webp, label: 맞추기 전, size: small }
+      - { src: /p/watch-face/log/grid.webp, label: 두 기둥, size: small }
+  - d: 10/25
+    t: 이번 시간이 얼마나 남았나
+    minus: 숫자를 밝히거나 키워도 지금 몇 시인지 눈에 안 띄었다
+    plus: 이번 시에서 다음 시까지 테두리에 띠를 깔았다
+    shots:
+      - { src: /p/watch-face/log/band-blue.webp, label: 파랑 띠, size: small }
+      - { src: /p/watch-face/log/band-teal.webp, label: 청록 띠, size: small }
+      - { src: /p/watch-face/log/band-left.webp, label: 사흘 뒤 남은 만큼만, size: small }
+  - d: 10/25
+    t: 꺼진 화면은 숫자만
+    plus: 눈금과 숫자 열둘, 바늘을 빼고 큰 시각만 남겼다
+    shots:
+      - { src: /p/watch-face/log/aod-first.webp, label: 첫 판, size: small }
+      - { src: /p/watch-face/log/aod-before.webp, label: 빼기 전, size: small }
+      - { src: /p/watch-face/log/aod.webp, label: 시각만, size: small }
+  - d: 10/29
+    t: 배터리는 막대 하나
+    minus: 숫자만 남긴 판은 하루도 안 돼 되돌렸다
+    plus: 다섯 칸으로 끊어 봤다가 이어진 막대 하나로 정했다
+    shots:
+      - { src: /p/watch-face/log/batt-num.webp, label: 숫자만, size: small }
+      - { src: /p/watch-face/log/batt-five.webp, label: 다섯 칸, size: small }
+      - { src: /p/watch-face/log/batt-now.webp, label: 막대 하나, size: small }
+  - d: 12/12
+    t: 두 번째 화면, 해의 길
+    minus: 바늘과 숫자 말고 시간을 읽는 다른 길이 궁금했다
+    plus: 아홉 가지를 그려 해가 하늘을 건너는 판을 골랐다
+    shots:
+      - { src: /p/watch-face/log/nine-ways.webp, label: 시간을 읽는 아홉 가지 }
+      - { src: /p/watch-face/log/sun-ways.webp, label: 해의 길 변형 아홉 }
+      - { src: /p/watch-face/log/sun-first.webp, label: 첫 해의 길, size: small }
+  - d: 12/12
+    t: 글꼴 열다섯
+    plus: 같은 화면에 입혀 견주고 끝이 둥근 Quicksand를 골랐다
+    shots:
+      - { src: /p/watch-face/log/fonts.webp, label: 글꼴 열다섯 }
+      - { src: /p/watch-face/log/sun-font.webp, label: Quicksand, size: small }
+  - d: 12/12
+    t: 구름과 비와 눈
+    minus: 키운 구름 아이콘과 띄엄띄엄한 빗금이 별로였다
+    plus: 다섯 가지씩 다시 그려 하늘 전체에 깔았다
+    shots:
+      - { src: /p/watch-face/log/weather-first.webp, label: 첫 구름과 비 }
+      - { src: /p/watch-face/log/weather-ideas.webp, label: 다섯 가지씩 }
+      - { src: /p/watch-face/log/weather.webp, label: 고른 넷을 시각마다 }
+  - d: 12/12
+    t: 날짜는 하늘, 배터리는 지평선
+    minus: 시각 아래 한 줄에 셋이 몰리고 하늘은 비어 있었다
+    plus: 날짜는 하늘 꼭대기, 기온은 해 옆, 배터리는 지평선으로 옮겼다
+    shots:
+      - { src: /p/watch-face/log/place-ideas.webp, label: 자리 시안 아홉 }
+      - { src: /p/watch-face/log/batt-ideas.webp, label: 배터리 시안 여덟 }
+      - { src: /p/watch-face/log/sky.webp, label: 옮긴 뒤, size: small }
+  - d: 12/14
+    t: 최저와 최고를 그 자리에
+    plus: 해 뜨는 끝에 최저, 오후 3시 자리에 최고를 점으로 찍었다
+    lesson: 밤에는 같은 길이 새벽으로 이어져 내일 최저만 남긴다
+    shots:
+      - { src: /p/watch-face/log/temp-ideas.webp, label: 최저와 최고 시안 }
+      - { src: /p/watch-face/log/temp-before.webp, label: 넣기 전, size: small }
+      - { src: /p/watch-face/log/temp.webp, label: 점 둘, size: small }
+  - d: 12/16
+    t: 비 오는 시간을 길 위에
+    plus: 앞으로 열두 시간 안에 비 오는 구간만 길을 파랗게 칠했다
+    shots:
+      - { src: /p/watch-face/log/rain-ideas.webp, label: 비 표시 시안 넷 }
+      - { src: /p/watch-face/log/rain-noon.webp, label: 오후에 비, size: small }
+      - { src: /p/watch-face/log/rain-night.webp, label: 밤에는 내일 확률, size: small }

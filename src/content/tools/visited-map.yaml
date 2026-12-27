@@ -1,0 +1,146 @@
+name: 가 본 곳
+nameEn: Visited Map
+line: 가 본 곳을 육각형으로 칠하고, 근처에 다시 가면 그때 찍은 사진을 알린다
+short: 갔던 곳을 다시 만나기
+kind: 안드로이드 앱과 웹 지도
+since: '2026. 12'
+status: 사용 중
+group: day
+icon: /p/visited-map/icon.svg
+problem:
+  t: 갤러리는 날짜로만 넘기게 돼 있다
+  s: 「거기서 찍은 사진」을 찾기 어렵고, 그 근처를 다시 지나도 전에 왔다는 걸 알려 주는 게 없었다.
+did:
+  t: 사진과 이동 기록을 지도에 칠했다
+  s: 50m 육각형마다 마지막으로 간 때를 색으로 칠한다. 앞으로 갈 곳과 찍을 사진은 폰이 직접 쌓는다.
+result:
+  t: 근처에 가면 그때 사진 세 장이 온다
+  s: 한 달 넘게 안 간 곳 120m 안에 들어오면 알린다. 아침에는 몇 년 전 오늘을 알림과 위젯으로 본다.
+screen:
+  src: /p/visited-map/now.png
+  alt: 가 본 곳 첫 화면. 위는 육각형으로 칠한 지도, 아래는 해마다의 이맘때 사진 카드
+  shape: phone
+  caption: 지어낸 방문 기록과 그림 사진으로 채운 화면
+  pins:
+    - { y: 30.5, t: 사진이 든 칸, s: '들른 곳은 사진, 사진이 없으면 이모지로 보인다. 누르면 그곳 카드가 뜬다' }
+    - { y: 43.5, t: 색은 마지막으로 간 때, s: '최근은 빨강, 오래될수록 노랑을 지나 파랑. 회청은 걸어서 지나간 길이다' }
+    - { y: 57, t: 번지는 색, s: '가운데 사진의 색이 아래 판에 번진다' }
+    - { y: 74, t: 해마다의 이맘때, s: '옆으로 밀면 다른 해, 누르면 사진이 화면을 채운다' }
+    - { y: 93.2, t: 단추 셋, s: '설정, 앨범, 내 위치' }
+day:
+  - when: 아침
+    time: '7:00'
+    t: 몇 년 전 이맘때를 본다
+    s: 소리 없는 알림이 오고, 홈 화면 위젯의 사진도 바뀐다
+    img: /p/visited-map/widget.png
+    fit: true
+  - when: 갔던 곳 근처에서
+    t: 그때 사진 세 장이 온다
+    s: 두 시간에 한 번까지만 울리고, 그만 받을 곳은 알림에서 바로 끈다
+    img: /p/visited-map/near.png
+    fit: true
+  - when: 돌아보고 싶을 때
+    t: 사진 속으로 들어간다
+    s: 내리면 한 곳씩, 누르면 다음 사진. 앞뒤 일주일을 이어서 본다
+    img: /p/visited-map/memory.png
+dayNote: 집과 회사 200m 안은 알리지 않는다. 밤 10시부터 오전 8시까지도 쉰다. 폰에서 쌓은 위치와 사진 자리는 앱 안에만 둔다.
+span: 12월 하순 닷새, 화면의 방문 기록과 사진은 모두 예시다
+log:
+  - d: 12/22
+    t: 웹 지도를 앱으로
+    minus: 웹 지도는 근처에 왔을 때 먼저 알려 주지 못했다
+    plus: 지도를 그대로 앱에 담고, 위치는 5분마다 모아 받는다
+    lesson: 날마다 지나는 자리는 추억이 아니라 소음이라 최근 한 달에 간 곳은 뺐다
+    shots:
+      - { src: /p/visited-map/log/web.webp, label: PC 웹 지도 }
+      - { src: /p/visited-map/log/first.webp, label: 첫 앱 화면 }
+      - { src: /p/visited-map/log/popup.webp, label: 곳을 누르면 }
+  - d: 12/24
+    t: 사진으로 다시 열기
+    minus: 지도와 날짜 목록이라 눌러도 그때 사진이 안 나왔다
+    plus: 육각형 사진에서 날짜별 사진과 그날 하루로 이어지게 했다
+    lesson: 가까운 가게에 사진을 다 붙이면 집에서 찍은 사진이 옆 가게 것이 된다
+    shots:
+      - { src: /p/visited-map/log/photo-map.webp, label: 육각형 사진 }
+      - { src: /p/visited-map/log/sheet.webp, label: 작은 창 }
+      - { src: /p/visited-map/log/by-day.webp, label: 날짜별 사진 }
+  - d: 12/25
+    t: 타일 안으로
+    minus: 큰 사진이 뒤 타일을 네 개쯤 덮어 색이 안 보였다
+    plus: 사진을 타일 크기로 줄이고 색은 테두리로 옮겼다
+    shots:
+      - { src: /p/visited-map/log/tiles.webp, label: 타일 크기 사진 }
+  - d: 12/25
+    t: 지도 틀 하나로
+    minus: 누르거나 줄일 때마다 0.5초씩 멈췄다
+    plus: 겹쳐 쓰던 지도 틀 둘을 하나로 줄이고 칸은 그래픽 칩이 그린다
+    lesson: 0.5초는 PC를 4배 느리게 해 잰 값이다. 부드러움은 폰에서 재야 한다
+  - d: 12/25
+    t: 앨범
+    minus: 갤러리에서는 거기서 찍은 사진을 찾기 어려웠다
+    plus: 위 지도에 보이는 곳의 사진만 아래에 모은다
+    shots:
+      - { src: /p/visited-map/log/album.webp, label: 지도 아래 사진 }
+  - d: 12/25
+    t: 화면 아이콘
+    minus: 손으로 그린 아이콘, 그중에도 네모 네 칸이 마음에 안 들었다
+    plus: 속을 채운 아이콘 세트 하나로 맞췄다
+    shots:
+      - { src: /p/visited-map/log/buttons-old.webp, label: 손그림, size: small }
+      - { src: /p/visited-map/log/buttons-new.webp, label: 채운 세트, size: small }
+  - d: 12/25
+    t: 사진 없는 해
+    minus: 1년 치 이맘때 카드의 31%가 사진 없이 비어 있었다
+    plus: 그날 간 가게의 블로그 사진, 없으면 그 자리 지도를 넣는다
+  - d: 12/25
+    t: 앱 아이콘
+    minus: 먹색 판의 육각형 셋은 가 본 곳으로 안 읽혔다
+    plus: 칠한 육각 칸에 핀 하나를 꽂았다
+    shots:
+      - { src: /p/visited-map/log/icon-1222.webp, label: 육각형 셋, size: icon }
+      - { src: /p/visited-map/log/icon-ideas.webp, label: 고르던 시안 넷 }
+      - { src: /p/visited-map/log/icon-1225.webp, label: 칸과 핀, size: icon }
+  - d: 12/25
+    t: 큰 사진 카드
+    minus: 작은 사진 격자는 찾는 화면이지 추억을 보는 화면이 아니었다
+    plus: 곳마다 큰 카드 한 장을 두고 손가락을 따라 넘어가게 했다
+    shots:
+      - { src: /p/visited-map/log/grid.webp, label: 사진 격자 }
+      - { src: /p/visited-map/log/big-card.webp, label: 큰 카드 }
+  - d: 12/25
+    t: 색이 있으면 간 곳
+    minus: 지나간 칸의 옅은 회색이 지도의 회색과 섞였다
+    plus: 땅과 공원 색을 지우고, 지나간 칸을 진한 회청으로 칠했다
+    shots:
+      - { src: /p/visited-map/log/gray-map.webp, label: 회색 지도 }
+      - { src: /p/visited-map/log/white-map.webp, label: 흰 지도 }
+  - d: 12/25
+    t: 지도를 한 단 연하게
+    minus: 검은 글자와 도로 번호가 칸보다 먼저 보였다
+    plus: 길과 이름을 옅게 하고 도로 번호를 뺐다
+    shots:
+      - { src: /p/visited-map/log/pale-map.webp, label: 연한 지도 }
+  - d: 12/25
+    t: 앞뒤 일주일
+    minus: 이맘때에서 하루만 골라 나머지 날이 안 보였다
+    plus: 앞뒤 일주일을 이어 넘기고, 도시는 진짜 경계로 나눈다
+    lesson: 가까운 것의 이름을 빌리면 경계에서 틀리는데, 그럴듯해 보여 안 드러난다
+    shots:
+      - { src: /p/visited-map/log/week.webp, label: 날짜 줄 }
+  - d: 12/26
+    t: 화면을 채우는 사진
+    minus: 쓸 만은 한데 있어 보이지 않았다
+    plus: 사진이 화면을 끝까지 채우고, 처음 화면에는 사진 색이 번진다
+    lesson: 번지는 색은 흐리게 하지 않고 사진을 6×6으로 줄였다 늘려 얻는다
+    shots:
+      - { src: /p/visited-map/now.png, label: 번지는 색 }
+      - { src: /p/visited-map/log/full.webp, label: 가득 찬 사진 }
+  - d: 12/26
+    t: 지도에서도 사진 속으로
+    minus: 지도에서 고르면 흰 창이 나와 다른 앱 같았다
+    plus: 사진 카드가 떠오르고, 위로 밀면 그대로 화면을 채운다
+    lesson: 자주 간 곳은 한 장면에 0.2초씩 걸려, 안 보이는 날은 그리지 않는다
+    shots:
+      - { src: /p/visited-map/log/white-sheet.webp, label: 흰 창 }
+      - { src: /p/visited-map/log/card.webp, label: 떠오른 카드 }
+      - { src: /p/visited-map/log/unfold.webp, label: 펼친 화면 }

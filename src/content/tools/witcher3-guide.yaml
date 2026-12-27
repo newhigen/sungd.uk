@@ -1,0 +1,94 @@
+name: 위쳐 3 길잡이
+nameEn: Witcher 3 Guide
+line: 게임 저장 파일을 읽어 지금 할 일과 갈 곳을 옆 태블릿에 띄운다
+short: 저장하면 할 일이 뜬다
+kind: 안드로이드 태블릿 앱
+since: '2026. 10'
+status: 완료
+group: game
+icon: /p/witcher3-guide/icon.svg
+problem:
+  t: 공략은 내가 어디까지 했는지 모른다
+  s: 지금 레벨, 가방, 지역에 맞는 대목은 내가 골라 읽어야 한다. 첫 회차라 무엇을 모르는지도 몰랐다.
+did:
+  t: 저장 파일에서 레벨, 가방, 위치를 읽었다
+  s: PC가 저장 파일을 읽고, 옆에 세운 태블릿이 할 일과 지도를 보여 준다. 모르는 것은 글이나 말로 묻는다.
+result:
+  t: 게임을 저장하면 할 일 순서가 바뀐다
+  s: 지금 가방에서 팔 것, 찍을 능력, 가까운 힘의 원천이 순서대로 선다. 장소가 있는 일은 지도에 같은 번호가 붙는다.
+screen:
+  src: /p/witcher3-guide/now.webp
+  alt: 위쳐 3 길잡이 첫 화면. 왼쪽에 지금 할 일 다섯 개, 오른쪽에 벨렌 지도와 같은 번호
+  shape: wide
+  caption: 비공식 팬 작업이며 CD PROJEKT RED의 승인이나 보증을 받지 않았다. 지도는 witcher3map.com(CC BY-NC-SA 4.0), 게임 그림은 CD PROJEKT RED.
+  pins:
+    - { y: 7, x: 21, t: 지금 지역과 레벨, s: 저장 파일에서 읽는다 }
+    - { y: 40, x: 32, t: 다음 한 걸음, s: 지금 찍을 능력과 까닭을 함께 적는다 }
+    - { y: 27, x: 51, t: 할 일과 같은 번호, s: 2번 할 일은 지도에서도 2번 }
+    - { y: 17, x: 93, t: 가까운 가게 찾기, s: '대장장이, 약초사, 상인, 보관함' }
+    - { y: 95.5, x: 60, t: 가는 길에 들를 곳, s: 가장 가까운 힘의 원천과 방향 }
+more:
+  - { src: /p/witcher3-guide/tree.webp, label: 능력 }
+  - { src: /p/witcher3-guide/fight.webp, label: 공략 }
+day:
+  - when: 마을에 들어와 저장할 때
+    t: 팔 것과 배울 것이 순서대로 선다
+    s: 차고 있는 검은 파는 목록에서 뺀다
+    img: /p/witcher3-guide/todo.webp
+  - when: 대장장이를 찾을 때
+    t: 가장 가까운 곳까지 선을 긋는다
+    s: 방향과 직선 거리도 함께 적는다
+    img: /p/witcher3-guide/map.webp
+  - when: 낯선 적을 만나기 전
+    t: 싸우는 순서 네 칸을 본다
+    s: 적을 고르면 달라지는 것만 노랗게 뜬다
+    img: /p/witcher3-guide/fight-big.webp
+span: 나흘 동안 화면을 네 번 갈았다. 옛 화면은 같은 저장 파일로 다시 띄워 찍었다
+log:
+  - d: 10/8
+    t: 저장 파일로 할 일 뽑기
+    minus: 공략은 내 레벨과 가방을 모른다
+    plus: PC 서버가 저장 파일을 읽고 태블릿 앱이 할 일과 지도를 띄웠다
+    shots:
+      - { src: /p/witcher3-guide/log/first.webp, label: 첫 배치 }
+  - d: 10/8
+    t: 묻고 답하기
+    plus: 태블릿에 말하면 PC가 받아쓰고, 지금 저장 내용을 아는 AI가 답한다
+  - d: 10/9
+    t: 떠 있는 판에서 공략집으로
+    minus: 할 일 다섯 개가 지도 어디인지 안 보였다
+    plus: 할 일에 번호를 매기고 지도에 같은 번호를 찍었다
+    shots:
+      - { src: /p/witcher3-guide/log/ideas1.webp, label: 화면 시안 넷 }
+      - { src: /p/witcher3-guide/log/book.webp, label: 공략집 }
+  - d: 10/9
+    t: 할 일, 대화, 소식을 탭으로
+    minus: 왼쪽 한 단에 할 일과 대화가 섞였다
+    plus: 한 번에 하나만 보이게 나누고 1번 할 일을 크게 세웠다
+    shots:
+      - { src: /p/witcher3-guide/log/ideas2.webp, label: 다음 시안 넷 }
+      - { src: /p/witcher3-guide/log/tabs.webp, label: 탭 }
+  - d: 10/9
+    t: 공략 탭
+    plus: 적을 고르면 싸우는 순서 안에서 달라지는 것만 바뀐다
+    shots:
+      - { src: /p/witcher3-guide/log/guide.webp, label: 첫 공략 탭 }
+      - { src: /p/witcher3-guide/log/ideas-guide.webp, label: 공략 시안 넷 }
+  - d: 10/9
+    t: 탭이 오른쪽을 정한다
+    minus: 싸우는 법을 읽는 동안 화면의 3분의 2가 안 읽는 지도였다
+    plus: 공략은 순서를, 대화는 답을, 능력은 나무를 오른쪽에 크게 띄운다
+    lesson: 지도는 어디로 갈지 정할 때만 쓸모가 있다
+    shots:
+      - { src: /p/witcher3-guide/log/ideas-map.webp, label: 지도 자리 시안 }
+      - { src: /p/witcher3-guide/log/stage.webp, label: 크게 뜬 공략 }
+  - d: 10/10
+    t: 공략을 그림으로
+    plus: 위에서 본 싸움터, 도는 고리, 박자 띠, 약점 카드로 그려 봤다
+    shots:
+      - { src: /p/witcher3-guide/log/ideas-fight.webp, label: 그림 시안 넷 }
+  - d: 10/11
+    t: 지도 위 가게 단추
+    plus: 가게 종류를 누르면 가장 가까운 곳까지 선을 긋고 거리를 적는다
+    shots:
+      - { src: /p/witcher3-guide/log/chips.webp, label: 가게 단추 }

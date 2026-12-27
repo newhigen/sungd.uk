@@ -1,0 +1,160 @@
+name: 할 일
+nameEn: Todo
+line: 할 일과 일정을 하루 시간표 하나로 보고, 정한 시각에 폰이 스스로 울린다
+short: 오늘 할 일을 시간표로
+kind: 안드로이드 앱
+since: '2026. 12'
+status: 사용 중
+group: day
+icon: /p/todo-app/icon.svg
+problem:
+  t: 쓰던 할 일 앱이 손에 안 맞았다
+  s: 화면과 선택지 배치가 마음에 안 들었고, 폰에 적은 일이 PC에서 하던 일과 이어지지 않았다.
+did:
+  t: 하루를 시간표로 세우고 지난 일을 따로 모았다
+  s: 목록은 PC에 하나만 두고, 울릴 시각은 폰이 스스로 잡는다. 세 번째 미루면 무엇이 걸리는지 묻는다.
+result:
+  t: 지난 일도 단추 하나로 오늘에 끼운다
+  s: 다음 빈 시각이 단추에 적혀 있다. 구글 일정이 있는 시간은 피하고, PC가 꺼져 있어도 울린다.
+screen:
+  src: /p/todo-app/now.png
+  alt: 할 일 첫 화면. 위에 하루 띠와 시간표, 가운데 지난 일 셋, 아래에 두 주 달력
+  shape: phone
+  caption: 예시 할 일로 채운 화면
+  pins:
+    - { y: 12.5, t: 하루 띠, s: '진한 칸은 할 일, 파란 칸은 일정. 빈 데를 누르면 그 시각으로 적는다' }
+    - { y: 21.5, t: 꼭 할 일은 빨간 동그라미, s: '우선순위 네 단계 대신 이것 하나만 둔다' }
+    - { y: 49.5, t: 지난 일은 따로, s: '오늘 셋, 지난 일 셋으로 나눠 센다' }
+    - { y: 58.5, t: 다음 빈 시각, s: '누르면 오늘 11시로 들어가고 남은 단추가 다음 시각으로 바뀐다' }
+    - { y: 81, t: 두 주 달력, s: '할 일을 끌어다 놓으면 그날로 간다' }
+    - { y: 89.2, t: 보기 셋, s: '목록, 이레 시간표, 다섯 주 달력' }
+day:
+  - when: 정한 시각
+    time: '12:15'
+    t: 폰이 한 번 울린다
+    s: 안 누르면 한 시간 뒤 한 번 더. 알림에서 바로 끝내거나 내일로 보낸다
+    img: /p/todo-app/alarm.png
+    fit: true
+  - when: 못 한 일이 쌓였을 때
+    t: 빈 시각 단추를 누른다
+    s: 창을 열어 날짜와 시각을 고르지 않아도 오늘 시간표에 들어간다
+    img: /p/todo-app/overdue.png
+    fit: true
+  - when: 약속을 잡기 전
+    t: Week에서 빈 때를 찾는다
+    s: 할 일과 구글 일정이 한 시간표에 있다. 빈 칸을 누르면 그 시각으로 적는다
+    img: /p/todo-app/now-week.png
+dayNote: 안 끝낸 일은 밤 11시 30분에 내일로 넘어간다. 토요일에는 날짜 없는 일에서 셋만 골라 정리한다.
+span: 12월 하순 여드레, 화면의 할 일과 일정은 모두 예시다
+log:
+  - d: 12/19
+    t: 첫 판
+    minus: 쓰던 앱은 화면과 선택지 배치가 손에 안 맞았다
+    plus: 하루 한 줄 목록과 두 주 달력, 세 번째 미룰 때 묻는 창을 만들었다
+    lesson: 알림은 서버가 밀지 않고 폰이 잡아야 PC가 꺼져도 울린다
+    shots:
+      - { src: /p/todo-app/log/kinds.webp, label: 화면 형식 넷 }
+      - { src: /p/todo-app/log/styles.webp, label: 스타일 넷 }
+      - { src: /p/todo-app/log/first.webp, label: 첫 화면 }
+      - { src: /p/todo-app/log/ask.webp, label: 세 번째 미룰 때 }
+  - d: 12/20
+    t: 추가 창
+    minus: 한 줄에 다 적으니 설명과 프로젝트를 넣을 자리가 없었다
+    plus: 날짜, 알림, 꼭, 반복을 칩으로 둔 창을 띄운다
+    shots:
+      - { src: /p/todo-app/log/add.webp, label: 추가 창 }
+  - d: 12/20
+    t: 마감
+    minus: 안 한 일이 밤마다 넘어가, 넘기면 안 되는 일도 조용히 밀렸다
+    plus: 할 날과 따로 마감을 두고 전날과 그날 더 울린다
+  - d: 12/20
+    t: 오늘 먼저
+    minus: 줄마다 두꺼운 카드라 오늘과 다음 주가 똑같이 보였다
+    plus: 오늘만 색 판에 크게 세우고 다음 날부터는 한 줄로 적었다
+    shots:
+      - { src: /p/todo-app/log/today-ideas.webp, label: 첫 화면 시안 넷 }
+      - { src: /p/todo-app/log/today-first.webp, label: 오늘만 큰 판 }
+  - d: 12/21
+    t: 할 일 창 줄이기
+    minus: 끝내거나 미루려고 열었는데 단추가 열다섯 개였다
+    plus: 옮기기와 「했어」만 남기고 나머지는 연필 안에 넣었다
+    shots:
+      - { src: /p/todo-app/log/sheet-many.webp, label: 단추 열다섯 }
+      - { src: /p/todo-app/log/sheet-ideas.webp, label: 줄이는 시안 }
+      - { src: /p/todo-app/log/sheet-small.webp, label: 줄인 창 }
+  - d: 12/21
+    t: 할 일마다 칸 하나
+    minus: 줄 사이가 빈 칸뿐이라 할 일끼리 경계가 안 보였다
+    plus: 옅은 칸에 하나씩 담고 동그라미를 엄지가 닿는 오른쪽에 뒀다
+    shots:
+      - { src: /p/todo-app/log/cell-ideas.webp, label: 줄 나누는 시안 넷 }
+      - { src: /p/todo-app/log/cells.webp, label: 칸 하나씩 }
+  - d: 12/21
+    t: 먹과 귤
+    minus: 보라 하나에서 진하기를 섞어 색을 만들어 쓰고 있었다
+    plus: 판은 먹색, 강조는 귤색 하나로 정했다
+    shots:
+      - { src: /p/todo-app/log/color-ideas.webp, label: 색 시안 여섯 }
+      - { src: /p/todo-app/log/ink.webp, label: 먹색 판 }
+  - d: 12/22
+    t: 모래색 판
+    minus: 밝은 화면에서 오늘 판만 검정이라 위아래가 다른 앱 같았다
+    plus: 밝을 때는 모래색, 어두울 때는 먹색으로 둔다
+    shots:
+      - { src: /p/todo-app/log/sand.webp, label: 모래색 판 }
+  - d: 12/25
+    t: 밀어서 지우기
+    minus: 지우려면 창을 열고 연필까지 눌러야 했다
+    plus: 왼쪽으로 밀면 내일과 지우기가 나오고, 5초 안에 되돌릴 수 있다
+    shots:
+      - { src: /p/todo-app/log/swipe.webp, label: 왼쪽으로 민 줄 }
+  - d: 12/25
+    t: 지난 일 따로
+    minus: 지난 일과 오늘 일을 합쳐 「9 today」로 셌다
+    plus: 살구색 판에 지난 일만 모으고 수도 따로 센다
+    shots:
+      - { src: /p/todo-app/log/overdue-ideas.webp, label: 모으는 시안 넷 }
+      - { src: /p/todo-app/log/overdue.webp, label: 따로 한 판 }
+  - d: 12/25
+    t: 귤색 종
+    minus: 색을 바꾼 뒤에도 아이콘만 보라 얼굴이었다
+    plus: 귤색 판에 울리는 종과 체크를 그렸다
+    shots:
+      - { src: /p/todo-app/log/icon-1219.webp, label: 보라 얼굴, size: icon }
+      - { src: /p/todo-app/log/icon-1225.webp, label: 귤색 종, size: icon }
+  - d: 12/25
+    t: 오늘은 시간표로
+    minus: 단추 일곱 개에서 시각을 고르고, 오늘 언제가 비었는지 몰랐다
+    plus: 빈 시간을 칸으로 세우고 날짜와 시각을 한 판에서 고르게 했다
+    lesson: 적어 온 시각 273개를 세니 잦은 여섯 개로도 25%뿐이었다
+    shots:
+      - { src: /p/todo-app/log/timetable.webp, label: 오늘 시간표 }
+      - { src: /p/todo-app/log/pick.webp, label: 고르기 판 }
+  - d: 12/25
+    t: 빈 날도 한 줄로
+    minus: 목록 위 요일 띠가 달력의 점과 같은 말을 두 번 했다
+    plus: 띠를 빼고 빈 날을 빈 칸 한 줄로 세웠다
+    shots:
+      - { src: /p/todo-app/log/week-strip.webp, label: 요일 띠 }
+      - { src: /p/todo-app/log/free-days.webp, label: 빈 날 한 줄 }
+  - d: 12/25
+    t: 길게 눌러 옮기기
+    minus: 마감 하나 빼는 데 세 번을 눌러야 했다
+    plus: 길게 누르면 날짜, 시각, 지우기가 그 자리에 뜬다
+    shots:
+      - { src: /p/todo-app/log/menu.webp, label: 길게 누른 메뉴 }
+  - d: 12/25
+    t: 구글 일정
+    minus: 약속이 있는 시간도 비었다고 나왔다
+    plus: 일정을 파란 칸으로 같이 세우고 이레와 다섯 주 보기를 더했다
+    shots:
+      - { src: /p/todo-app/log/events.webp, label: 일정이 든 오늘 }
+      - { src: /p/todo-app/log/week.webp, label: Week }
+      - { src: /p/todo-app/log/month.webp, label: Month }
+  - d: 12/26
+    t: 하루 띠
+    minus: 빈 시간 칸이 할 일 사이에 서서 할 일과 헷갈렸다
+    plus: 칸을 없애고 제목 아래 띠 하나로 옮겼다. 화면도 80%로 줄였다
+    shots:
+      - { src: /p/todo-app/log/gap-ideas.webp, label: 빈 때 보이는 시안 }
+      - { src: /p/todo-app/now.png, label: 하루 띠 }
