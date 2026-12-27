@@ -18,9 +18,10 @@ async function init(){
   const [song,cafe]=await Promise.all(['song','cafe'].map(load));
   const end=ctx.createDynamicsCompressor();end.threshold.value=-5;end.ratio.value=20;end.attack.value=.002;end.connect(ctx.destination);
   const bus=()=>{const g=ctx.createGain();g.gain.value=0;g.connect(end);return g};raw=bus();wet=bus();bed=bus();
-  const mono=ctx.createGain(),hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter(),room=ctx.createConvolver();
-  mono.channelCount=1;mono.channelCountMode='explicit';hp.type='highpass';hp.frequency.value=80;lp.frequency.value=9000;room.normalize=false;room.buffer=roomIR();
-  mono.connect(hp).connect(lp).connect(wet);lp.connect(room).connect(wet);
+  const mono=ctx.createGain(),hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter(),pk=ctx.createBiquadFilter(),room=ctx.createConvolver(),far=ctx.createGain();
+  mono.channelCount=1;mono.channelCountMode='explicit';hp.type='highpass';hp.frequency.value=110;lp.frequency.value=6500;pk.type='peaking';pk.frequency.value=2200;pk.gain.value=-3;far.gain.value=2;room.normalize=false;room.buffer=roomIR();
+  mono.connect(hp).connect(lp).connect(pk).connect(wet);pk.connect(room).connect(far).connect(wet);
+  [[.023,.2,-.7],[.047,.15,.7],[.083,.1,-.4]].forEach(([t,g,x])=>{const d=ctx.createDelay(.2),v=ctx.createGain(),p=ctx.createStereoPanner();d.delayTime.value=t;v.gain.value=g;p.pan.value=x;pk.connect(d).connect(v).connect(p).connect(wet)});
   // mp3 앞뒤의 빈칸이 고리에 들어오지 않게 안쪽만 돈다. cafe.mp3 는 40초 고리 앞뒤로 .5초씩 더 있다
   const loop=(b,from,to,...out)=>{const s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=from;s.loopEnd=to;out.forEach(o=>s.connect(o));s.start(0,from)};
   loop(song,0,song.duration-.06,raw,mono);loop(cafe,.25,40.25,bed);
@@ -31,7 +32,7 @@ async function go(k){
   if(on)ctx.resume();
   try{await(ready??=init())}catch{ready=null;on='';draw();return}
   // 크기는 확장의 「보통」 비율. 두 소리가 같은 크기로 들리게 맞췄다
-  for(const [g,v] of [[raw,on==='raw'&&1.3],[wet,on==='cafe'&&.84],[bed,on==='cafe'&&.85]])g.gain.setTargetAtTime(v||0,ctx.currentTime,.12);
+  for(const [g,v] of [[raw,on==='raw'&&1.3],[wet,on==='cafe'&&.68],[bed,on==='cafe'&&.85]])g.gain.setTargetAtTime(v||0,ctx.currentTime,.12);
   if(!on)sleep=setTimeout(()=>ctx.suspend(),900);
 }
 function draw(){halves.forEach(h=>{const o=h.dataset.go===on,b=h.querySelector('.play');h.classList.toggle('on',o);b.setAttribute('aria-pressed',o);b.querySelector('path').setAttribute('d',o?'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z':'M8 5v14l11-7z');b.lastElementChild.textContent=o?'멈추기':'들어 보기'})}
