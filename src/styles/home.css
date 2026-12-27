@@ -87,10 +87,9 @@ a.mini { padding: 5px 0; }
 .mini small { display: block; color: var(--t4); font-size: 12px; }
 a.mini:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
 
-/* 도구는 갈래마다 한 줄, 이름 칩으로. 설명은 올리면 뜨고, 안 쓰는 것은 all 로 본다 */
+/* 도구는 갈래마다 한 줄, 이름 칩으로. 설명은 올리면 뜬다. 맨 아래 .mo 는 아이콘만이고 올리면 이름이 뜬다 */
 .pn .tl-gr { grid-template-columns: 117px minmax(0, 1fr); gap: 20px; padding: 0; }
 .pn .tl-gr + .tl-gr { margin-top: 12px; }
-.pn .tl-gl span, .pn .tl-tg .ln { display: none; }
 .pn .tl-gl { display: flex; align-items: center; min-height: 34px; }
 .pn .tl-gl b { font-size: 13.5px; line-height: 17px; }
 .pn .tl-tg { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -98,6 +97,8 @@ a.mini:hover span:last-child { text-decoration: underline; text-underline-offset
 .pn .tl-tg > a:hover { background: var(--bg3); }
 .pn .tl-tg b { font-size: 13px; font-weight: 500; line-height: 1; color: var(--t2); }
 .pn .tl-tg .sx-ic { width: 22px; height: 22px; font-size: 12px; background: none; }
+.pn .tl-tg.mo > a { width: 34px; padding: 0; justify-content: center; }
+.pn .tl-tg.mo .sx-ic { flex: none; }
 
 .pal { position: fixed; inset: 0; background: rgba(10, 12, 16, .35); display: none; align-items: flex-start; justify-content: center; padding-top: 14vh; z-index: 9; }
 .pal.on { display: flex; }
@@ -155,13 +156,15 @@ a, button { transition: color .15s, background-color .15s, transform .2s cubic-b
   .sec:has(+ .tl-gr) { margin-bottom: 12px; }
   .pn .tl-gr { grid-template-columns: 64px minmax(0, 1fr); gap: 8px; }
   .pn .tl-gr + .tl-gr { margin-top: 10px; }
-  .pn .tl-tg > a:nth-child(n + 4) { display: none; }
   .pn .tl-gl { min-height: 30px; }
   .pn .tl-gl b { font-size: 12px; line-height: 15px; }
   .pn .tl-tg { gap: 5px; }
   .pn .tl-tg > a { gap: 5px; height: 30px; padding: 0 9px 0 6px; border-radius: 8px; }
   .pn .tl-tg b { font-size: 12.5px; }
   .pn .tl-tg .sx-ic { width: 20px; height: 20px; font-size: 11px; }
+  .pn .tl-tg.mo { flex-wrap: nowrap; gap: 4px; }
+  .pn .tl-tg.mo > a { width: 26px; height: 28px; }
+  .pn .tl-tg.mo .sx-ic { width: 18px; height: 18px; }
   .sec + .mini.ed { margin-top: -2px; }
   .sec h2, .log .lh span { font: 400 12.5px/26px var(--mono); height: 26px; }
   .row { gap: 12px; }
