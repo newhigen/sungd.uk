@@ -27,6 +27,7 @@ src/layouts/Shell.astro     도구와 노트가 같이 쓰는 틀(⌘K, 글꼴)
 src/components/About.astro  소개 (/about, /en/about). 도구 문장은 이 파일의 DAY(지금도 쓰는 것만), 책 표지는 src/data/shelf.ts 가 독서 기록에서 읽는다
 src/components/Activity.astro  활동 (/activity, /activity/en). 내용은 src/data/activity.ts
 src/components/Cv.astro     이력서 (/cv, /cv/en). 내용은 src/data/cv.ts, 모양과 인쇄(PDF)는 src/styles/cv.css
+public/share/               홈, 소개, 이력서 링크를 공유할 때 뜨는 그림. npm run share 가 굽는다. 회사나 기간은 scripts/build-share.mjs 에 따로 적혀 있다
 public/cv/                  이력서 PDF. npm run cv-pdf 가 /cv 를 인쇄해 굽는다. 내용이나 모양을 고치면 다시 굽는다
 public/kagong/           카공 소개와 개인정보 안내. 손으로 관리하는 HTML
 ```
