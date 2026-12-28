@@ -20,7 +20,7 @@ const { lang, paths, here, title, description, ogTitle, ogDescription, ogType = 
 const en = lang === 'en';
 const url = (p: string) => new URL(p, Astro.site).href;
 // 링크를 공유할 때 뜨는 그림. scripts/build-share.mjs 가 굽는다. 새로 구우면 ?v= 를 올린다
-const share = url(`/share/${here === 'about' || here === 'cv' ? here : 'home'}-${en ? 'en' : 'ko'}.png?v=1`);
+const share = url(`/share/${here === 'about' || here === 'cv' ? here : 'home'}-${en ? 'en' : 'ko'}.png?v=2`);
 const alt = en ? paths.ko : paths.en;
 const activity = en ? ['Activity', '/activity/en/'] : ['활동', '/activity/'];
 
