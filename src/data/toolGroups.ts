@@ -11,3 +11,6 @@ export const GROUPS = [
   { id: 'money', name: { ko: '돈과 결정', en: 'Money and decisions' }, sub: { ko: '쓰고 고를 때 보는 것', en: 'Checked before I spend or choose' } },
   { id: 'career', name: { ko: '커리어', en: 'Career' }, sub: { ko: '채용 시장을 보는 것', en: 'Watching the job market' } },
 ] as const;
+
+// 목록 맨 위에 작은 앱 화면과 함께 서는 대표 여섯. 데모가 있는 도구만 된다
+export const TOP = ['pack-up', 'now-web', 'subway-seat', 'kagong', 'maccal', 'pillbox'];

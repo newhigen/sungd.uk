@@ -60,6 +60,32 @@ export const DESK: Record<string, ['web' | 'ext' | 'app', string]> = {
 // 다른 도구의 데모 안에 들어 있는 도구. 대화창은 Now 를 열고 대화를 하나 띄운다
 export const INSIDE: Record<string, string> = { 'session-tabs': 'now-web' };
 
+// 도구 글 위에 앱 하나만 띄울 때의 크기와 주소. 한달은 홈 화면에 사는 위젯이라 없다(/demo 로 간다)
+export interface Single { dev: 'p' | 't' | 'w' | 'c'; w: number; h: number; src: string; thumb: string; chat?: '' ; back?: boolean }
+const BOX: Record<string, [number, number]> = {
+  'now-web': [1373, 803],
+  maccal: [1080, 678],
+  switchboard: [780, 522],
+  'galaxy-voice-bridge': [500, 302],
+  'claude-watch': [860, 626],
+  'mac-like': [1000, 686],
+};
+const WATCH: Record<string, string> = { 'watch-face': 'w-face', 'watch-workout': 'w-watch-workout' };
+export function single(slug: string): Single | undefined {
+  const k = INSIDE[slug] || slug;
+  if (!APPS[k] || k === 'wallcal') return;
+  const dev = APPS[k][2];
+  const [w, h] = BOX[k] || { p: [360, 748], w: [432, 432], t: [1480, 924], c: [1204, 704] }[dev];
+  const site = DESK[k]?.[1].endsWith('.sungd.uk');
+  return {
+    dev, w, h,
+    src: site ? `https://${DESK[k][1]}/` : `/demo/apps/${WATCH[k] || k}.html`,
+    thumb: `/demo/t/${k}.webp`,
+    chat: slug === 'session-tabs' ? '' : undefined,
+    back: k === 'watch-workout',
+  };
+}
+
 const keys = Object.keys(APPS);
 export const GROUPS = [
   { cmd: 'phone', name: '폰', apps: keys.filter((k) => APPS[k][2] === 'p') },

@@ -4,7 +4,8 @@
 자료 형식은 `src/content.config.ts` 의 `tools`, 그리는 쪽은 `src/pages/tools/[slug]/index.astro`.
 그림은 `public/p/<슬러그>/` 에 둔다.
 `nameEn` 은 영문 홈에 뜨는 이름이다.
-목록에는 `name` 과 `short`(열여섯 자까지 한 줄)만 뜬다. `status` 가 「사용 중」이 아니면 카드 대신 그 아래 작은 줄에 상태 칩과 함께 선다.
+목록에는 갈래마다 `name` 만 뜨고 `short`(열여섯 자까지 한 줄)는 마우스를 올리면 보인다. `status` 가 「사용 중」이 아니면 갈래의 뒤쪽에 옅게 선다.
+맨 위 대표 여섯은 `src/data/toolGroups.ts` 의 `TOP` 이고, 여기에는 `short` 와 데모 그림(`public/demo/t/`)이 같이 뜬다.
 
 ## 절마다 답하는 질문
 

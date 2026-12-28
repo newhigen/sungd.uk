@@ -8,7 +8,7 @@ import '../styles/motion.css';
   (() => {
     const mark = (path) => {
       document.querySelectorAll('.fx-go').forEach((a) => a.classList.remove('fx-go'));
-      const a = path && document.querySelector(`.tl-tg a[href="${path}"]`);
+      const a = path && document.querySelector(`:is(.tl-tg, .tl-top, .tl-names) a[href="${path}"]`);
       if (a) a.classList.add('fx-go');
     };
     const path = (e) => e && e.url && new URL(e.url).pathname;

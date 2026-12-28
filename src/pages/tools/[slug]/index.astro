@@ -6,7 +6,8 @@ import { readFile } from 'node:fs/promises';
 import Shell from '../../../layouts/Shell.astro';
 import ToolIcon from '../../../components/ToolIcon.astro';
 import ToolMotion from '../../../components/ToolMotion.astro';
-import { APPS, INSIDE } from '../../../data/demo';
+import ToolDemo from '../../../components/ToolDemo.astro';
+import { APPS, INSIDE, single } from '../../../data/demo';
 import '../../../styles/tool.css';
 
 export async function getStaticPaths() {
@@ -17,6 +18,7 @@ const d = entry.data, slug = entry.id;
 const long = !!((await getEntry('making', slug)) || (await getEntry('why', slug)));
 const three = [['문제', d.problem], ['한 것', d.did], ['결과', d.result]] as const;
 const s = d.screen;
+const demo = single(slug);
 const hasScreen = !!s || d.more.length > 0;
 // 그림 비율을 미리 재서 한 줄에 같은 높이로 세운다. 아주 긴 그림은 위쪽만 보인다.
 // 높이는 내용에 맞춘다 — 아이콘은 작게, 위젯과 워치는 중간, 폰 화면은 크게
@@ -50,10 +52,15 @@ const log = await Promise.all(d.log.map(async (x) => {
         <span class="m">{d.since}{d.until ? ` – ${d.until}` : d.status === '사용 중' ? '부터' : ''}</span>
         {d.status !== '사용 중' && <span>{d.status}{d.ended && ` — ${d.ended}`}</span>}
         {d.link && <a href={d.link.href}>{d.link.label}</a>}
-        {(APPS[slug] || INSIDE[slug]) && <a href={`/demo/#${slug}`}>데모 열기</a>}
       </div>
     </div>
+    {(APPS[slug] || INSIDE[slug]) && (
+      <a class="tl-go" href={`/demo/#${slug}`} data-demo={demo && ''}>
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L11 6z" fill="currentColor" /></svg>데모 보기
+      </a>
+    )}
   </header>
+  {demo && <ToolDemo demo={demo} name={d.name} />}
 
   <h2 class="sx-sh" id="glance"><span>$</span> cat <b>readme.md</b><i># 한눈에</i></h2>
   <div class="tl-three">

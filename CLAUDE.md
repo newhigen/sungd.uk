@@ -15,7 +15,7 @@ npm run cv-pdf    # 이력서 PDF 다시 굽기 (public/cv/sungduk-cho-cv.pdf)
 ```
 src/components/Home.astro   홈. 내용은 src/data/home.ts (경력, 학력, 고른 도구)
 src/content/tools/          도구 한 편 = YAML 하나. 쓰는 법은 docs/tools.md
-src/components/ToolGroups.astro  도구 목록의 갈래와 도구 카드. 갈래는 src/data/toolGroups.ts. 홈의 도구 줄은 src/data/home.ts 의 HOME_ROWS
+src/components/ToolGroups.astro  도구 목록. 위에 대표 여섯, 아래에 갈래마다 이름. 갈래와 대표는 src/data/toolGroups.ts. 홈의 도구 줄은 src/data/home.ts 의 HOME_ROWS
 src/styles/motion.css     도구 목록과 한 편의 움직임. 동작은 src/scripts/motion.ts
 src/content/{why,making}/   개발기 전체(/tools/<슬러그>/log). 옛 부품은 src/legacy/
 src/content/notes/          노트 (/notes)
