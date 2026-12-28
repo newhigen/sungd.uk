@@ -85,6 +85,13 @@
     height: 100%;
     background: transparent;
   }
+  /* Now 는 폭 1360px 부터 지도를 양쪽으로 편다 */
+  .fr[data-k='now-web'] iframe {
+    width: 114%;
+    height: 114%;
+    transform: scale(calc(1 / 1.14));
+    transform-origin: 0 0;
+  }
   .fr > .spl {
     position: absolute;
     inset: 0;

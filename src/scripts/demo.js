@@ -1,6 +1,6 @@
 // 앱 데모(/demo)의 가상 기기. 폰, 태블릿, 시계, 노트북을 그리고 앱 화면(public/demo/apps/)을 <iframe> 으로 담는다.
 // 앱과 postMessage 로 주고받는 약속은 docs/demo.md. 앱 목록은 src/data/demo.ts, 모양은 src/styles/demo.css.
-import { APPS, DESK } from '../data/demo.ts';
+import { APPS, DESK, INSIDE } from '../data/demo.ts';
 
 const N = APPS,
   PC = DESK,
@@ -174,6 +174,13 @@ function frame(id, file, host, k, cls = '') {
   return f;
 }
 const post = (f, m) => f && f.ok && f.i.contentWindow.postMessage(m, '*');
+// 도구 글의 「Now 대화창」에서 왔으면 Now 가 준비된 뒤 대화를 연다
+function chat() {
+  const f = FM.get('c:now-web');
+  if (!CHAT || !f?.ok) return;
+  CHAT = 0;
+  post(f, { type: 'chat' });
+}
 const vis = (f) => f.id[0] === 'h' || f.el.classList.contains('on');
 let TICK = 0;
 function tell() {
@@ -193,6 +200,7 @@ addEventListener('message', (e) => {
     f.ok = 1;
     f.el.classList.add('ok');
     post(f, ctx());
+    chat();
     if (f.id === 'w:gym' && S.fast) post(f, { type: 'speed', v: 5 });
   } else if (T === 'bar') {
     f.bar = m;
@@ -638,7 +646,12 @@ function toWall() {
   draw();
   scrollTo(0, WY);
 }
+let CHAT = 0;
 function show(k, push = 1) {
+  if (INSIDE[k]) {
+    k = INSIDE[k];
+    CHAT = 1;
+  }
   if (!N[k]) return false;
   const first = S.wall;
   if (first) WY = scrollY;
@@ -648,6 +661,7 @@ function show(k, push = 1) {
   if (PC[k]) {
     copen(k);
     go(k, push, first);
+    chat();
     return true;
   }
   S.day = null;
