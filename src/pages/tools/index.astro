@@ -13,8 +13,7 @@ const nOn = all.filter(active).length;
   <ToolMotion slot="head" />
   <div id="tl-list">
     <div class="tl-bar">
-      <h1 class="sx-sh"><span>$</span> ls <b>tools/</b><i># 만든 도구 {all.length}</i></h1>
-      <a href="/demo/">데모 모두 보기</a>
+      <h1 class="sx-sh"><span>$</span> ls <b>tools/</b></h1>
     </div>
     <ToolGroups tools={all.map((t) => ({ ...t.data, id: t.id, pad: t.data.iconPad }))} />
   </div>
