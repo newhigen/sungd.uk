@@ -1,7 +1,7 @@
 // 같은 곡을 원래 소리와 카페 소리로 견준다. 카페 소리는 확장(offscreen.js)의 「카페」 스피커와 「오후」 분위기를 옮긴 것
 const $=q=>document.querySelector(q),halves=[...document.querySelectorAll('.half')];
 let ctx,raw,wet,bed,ready,on='',sleep;
-const SRC={song:'snd/song.mp3',cafe:'snd/cafe.mp3'},load=n=>fetch(SRC[n]).then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b));
+const SRC={song:'snd/song.mp3?v=2',cafe:'snd/cafe.mp3'},load=n=>fetch(SRC[n]).then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b));
 // 방 울림(좌우 따로, 에너지 1)
 function roomIR(){
   const fs=ctx.sampleRate,n=Math.floor(fs*1.1),buf=ctx.createBuffer(2,n,fs),gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
@@ -22,9 +22,9 @@ async function init(){
   mono.channelCount=1;mono.channelCountMode='explicit';hp.type='highpass';hp.frequency.value=110;lp.frequency.value=6500;pk.type='peaking';pk.frequency.value=2200;pk.gain.value=-3;far.gain.value=2;room.normalize=false;room.buffer=roomIR();
   mono.connect(hp).connect(lp).connect(pk).connect(wet);pk.connect(room).connect(far).connect(wet);
   [[.023,.2,-.7],[.047,.15,.7],[.083,.1,-.4]].forEach(([t,g,x])=>{const d=ctx.createDelay(.2),v=ctx.createGain(),p=ctx.createStereoPanner();d.delayTime.value=t;v.gain.value=g;p.pan.value=x;pk.connect(d).connect(v).connect(p).connect(wet)});
-  // mp3 앞뒤의 빈칸이 고리에 들어오지 않게 안쪽만 돈다. cafe.mp3 는 40초 고리 앞뒤로 .5초씩 더 있다
-  const loop=(b,from,to,...out)=>{const s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=from;s.loopEnd=to;out.forEach(o=>s.connect(o));s.start(0,from)};
-  loop(song,0,song.duration-.06,raw,mono);loop(cafe,.25,40.25,bed);
+  // mp3 앞뒤의 빈칸이 고리에 들어오지 않게 안쪽만 돈다. song.mp3 는 35.878초, cafe.mp3 는 40초 고리 앞뒤로 .5초씩 더 있다
+  const loop=(b,from,to,at,...out)=>{const s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=from;s.loopEnd=to;out.forEach(o=>s.connect(o));s.start(0,at)};
+  loop(song,.25,36.128,.5,raw,mono);loop(cafe,.25,40.25,.25,bed);
 }
 async function go(k){
   on=on===k?'':k;draw();clearTimeout(sleep);
