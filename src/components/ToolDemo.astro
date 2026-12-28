@@ -1,0 +1,84 @@
+---
+// 도구 글 위에 앱 데모를 띄운다. 앱 화면은 public/demo/apps/ 의 것이고, 단추를 누를 때 받는다.
+// 스크립트가 안 돌면 단추는 /demo 로 가는 링크다
+import '../styles/tool-demo.css';
+import type { Single } from '../data/demo';
+interface Props { demo: Single; name: string }
+const { demo, name } = Astro.props;
+const { dev, w, h, src, thumb } = demo;
+---
+<dialog class="tl-demo" aria-label={`${name} 데모`} data-src={src} data-w={w} data-h={h} data-dev={dev} data-chat={demo.chat}>
+  <div class="scroll">
+    <div class={`dv ${dev}`}>
+      <div class="app"><img src={thumb} alt="" loading="lazy" /></div>
+      {dev === 'p' && <span class="sb">7:50</span>}
+      {dev === 'p' && <button type="button" class="bk" data-back aria-label="뒤로"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L5 9l7 7" /></svg></button>}
+    </div>
+  </div>
+  <div class="bts">
+    {dev === 'w' && demo.back && <button type="button" data-back>뒤로</button>}
+    <button type="button" data-shut>닫기</button>
+  </div>
+</dialog>
+<script>
+  const box = document.querySelector<HTMLDialogElement>('.tl-demo')!, d = box.dataset;
+  const W = +d.w!, H = +d.h!, dv = box.querySelector<HTMLElement>('.dv')!, app = box.querySelector<HTMLElement>('.app')!;
+  const ctx = { type: 'ctx', t: 470, rain: true, place: '집', shared: { events: {} } as Record<string, unknown> };
+  let f: HTMLIFrameElement | undefined;
+  const send = (m: object) => f?.contentWindow?.postMessage(m, '*');
+  const fit = () => {
+    const small = innerWidth <= 760, vh = innerHeight - 110;
+    const max = d.dev === 'p' ? 330 : d.dev === 'w' ? 320 : Math.min(innerWidth - 40, 1000);
+    let s = Math.min(max / W, vh / H);
+    // 폰에서 PC 와 태블릿 화면은 읽을 만한 크기로 두고 옆으로 민다
+    if (small && 'ct'.includes(d.dev!)) s = Math.max(s, .55);
+    dv.style.width = `${W * s}px`;
+    dv.style.height = `${H * s}px`;
+    dv.style.setProperty('--s', String(s));
+  };
+  const open = () => {
+    if (!f) {
+      f = document.createElement('iframe');
+      f.title = box.ariaLabel!;
+      f.allow = 'autoplay';
+      const site = d.src!.startsWith('https:');
+      if (!site) f.setAttribute('sandbox', 'allow-scripts allow-forms allow-popups');
+      f.style.cssText = `width:${W}px;height:${H}px`;
+      f.src = d.src!;
+      if (site) f.onload = () => app.classList.add('ok');
+      app.prepend(f);
+    }
+    fit();
+    box.showModal();
+  };
+  addEventListener('message', (e) => {
+    if (!f || e.source !== f.contentWindow) return;
+    const m = e.data || {};
+    if (m.type === 'ready') {
+      app.classList.add('ok');
+      send(ctx);
+      if (d.chat !== undefined) send({ type: 'chat' });
+    } else if (m.type === 'set') {
+      ctx.shared = { ...ctx.shared, [m.key]: m.value };
+      send(ctx);
+    } else if (m.type === 'bar') {
+      dv.style.setProperty('--fg', m.fg);
+      dv.style.setProperty('--nav', m.nav);
+      dv.style.setProperty('--navfg', m.navfg);
+    } else if (m.type === 'exit') box.close();
+  });
+  addEventListener('resize', () => { if (box.open) fit(); });
+  document.querySelector('[data-demo]')!.addEventListener('click', (e) => {
+    const v = e as MouseEvent;
+    if (v.ctrlKey || v.metaKey || v.shiftKey) return;
+    e.preventDefault();
+    open();
+  });
+  box.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    if (t.closest('[data-back]')) send({ type: 'back' });
+    else if (!t.closest('.dv')) box.close();
+  });
+  // 닫으면 소리와 움직임이 남지 않게 앱을 치운다
+  box.addEventListener('close', () => { f?.remove(); f = undefined; app.classList.remove('ok'); });
+</script>

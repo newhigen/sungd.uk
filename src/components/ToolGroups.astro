@@ -1,37 +1,38 @@
 ---
-// 갈래마다 도구 카드. 쓰는 것은 카드로, 안 쓰는 것은 그 아래 작은 줄로.
+// 도구 목록. 위에는 대표 여섯을 작은 앱 화면과 함께, 아래에는 나머지를 갈래마다 이름만. 안 쓰는 것은 옅게
 import ToolIcon from './ToolIcon.astro';
-import { GROUPS } from '../data/toolGroups';
+import { GROUPS, TOP } from '../data/toolGroups';
+import { APPS } from '../data/demo';
 import '../styles/tool-cards.css';
 
 interface Item { id: string; group: string; status: string; icon: string; pad?: boolean; name: string; line: string; short: string }
 interface Props { tools: Item[] }
 const { tools } = Astro.props;
+const off = (t: Item) => t.status !== '사용 중';
+const top = TOP.map((id) => tools.find((t) => t.id === id)!);
 const groups = GROUPS.map((g) => {
-  const list = tools.filter((t) => t.group === g.id);
-  return { ...g, on: list.filter((t) => t.status === '사용 중'), rest: list.filter((t) => t.status !== '사용 중') };
-}).filter((g) => g.on.length + g.rest.length);
+  const list = tools.filter((t) => t.group === g.id && !top.includes(t));
+  return { ...g, list: [...list.filter((t) => !off(t)), ...list.filter(off)] };
+}).filter((g) => g.list.length);
 ---
+<div class="tl-top">
+  {top.map((t) => (
+    <a href={`/tools/${t.id}/`} class={APPS[t.id][2] === 'c' ? 'pc' : ''}>
+      <span><b>{t.name}</b><small>{t.short}</small></span>
+      <i><img src={`/demo/t/${t.id}.webp`} alt="" /></i>
+    </a>
+  ))}
+</div>
 {groups.map((g) => (
   <section class="tl-gr">
-    <div class="tl-gl"><b>{g.name.ko}</b><span>{g.sub.ko}</span></div>
-    <div class="tl-tg">
-      {g.on.map((t) => (
-        <a href={`/tools/${t.id}/`}>
+    <div class="tl-gl"><b>{g.name.ko}</b></div>
+    <div class="tl-names">
+      {g.list.map((t) => (
+        <a href={`/tools/${t.id}/`} title={off(t) ? `${t.short} (${t.status})` : t.short} class:list={[{ off: off(t) }]}>
           <ToolIcon icon={t.icon} pad={t.pad} />
-          <span><b>{t.name}</b><span class="ln">{t.short}</span></span>
+          <b>{t.name}</b>
         </a>
       ))}
-      {g.rest.length > 0 && (
-        <div class="tl-rest">
-          {g.rest.map((t) => (
-            <a href={`/tools/${t.id}/`} title={t.line}>
-              <ToolIcon icon={t.icon} pad={t.pad} />
-              <b>{t.name}</b><em data-st={t.status}>{t.status}</em>
-            </a>
-          ))}
-        </div>
-      )}
     </div>
   </section>
 ))}

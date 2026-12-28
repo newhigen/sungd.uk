@@ -11,24 +11,11 @@ const nOn = all.filter(active).length;
 ---
 <Shell title="tools" description={`직접 만든 도구 ${all.length}개. 지금 쓰는 것은 ${nOn}개.`} here="tools">
   <ToolMotion slot="head" />
-  <div id="tl-list" data-show="all">
+  <div id="tl-list">
     <div class="tl-bar">
-      <h1 class="sx-sh"><span>$</span> ls <b>tools/</b><i># 만든 도구 {all.length}</i> <a href="/demo/">눌러 써 보기</a></h1>
-      <div class="tl-flt">
-        <button type="button" data-f="off">안 쓰는 것 {all.length - nOn}</button>
-        <button type="button" data-f="on">사용 중 {nOn}</button>
-        <button type="button" data-f="all" class="on">전체</button>
-      </div>
+      <h1 class="sx-sh"><span>$</span> ls <b>tools/</b><i># 만든 도구 {all.length}</i></h1>
+      <a href="/demo/">데모 모두 보기</a>
     </div>
     <ToolGroups tools={all.map((t) => ({ ...t.data, id: t.id, pad: t.data.iconPad }))} />
   </div>
-  <script>
-    const box = document.getElementById('tl-list')!;
-    const bs = box.querySelectorAll<HTMLButtonElement>('.tl-flt button');
-    bs.forEach((b) => (b.onclick = () => {
-      box.dataset.show = b.dataset.f;
-      bs.forEach((x) => x.classList.toggle('on', x === b));
-      box.querySelectorAll<HTMLElement>('.tl-gr').forEach((g) => { g.hidden = false; g.hidden = !g.querySelector('.tl-tg')!.clientHeight; });
-    }));
-  </script>
 </Shell>
