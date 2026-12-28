@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지하철 착석, 워치</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--w:432;--d:calc(100vw/203.3);--ink:#F2F4F0;--dim:#8D948A;--track:#1C211D}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;overflow:hidden;color:var(--ink);font-family:"One UI Sans KR","Pretendard",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;user-select:none;line-height:1.19}
+.face{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#000}
+.ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sc{position:absolute;inset:0;overflow:auto;scrollbar-width:none;-webkit-mask:linear-gradient(#0000,#000 calc(26*var(--d)),#000 calc(100% - 26*var(--d)),#0000)}.sc.top{-webkit-mask:linear-gradient(#000 calc(100% - 26*var(--d)),#0000)}.sc::-webkit-scrollbar{display:none}
+.hero{height:100vw;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.ck{font-size:5vw;letter-spacing:.04em;color:#A3ABA0}
+.bg{height:29.5vw;margin-top:calc(5*var(--d));display:flex;align-items:center}.bg>div{display:flex;align-items:baseline}
+.bg b{font-size:25.6vw;letter-spacing:-.05em;line-height:1}.bg i{font:600 7.4vw/1 "One UI Sans KR","Pretendard",sans-serif;margin-left:calc(4*var(--d))}
+.bg.now b{font-size:18.6vw;white-space:nowrap}
+.dp{font-size:8.5vw;font-weight:700;margin-top:calc(5*var(--d))}
+.pl{height:10.9vw;padding:0 5vw;border-radius:calc(14*var(--d));font-size:5.4vw;font-weight:700;display:flex;align-items:center;margin-top:calc(6*var(--d))}
+.ln{font-size:5vw;color:var(--dim);margin-top:calc(5*var(--d))}
+.mo{font-size:4.7vw;font-weight:700;color:#798177;margin-top:calc(6*var(--d))}
+.ls{width:65.9vw;margin:0 auto;padding-bottom:calc(52*var(--d))}
+.r{display:flex;align-items:center;background:#131613;border-radius:calc(13*var(--d));padding:calc(8*var(--d)) calc(10*var(--d));margin-bottom:calc(5*var(--d))}
+.r .m{min-width:calc(42*var(--d));font-size:7.36vw;font-weight:700;white-space:nowrap}.r .m small{font-size:4.26vw;font-weight:400}
+.r .t{flex:1;padding-left:calc(7*var(--d));white-space:nowrap}.r .t b{display:block;font-size:4.65vw}.r .t span{display:block;font-size:4.26vw;color:var(--dim)}
+.r .o{width:calc(8*var(--d));height:calc(8*var(--d));border-radius:50%}
+.h{font-size:4.3vw;color:var(--dim);margin:calc(4*var(--d)) 0 calc(4*var(--d)) calc(4*var(--d))}
+.r.tm .m{font-size:5.5vw}
+</style></head><body><div class="face"><div class="sc top" id="sc"></div><svg class="ring" viewBox="0 0 203.3 203.3" id="ring"></svg></div>
+<script>
+// 시각표와 판정. 시각은 모두 자정부터의 초이고 시각표는 데모용으로 지어냈다
+const G=[390,394,398,402,406,410,414,418,422,426,430,434,438,442,446,450,454,458,462,466,470,474,478,482,486,490,494,500,506,511,522,528,533,539,545].map(m=>m*60);
+const X=[405,413,421,429,437,445,453,461,469,477,485,493,502,517,526,535,544,553,563].map(m=>({dep:m*60,office:(m+22)*60}));
+const F=[['A노선',100,[23850,24390,25050,25650,26190,26850,27450,27990,28650,29250,29790,30660,31100,31660,32280,32890,33420]],
+['B노선',25,[23760,24090,24510,24780,25170,25500,25920,26190,26580,26910,27330,27600,27990,28320,28740,29010,29400,29730,30150,30820,31380,31960,32460,33000,33480]],
+['C노선',35,[24000,25560,26880,28320,29880,31460,32780]],['C노선',25,[24720,26160,27720,29040,30740,32030,33600]]];
+const RIDE=420,WALK=120,HOME=10,GW=150,SEATS=300,DOORS=24,ROWS=3,MORNING=[5*3600,10*3600];
+const V={FRONT:[0,'앞줄 착석','앞줄'],SEAT:[1,'착석 가능','착석'],BARELY:[2,'간신히 착석','간신히'],TIGHT:[3,'빠듯','빠듯'],MISS:[4,'놓칠 위험','놓칠 위험'],STAND:[4,'서서 감','서서 감']};
+const crowd=s=>{for(const[l,m]of[[6,.3],[6.6,.5],[7,.75],[8.5,1],[9,.85],[9.5,.6],[10,.42]])if(s/3600<l)return m;return .28};
+const judge=(a,s)=>s<72?'MISS':a<=SEATS*.45?'FRONT':a<DOORS*ROWS*3?'SEAT':a<=SEATS?'BARELY':a<=SEATS*1.4?'TIGHT':'STAND';
+const sure=v=>V[v][0]<=1;
+const hm=s=>String(s/3600|0).padStart(2,'0')+':'+String((s%3600)/60|0).padStart(2,'0');
+function rides(delay=0){
+  const d=[];for(const[,w,t]of F)for(const x of t)d.push([x,w]);for(const g of G)d.push([g+RIDE+WALK+delay,GW]);
+  const out=[];
+  for(const dep of G){
+    const arr=dep+RIDE,plat=arr+WALK+delay,i=X.findIndex(e=>e.dep>=plat+20);if(i<0)continue;
+    const e=X[i],prev=i?X[i-1].dep:e.dep-380;let j=0;for(const[p,w]of d)if(p<plat&&p>prev)j+=w;
+    const ahead=Math.round((j+GW*.5)*crowd(e.dep));
+    out.push({dep,arr,plat,exp:e,ahead,v:judge(ahead,e.dep-plat),leave:dep-HOME*60,office:e.office});
+  }
+  return out;
+}
+
+const $=i=>document.getElementById(i),post=m=>{if(parent!==window)parent.postMessage(m,'*')};
+const W={FRONT:['#3DDC84','#3DDC84','#04230F'],SEAT:['#57A5FF','#0E2138','#79B8FF'],BARELY:['#FFAE38','#2C1E09','#FFAE38']};
+const ALL=rides().filter(r=>V[r.v][0]<=2&&r.leave>=MORNING[0]&&r.leave<=MORNING[1]);
+let t=470,last='';
+const pos=r=>r.ahead<DOORS*ROWS?'줄 맨 앞':'내 줄 앞 '+Math.round(r.ahead/DOORS/ROWS)+'명';
+function draw(){
+  const n=t*60,next=ALL.filter(r=>r.leave>=n),h12=(t/60|0)%12||12,ck=(t<720?'오전 ':'오후 ')+h12+':'+String(t%60).padStart(2,'0');
+  let h='',arc=0,col='';
+  if(next.length){
+    const r=next[0],c=W[r.v],left=(r.leave-n)/60|0;arc=Math.min(1,(r.leave-n)/900);col=c[0];
+    h=`<div class="hero" id="hero"><div class="ck">${ck}</div><div class="bg${left?'':' now'}"><div>${left?`<b>${left}</b><i>분 전</i>`:`<b style="color:${col}">지금 나가</b>`}</div></div><div class="dp">${hm(r.leave)} 출발</div><div class="pl" style="background:${c[1]};color:${c[2]}">${V[r.v][1]}</div><div class="ln">${pos(r)}</div><div class="mo">다음 편 ▾</div></div><div class="ls">`+
+    next.slice(1,6).map(x=>`<div class="r"><div class="m">${(x.leave-n)/60|0}<small>분</small></div><div class="t"><b>${hm(x.leave)} 출발</b><span>${V[x.v][1]}</span></div><div class="o" style="background:${W[x.v][0]}"></div></div>`).join('')+'</div>';
+  }else{
+    const g=new Map();for(const r of ALL){const k=r.leave/3600|0;g.set(k,[...(g.get(k)||[]),r])}
+    h=`<div class="hero" id="hero"><div class="ck">${ck}</div><div class="bg now"><div><b style="font-size:15.4vw">내일 아침</b></div></div><div class="dp">앉아 가는 편 ${ALL.length}개</div><div class="mo">내일 편 ▾</div></div><div class="ls">`+
+    [...g].map(([k,l])=>`<div class="h">${k}시</div>`+l.map(x=>`<div class="r tm"><div class="m">${hm(x.leave)}</div><div class="t"><b>${V[x.v][1]}</b><span>${pos(x)}</span></div><div class="o" style="background:${W[x.v][0]}"></div></div>`).join('')).join('')+'</div>';
+  }
+  if(h!==last){const s=$('sc').scrollTop;$('sc').innerHTML=h;$('sc').scrollTop=s;last=h;$('hero').onclick=()=>$('sc').scrollTo({top:$('hero').offsetHeight*.78,behavior:'smooth'})}
+  const R=203.3/2-9,L=2*Math.PI*R;
+  $('ring').innerHTML=`<g fill="none" stroke-width="10" transform="rotate(-90 101.65 101.65)"><circle cx="101.65" cy="101.65" r="${R}" stroke="#1C211D"/>${arc>0?`<circle cx="101.65" cy="101.65" r="${R}" stroke="${col}" stroke-linecap="round" stroke-dasharray="${arc*L} ${L}"/>`:''}</g>`;
+}
+$('sc').onscroll=()=>$('sc').classList.toggle('top',$('sc').scrollTop<4);
+addEventListener('message',e=>{const m=e.data||{};if(m.type==='ctx'){t=m.t;draw()}if(m.type==='back'){if($('sc').scrollTop>4)$('sc').scrollTo({top:0,behavior:'smooth'});else post({type:'exit'})}});
+draw();post({type:'bar',fg:'#F2F4F0',nav:'#000000',navfg:'#F2F4F0'});post({type:'ready'});
+</script></body></html>

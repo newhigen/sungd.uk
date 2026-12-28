@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>현관판</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+/* 더잠실체 — 롯데쇼핑 · 눈누 https://noonnu.cc/font_page/1127 · 라이선스는 그 페이지에서 */
+@font-face { font-family: 'Jamsil'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302_01@1.0/TheJamsil1Thin.woff2') format('woff2'); font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Jamsil'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302_01@1.0/TheJamsil2Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Jamsil'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302_01@1.0/TheJamsil3Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Jamsil'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302_01@1.0/TheJamsil4Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Jamsil'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302_01@1.0/TheJamsil5Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Jamsil'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302_01@1.0/TheJamsil6ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+/* 에이투지체 — 오토노머스에이투지 X 이주임 · 눈누 https://noonnu.cc/font_page/1778 · 라이선스는 그 페이지에서 */
+@font-face { font-family: 'A2Z'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-1Thin.woff2') format('woff2'); font-weight: 100; font-display: swap; }
+@font-face { font-family: 'A2Z'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-2ExtraLight.woff2') format('woff2'); font-weight: 200; font-display: swap; }
+@font-face { font-family: 'A2Z'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-3Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'A2Z'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-4Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'A2Z'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-5Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'A2Z'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-6SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'A2Z'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-7Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'A2Z'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-8ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'A2Z'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-9Black.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+
+:root{
+  /* OLED 라 검은 바탕 — 꺼진 픽셀은 전기를 안 쓰고 번인도 안 남는다 */
+  --bg:#000000; --card:#111316; --ink:#C9CDD4; --sub:#8B909A; --faint:#4A4E56; --cell:#1A1C20;
+  --acc:#6D8FD8; --acc-soft:#1B2745; --acc-deep:#A9BEEA;
+  --good:#3FCF7F; --ok:#B5CC5A; --warn:#EE8A2E; --bad:#E5484D;
+  /* 글꼴 세 벌 — 시계, 숫자(기온, 출발 시각, 날짜), 글 */
+  --f-clock:"Jamsil","Wanted Sans Variable",sans-serif;
+  --f-num:"Jamsil","Wanted Sans Variable",sans-serif;
+  --f-text:"A2Z","Wanted Sans Variable",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-text);
+  font-variant-numeric:tabular-nums;word-break:keep-all;-webkit-user-select:none;user-select:none}
+#board{position:absolute;inset:0;padding:2.2vw 2.4vw;display:grid;gap:1.4vw;
+  grid-template-columns:0.95fr 1.25fr;grid-template-rows:auto 1fr;transition:transform 1s}
+.top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end}
+.clk{font-family:var(--f-clock);font-size:7.6vw;font-weight:500;letter-spacing:-.2vw;line-height:.95}
+.dt{color:var(--sub);font-size:1.7vw;margin-top:.5vw}
+.rng{margin-left:.8vw;font-weight:500;color:var(--faint)}
+.sync{font:inherit;font-size:1.2vw;color:var(--sub);background:var(--cell);border:0;border-radius:99vw;
+  padding:.45vw 1.2vw;display:inline-flex;align-items:center;gap:.5vw;cursor:pointer}
+.sync:active{background:var(--acc-soft);color:var(--acc-deep)}
+.sync .ic{width:1.3vw;height:1.3vw;display:block;transform-origin:50% 50%}
+.sync.busy .ic{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.src{margin-left:auto;margin-right:2.2vw;align-self:flex-end;font-size:1vw;color:var(--faint)}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:.9vw}
+.wx{display:flex;gap:3vw;align-items:flex-end}
+.wx .now .t{font-size:3.4vw}
+.wx .now .e{font-size:3.6vw}
+.air{display:flex;gap:.6vw}
+.air span{display:inline-flex;align-items:baseline;gap:.5vw;background:var(--card);border-radius:.6vw;padding:.4vw .9vw;font-size:1.2vw;color:var(--sub)}
+.air b{font-family:var(--f-num);font-size:1.4vw;color:var(--ink);font-weight:600}
+.air i{font-style:normal;font-weight:600}
+.g0{color:#6D8FD8}.g1{color:#3FCF7F}.g2{color:#EE8A2E}.g3{color:#E5484D}.g4{color:#B57BEE}
+.wx>div{display:grid;grid-template-columns:auto auto;column-gap:.9vw;align-items:center}
+.wx .d{grid-column:1/-1;font-size:1.25vw;color:var(--sub)}
+.wx .e{font-size:3.2vw;line-height:1.1;grid-row:span 2}
+.wx .t{font-family:var(--f-num);font-size:2.6vw;font-weight:600;line-height:1.1}
+.wx .s{font-size:1.2vw;color:var(--sub)}
+.col{display:flex;flex-direction:column;gap:1.4vw;min-height:0}
+.card{background:var(--card);border-radius:1.1vw;padding:1.4vw 1.7vw;display:flex;flex-direction:column;gap:.7vw;min-height:0}
+.hd{font-size:1.3vw;color:var(--sub);font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
+.pack{display:flex;flex-wrap:wrap;gap:.7vw}
+.pack span{background:var(--acc-soft);color:var(--acc-deep);border-radius:.6vw;padding:.45vw 1.1vw;font-size:1.7vw;font-weight:600}
+.none{font-size:1.5vw;color:var(--sub)}
+.dep{display:grid;grid-template-columns:6.4vw 1fr auto;column-gap:1vw;align-items:baseline;padding:.4vw 0}
+.dep b{font-family:var(--f-num);grid-column:1;grid-row:1/3;font-size:2.3vw;font-weight:600;align-self:center}
+.dep .v{grid-column:2;grid-row:1;font-size:1.45vw;font-weight:600}
+.dep .w{grid-column:2;grid-row:2;font-size:1.1vw;color:var(--sub)}
+.dep em{grid-column:3;grid-row:1/3;align-self:center;font-style:normal;font-size:1.3vw;color:var(--sub)}
+.dep.go b{color:var(--acc)}
+.dot{display:inline-block;width:1vw;height:1vw;border-radius:50%;margin-right:.55vw}
+.r0{background:var(--good)}.r1{background:var(--ok)}.r2{background:var(--warn)}.r3{background:var(--bad)}
+.today-list{display:flex;flex-direction:column;gap:.35vw}
+#rides{overflow-y:auto;min-height:0;flex:1;scrollbar-width:none;margin-right:-.6vw;padding-right:.6vw}
+#rides::-webkit-scrollbar{display:none}
+.rides-card{flex:1}
+.ev{display:grid;grid-template-columns:8vw 1fr;column-gap:1vw;font-size:1.45vw;align-items:baseline}
+.ev span:first-child{color:var(--sub);font-size:1.25vw}
+.grow{flex:1}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:auto repeat(5,1fr);gap:.4vw;flex:1;min-height:0}
+.cal .h{font-size:1.1vw;color:var(--sub);text-align:center}
+.cal .c{background:var(--cell);border-radius:.5vw;padding:.35vw .45vw;overflow:hidden;min-width:0;display:flex;flex-direction:column;gap:.2vw}
+.cal .n{font-family:var(--f-num);font-size:1.15vw;font-weight:600;line-height:1.2}
+.cal .past{opacity:.4}
+.cal .off .n,.cal .sun .n{color:var(--bad)}
+.cal .today{background:var(--acc-soft);outline:.18vw solid var(--acc)}
+.cal .today .n{color:var(--acc-deep)}
+.cal i{display:block;font-style:normal;font-size:.95vw;font-weight:500;border-radius:.3vw;padding:.05vw .35vw;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.cal .more{font-size:.9vw;color:var(--sub)}
+
+/* 밤 — 자정부터 오전 5시 */
+/* 꺼진 시간 — 까만 화면. 누르면 5분 켜진다 */
+#off{position:absolute;inset:0;background:#000;display:none}
+body.off #off{display:block}
+body.off #board{visibility:hidden}
+</style>
+</head>
+<body>
+<div id="board">
+  <div class="top">
+    <div><div class="clk" id="clk">--:--</div><div class="dt" id="dt"></div></div>
+    <div class="src" id="src"></div>
+    <div class="right">
+      <div class="wx" id="wx"></div>
+      <div class="air" id="air"></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card"><div class="hd"><span id="pack-h">챙길 것</span><span id="pack-n"></span></div><div class="pack" id="pack"></div></div>
+    <div class="card rides-card"><div class="hd"><span id="ride-h">출발</span><span id="ride-n"></span></div><div id="rides"></div></div>
+    <div class="card"><div class="hd"><span id="evh">오늘 일정</span></div><div class="today-list" id="evs"></div></div>
+  </div>
+  <div class="card"><div class="hd"><span>다섯 주 <span id="range" class="rng"></span></span>
+    <button id="sync" class="sync" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="synced">새로고침</span></button></div><div class="cal" id="cal"></div></div>
+</div>
+<div id="off"></div>
+<script>const UP=m=>parent!==window&&parent.postMessage(m,'*'),CTX={t:470,rain:true,place:'집',shared:{}};let onctx=()=>{},onback=()=>false;
+addEventListener('message',e=>{const m=e.data||{};if(m.type==='ctx'){Object.assign(CTX,m);onctx()}else if(m.type==='back'){if(!onback())UP({type:'exit'})}});
+const MEM=(()=>{const m={};return new Proxy({getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}},{get:(o,k)=>k in o?o[k]:m[k],set:(o,k,v)=>{m[k]=String(v);return true}})})();
+{const R=Date,B=new R(2026,11,29).getTime();const N=()=>B+CTX.t*6e4+R.now()%6e4;window.Date=class extends R{constructor(...a){a.length?super(...a):super(N())}static now(){return N()}}}
+</script><script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DOW='일월화수목금토';
+let last=null, touched=0, syncing=false;
+function syncNow(){
+  if(!window.Android) return;
+  syncing=true; $('sync').classList.add('busy'); $('synced').textContent='동기화 중';
+  Android.syncNow();
+  // 요청이 들어가면 아이콘은 멈춘다. 실제 동기화는 안드로이드가 미룰 수 있어서 끝나면 syncDone 이 글자를 바꾼다.
+  setTimeout(()=>{ $('sync').classList.remove('busy'); if(syncing) $('synced').textContent='동기화 요청함'; },700);
+}
+// 앱이 동기화가 끝나면 부른다.
+function syncDone(){
+  syncing=false; $('sync').classList.remove('busy'); if(last) render(last);
+}
+// 손을 뗀 뒤 3분이 지나면 출발 목록을 맨 위(가장 이른 편)로 되돌린다.
+const IDLE_MS=3*60*1000;
+['touchstart','wheel'].forEach(e=>addEventListener(e,()=>touched=Date.now(),{capture:true,passive:true}));
+
+function tickClock(){
+  const t=new Date(), h=t.getHours(), m=String(t.getMinutes()).padStart(2,'0');
+  const h12=h%12||12, ampm=h<12?'오전':'오후';
+  const date=`${ampm} · ${t.getMonth()+1}월 ${t.getDate()}일 ${DOW[t.getDay()]}요일`;
+  $('clk').textContent=`${h12}:${m}`; $('dt').textContent=date;
+  // 번인 막기 — 판 전체를 여백 안에서 천천히 떠다니게 한다. 가로 97분, 세로 61분 주기라
+  // 같은 자리로 돌아오는 데 하루 넘게 걸린다. 1분에 1px 남짓이라 눈에 띄지 않는다.
+  const mins=t.getTime()/60000;
+  const dx=Math.round(18*Math.sin(2*Math.PI*mins/97)), dy=Math.round(14*Math.sin(2*Math.PI*mins/61));
+  $('board').style.transform=`translate(${dx}px,${dy}px)`;
+}
+
+function render(d){
+  last=d;
+  document.body.classList.toggle('off',d.on===false);
+  $('src').textContent=d.kma?'기상청':'Open-Meteo';
+  const c=d.current;
+  $('wx').innerHTML=(c?`<div class="now"><div class="d">지금</div><div class="e">${c.emoji}</div>
+    <div class="t">${c.temp}°</div><div class="s">${esc(c.sky)}</div></div>`:'')+d.weather.map(w=>`<div><div class="d">${w.label}</div><div class="e">${w.emoji}</div>
+    <div class="t">${w.min}~${w.max}°</div><div class="s">${esc(w.sky)} · 비 ${w.prob}%</div></div>`).join('');
+
+  $('air').innerHTML=(d.air||[]).map(a=>`<span>${a.label} <b>${a.value}</b> <i class="g${a.level}">${a.grade}</i></span>`).join('');
+  $('pack-h').textContent=d.pack.label;
+  $('pack-n').textContent=d.pack.note;
+  $('pack').innerHTML=!d.pack.ready?'<span class="none">날씨 받는 중</span>'
+    : d.pack.items.length?d.pack.items.map(p=>`<span>${esc(p.item)}</span>`).join('')
+    : '<div class="none">날씨로 챙길 것 없음</div>';
+
+  $('ride-h').textContent=d.rides.label;
+  $('ride-n').textContent=d.rides.items.length?`${d.rides.items.length}편 · 밀어서 더 보기`:'';
+  const box=$('rides'), keep=box.scrollTop;
+  box.innerHTML=d.rides.items.map(r=>`<div class="dep${r.go?' go':''}"><b>${r.leave}</b>
+    <span class="v"><i class="dot r${r.rank}"></i>${esc(r.verdict)}</span>
+    <em>${r.left!=null?(r.left<1?'지금':r.left+'분 뒤'):''}</em>
+    <span class="w">${esc(r.way)}</span></div>`).join('') || '<div class="none">아침에 나갈 편 없음</div>';
+  box.scrollTop=Date.now()-touched<IDLE_MS?keep:0;
+
+  const ago=d.synced?Math.max(0,Math.round((d.now-d.synced)/60000)):null;
+  if(!syncing) $('synced').textContent=ago==null?'새로고침':ago<1?'방금 동기화':`${ago}분 전 동기화`;
+  const cells=d.weeks.cells;
+  $('range').textContent=d.weeks.range;
+  $('cal').innerHTML=['월','화','수','목','금','토','일'].map(x=>`<div class="h">${x}</div>`).join('')+
+    cells.map(c=>{
+      const cls=['c',c.past&&'past',c.today&&'today',c.off&&'off',c.wday==7&&'sun'].filter(Boolean).join(' ');
+      const ev=c.ev.slice(0,3).map(e=>`<i style="background:${e.bg};color:${e.fg}">${esc(e.t)}</i>`).join('');
+      const more=c.ev.length>3?`<span class="more">+${c.ev.length-3}</span>`:'';
+      const n=c.d===1?`${c.m}/${c.d}`:c.d;
+      return `<div class="${cls}"><span class="n">${n}</span>${ev}${more}</div>`;
+    }).join('');
+
+  // 오늘 일정 — 오늘이 비었거나 저녁이면 내일
+  const ti=cells.findIndex(c=>c.today);
+  const evening=new Date(d.now).getHours()>=18;
+  let day=cells[ti], label='오늘 일정';
+  if((evening||!day.ev.length)&&cells[ti+1]){day=cells[ti+1];label='내일 일정';}
+  $('evh').textContent=label;
+  $('evs').innerHTML=day.ev.length?day.ev.slice(0,4).map(e=>`<div class="ev"><span>${e.at||'종일'}</span><span>${esc(e.t)}</span></div>`).join('')
+    :'<div class="none">일정 없음</div>';
+}
+
+$('sync').onclick=syncNow;
+$('off').addEventListener('click',()=>{ if(window.Android) Android.wake(); document.body.classList.remove('off'); });
+/* 데모 자료 */
+const EV={'12-29':[['헬스','#1A73E8','오후 7시']],'12-31':[['연말 모임','#F6BF26','오후 7시']],'1-1':[['신정','#A2CF8E','',1]],'1-6':[['치과','#E0474C','오후 2시']],'1-12':[['발표','#E0474C','오전 10시']],'1-15':[['독서 모임','#1A73E8','오후 8시']],'1-20':[['저녁 약속','#F6BF26','오후 7시']],'1-23':[['영화','#1A73E8','오후 3시']]};
+const LV=[[476,'앞줄 착석',0,502],[480,'빠듯',2,502],[484,'앞줄 착석',0,517],[490,'착석 가능',1,517],[496,'서서 감',3,517],[501,'착석 가능',1,526],[512,'착석 가능',1,535],[518,'앞줄 착석',0,544]],hh=m=>`${m/60|0}:${String(m%60).padStart(2,'0')}`;
+let woke=0;
+function board(){const t=CTX.t,r=CTX.rain,wet=r&&(t>=480&&t<660||t>=1080&&t<1260),day=t>=458&&t<1034,am=t<720,go=t<=518;
+const sky=(e,s)=>({emoji:e,sky:s}),B=new Date(2026,11,28),lv=go?LV.filter(x=>x[0]>=t):LV,f=lv.findIndex(x=>x[2]<=1);
+return{on:woke||t>=300&&t<540||t>=1020&&t<1410,now:Date.now(),synced:Date.now()-((t%15)+1)*6e4,kma:true,
+current:{...(wet?sky('🌧️','비'):r?sky(day?'⛅':'☁️','구름'):sky(day?'☀️':'🌙','맑음')),temp:[1,1,0,0,0,0,1,2,2,3,5,6,7,8,9,9,8,7,5,4,3,3,2,1][t/60|0]},
+air:[{label:'미세먼지',value:34,grade:'보통',level:1},{label:'초미세먼지',value:18,grade:'보통',level:1},{label:t>=1080?'내일 자외선':'자외선 최고',value:2,grade:'낮음',level:0}],
+weather:[{label:'오늘',...(r?sky('🌧️','비'):sky('☀️','맑음')),min:0,max:9,prob:r?80:10},{label:'내일',...sky('⛅','구름 조금'),min:-2,max:7,prob:10}],
+pack:{label:am?'챙길 것':'내일 챙길 것',ready:true,note:am&&r?'비 올 확률 80% · 6mm':am?'아침이 춥다 (0°)':'아침이 춥다 (-2°)',items:[...(am&&r?[{item:'우산'}]:[]),{item:'장갑·목도리'}]},
+rides:{label:go?'출발':'내일 아침 출발',items:lv.map((x,i)=>({leave:hh(x[0]),way:`지하철 ${hh(x[0]+10)} → 급행 ${hh(x[3])}`,verdict:x[1],rank:x[2],go:i===f,...(go?{left:x[0]-t}:{})}))},
+weeks:{range:'12/28 ~ 1/31',cells:Array.from({length:35},(_,i)=>{const d=new Date(2026,11,28+i),k=`${d.getMonth()+1}-${d.getDate()}`,e=[...(EV[k]||[]),...((CTX.shared.events||{})[k]||[]).map(n=>[n,'#7B61D8',''])];return{d:d.getDate(),m:d.getMonth()+1,past:i<1,today:i===1,wday:i%7+1,off:e.some(x=>x[3]),ev:e.map(x=>({t:x[0],bg:x[1],fg:/F6BF26|A2CF8E/.test(x[1])?'#1C1E23':'#fff',at:x[2]}))}})}}}
+let sy=0;window.Android={syncNow:()=>setTimeout(syncDone,1200),wake:()=>{woke=1;const w=++sy;setTimeout(()=>{if(sy===w){woke=0;paint()}},3e5);paint()}};
+const paint=()=>{tickClock();$('board').style.transform='';render(board())};let pt=-1;
+onctx=()=>{if(Math.abs(CTX.t-pt)>1)woke=0;pt=CTX.t;paint()};
+UP({type:'bar',fg:'#fff',nav:'#000',navfg:'#fff'});paint();UP({type:'ready'});
+
+</script>
+</body>
+</html>

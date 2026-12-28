@@ -10,6 +10,7 @@
 body { background: var(--bg); color: var(--t1); font-family: var(--sans); line-height: 1.6; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 .sx-w { max-width: 808px; margin: 0 auto; padding: 0 24px 28px; }
+.sx-w.wide { max-width: 1328px; }
 .sx-p { background: #fff; border-radius: 22px; padding: 26px 28px; }
 
 .sx-pal { position: fixed; inset: 0; background: rgba(10, 12, 16, .35); display: none; align-items: flex-start; justify-content: center; padding-top: 14vh; z-index: 99; }

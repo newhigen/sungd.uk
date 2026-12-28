@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>밤하늘은 왜 어두울까</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}
+html{height:100%;background:#fff;scrollbar-width:thin}
+body{margin:0;color:#1c1917;font:15.5px/1.8 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+/* 서랍 340 과 요지 칸을 뺀 폭. 서랍이 열려도 글줄이 다시 흐르지 않는다 */
+.top{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 24px 0 40px;font-size:13.5px;color:#78716c}
+.top button{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border:0;border-radius:18px;background:#6d5efc;color:#fff;font:700 13.5px/1 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;cursor:pointer}.top button:hover{background:#5b4cf0}
+button:focus-visible{outline:2px solid #6d5efc;outline-offset:2px}
+article{width:min(720px,calc(100vw - 590px));margin:0 0 0 40px;padding:4px 0 90px}
+@media(max-width:1000px){article{width:auto;margin:0 24px}}
+h1{margin:0 0 10px;font-size:30px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+h2{margin:32px 0 6px;font-size:19.5px;line-height:1.45;font-weight:700;letter-spacing:-.01em}
+h3{margin:22px 0 4px;font-size:16px;line-height:1.5;font-weight:700}
+p{margin:0 0 14px}
+
+
+/* Reading Assistant overlay — scoped under .ra-ui / .ra-hl to avoid clobbering host pages. */
+:root {
+  --ra-accent: #6d5efc;
+  --ra-accent-soft: #efedff;
+  --ra-ink: #1c1917;
+  --ra-muted: #78716c;
+  --ra-line: #e7e5e4;
+  --ra-drawer-w: 340px;
+}
+
+/* highlights on the live page */
+mark.ra-hl {
+  background: #fff3a0;
+  color: inherit;
+  padding: 0 1px;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+mark.ra-hl.ra-core {
+  background: #c9f7e5;
+  box-shadow: inset 0 -2px 0 rgba(15, 157, 110, 0.45);
+}
+mark.ra-hl.flash {
+  animation: ra-flash 1.4s ease;
+}
+@keyframes ra-flash {
+  0%, 100% { background: #fff3a0; }
+  30% { background: #ffd84d; }
+}
+mark.ra-hl.ra-core.flash {
+  animation: ra-flash-core 1.4s ease;
+}
+@keyframes ra-flash-core {
+  0%, 100% { background: #c9f7e5; }
+  30% { background: #6ee7b7; }
+}
+
+sup.ra-note {
+  cursor: help;
+  font-size: 10px;
+  margin-left: 1px;
+  user-select: none;
+  vertical-align: super;
+  line-height: 0;
+  opacity: 0.85;
+}
+sup.ra-note:hover { opacity: 1; }
+
+/* per-paragraph left-margin gloss */
+.ra-pp-hi {
+  background: rgba(109, 94, 252, 0.06);
+  box-shadow: 3px 0 0 var(--ra-accent);
+}
+.ra-pnote {
+  position: absolute;
+  left: 100%;
+  top: 0.1em;
+  width: 160px;
+  margin-left: 14px;
+  padding-left: 9px;
+  text-align: left;
+  font-size: 11.5px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--ra-accent);
+  border-left: 2px solid var(--ra-accent-soft);
+  opacity: 0.82;
+}
+.ra-pnote:hover { opacity: 1; }
+
+/* keyword highlight on the page */
+mark.ra-kw {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 -2px 0 var(--ra-accent);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* keyword chips + topics in drawer */
+.ra-kwsec { margin-bottom: 11px; }
+.ra-hint { font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--ra-muted); opacity: 0.8; }
+.ra-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.ra-chip {
+  font-family: inherit;
+  font-size: 12px; font-weight: 600;
+  color: var(--ra-ink);
+  background: #f1f0ee;
+  border: none;
+  padding: 3px 9px; border-radius: 999px; cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.ra-chip:hover { background: var(--ra-accent-soft); color: var(--ra-accent); }
+.ra-chip.active { background: var(--ra-accent); color: #fff; }
+.ra-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.ra-topic {
+  font-size: 12px; color: var(--ra-muted);
+  background: #faf9f7; border: 1px solid var(--ra-line);
+  padding: 3px 9px; border-radius: 6px;
+}
+
+/* outline / table of contents (per-paragraph) */
+.ra-outline { margin-bottom: 11px; }
+.ra-toc { list-style: none; margin: 6px 0 0; padding: 0; }
+.ra-toc-item {
+  display: flex; gap: 9px; align-items: flex-start;
+  padding: 4px 8px;
+  border-left: 2px solid var(--ra-line);
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.ra-toc-item:hover { background: #faf9f7; border-left-color: var(--ra-accent); }
+.ra-toc-n {
+  flex: none;
+  min-width: 16px; text-align: right;
+  font-size: 11px; font-weight: 800; color: var(--ra-muted);
+  padding-top: 1px;
+}
+.ra-toc-gs { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ra-toc-g { font-size: 13px; line-height: 1.45; color: var(--ra-ink); }
+.ra-toc-g + .ra-toc-g { font-size: 12.5px; color: var(--ra-muted); }
+.ra-toc-item.ra-sec { flex-direction: column; gap: 2px; }
+.ra-toc-h { font-size: 12.5px; font-weight: 700; color: var(--ra-ink); line-height: 1.4; }
+.ra-toc-s { font-size: 11.5px; color: var(--ra-muted); line-height: 1.45; }
+.ra-toc-h.ra-l1 { font-size: 13px; font-weight: 800; }
+.ra-toc-h.ra-l2 { font-weight: 700; }
+.ra-toc-h.ra-l3, .ra-toc-h.ra-l4 { font-size: 12.5px; font-weight: 600; color: var(--ra-muted); }
+
+/* every injected UI element resets inherited host styles */
+.ra-ui {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+  box-sizing: border-box;
+}
+
+/* toast */
+.ra-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  z-index: 2147483646;
+  background: #1c1917;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.ra-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.ra-toast[data-kind="error"] { background: #b91c1c; }
+.ra-toast[data-kind="ok"] { background: #0f9d6e; }
+.ra-toast[data-kind="loading"]::before {
+  content: "";
+  display: inline-block;
+  width: 11px; height: 11px;
+  margin-right: 8px;
+  vertical-align: -1px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: ra-spin 0.7s linear infinite;
+}
+@keyframes ra-spin { to { transform: rotate(360deg); } }
+
+/* floating reopen button */
+.ra-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483645;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: var(--ra-accent);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -6px rgba(109, 94, 252, 0.6);
+  transition: transform 0.15s;
+}
+.ra-fab:hover { transform: scale(1.08); }
+
+/* push page content aside so the drawer doesn't cover the body (wide viewports only) */
+html.ra-pushed {
+  transition: margin-right 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (min-width: 900px) {
+  html.ra-pushed { margin-right: var(--ra-drawer-w) !important; }
+}
+
+/* side drawer */
+.ra-drawer {
+  position: fixed;
+  top: 0; right: 0;
+  z-index: 2147483646;
+  width: var(--ra-drawer-w);
+  max-width: 92vw;
+  height: 100vh;
+  background: #fff;
+  color: var(--ra-ink);
+  border-left: 1px solid var(--ra-line);
+  box-shadow: -12px 0 40px -20px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.ra-drawer.open { transform: translateX(0); }
+
+.ra-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--ra-line);
+}
+.ra-logo { font-weight: 800; font-size: 14px; letter-spacing: -0.01em; }
+.ra-x {
+  border: none; background: none; cursor: pointer;
+  font-size: 22px; line-height: 1; color: var(--ra-muted); padding: 0 4px;
+}
+.ra-x:hover { color: var(--ra-ink); }
+
+.ra-actions { display: flex; align-items: center; gap: 2px; }
+.ra-redo {
+  border: none; background: none; cursor: pointer;
+  font-size: 16px; line-height: 1; color: var(--ra-muted); padding: 2px 5px;
+}
+.ra-redo:hover { color: var(--ra-accent); }
+
+.ra-scroll { flex: 1; overflow-y: auto; padding: 13px; }
+
+.ra-analysis {
+  background: linear-gradient(180deg, var(--ra-accent-soft), #fff);
+  border: 1px solid #ddd9ff;
+  border-radius: 12px;
+  padding: 10px 13px;
+  margin-bottom: 12px;
+}
+.ra-arow { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.ra-pill {
+  display: inline-block;
+  font-size: 11.5px; font-weight: 700;
+  color: var(--ra-accent);
+  background: #fff;
+  border: 1px solid #ddd9ff;
+  padding: 2px 9px; border-radius: 999px;
+}
+.ra-lbl {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--ra-muted); font-weight: 700;
+  margin: 9px 0 2px;
+}
+.ra-analysis .ra-lbl:first-of-type { margin-top: 8px; }
+.ra-val { margin: 0; font-size: 12.5px; color: #292524; }
+.ra-hlbl { margin: 4px 0 8px; }
+
+.ra-summary { margin-bottom: 11px; }
+.ra-points { list-style: none; margin: 6px 0 0; padding: 0; }
+.ra-point {
+  position: relative;
+  padding: 5px 8px 5px 20px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #292524;
+  border-radius: 8px;
+}
+.ra-point::before {
+  content: "";
+  position: absolute;
+  left: 8px; top: 13px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--ra-accent);
+}
+.ra-point.linked { cursor: pointer; transition: background 0.12s; }
+.ra-point.linked:hover { background: var(--ra-accent-soft); }
+.ra-jump {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ra-accent);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.ra-point.linked:hover .ra-jump { opacity: 0.95; }
+
+.ra-list { list-style: none; margin: 0; padding: 0; }
+.ra-item {
+  display: flex; gap: 9px; align-items: flex-start;
+  padding: 7px 9px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.ra-item:hover { background: #faf9f7; }
+.ra-item.missing { opacity: 0.5; }
+.ra-num {
+  flex: none;
+  width: 22px; height: 22px;
+  border-radius: 7px;
+  background: #f1f0ee; color: var(--ra-muted);
+  font-size: 12px; font-weight: 800;
+  display: grid; place-items: center;
+}
+.ra-item.core .ra-num { background: var(--ra-accent-soft); color: var(--ra-accent); }
+.ra-itxt { min-width: 0; }
+.ra-sent { margin: 0; font-size: 13px; color: var(--ra-ink); font-weight: 600; }
+.ra-memo { margin: 3px 0 0; font-size: 12.5px; color: var(--ra-muted); }
+.ra-empty { color: var(--ra-muted); font-size: 13px; padding: 8px 0; }
+
+.ra-foot {
+  padding: 8px 14px;
+  border-top: 1px solid var(--ra-line);
+  font-size: 11.5px; color: var(--ra-muted);
+}
+
+/* 데모: 밑줄이 위에서부터 차례로 그어진다 */
+mark.ra-hl.ra-draw{-webkit-box-decoration-break:slice;box-decoration-break:slice;background:linear-gradient(#fff3a0,#fff3a0) 0 0/0% 100% no-repeat;animation:ra-draw var(--t) linear var(--d) both}
+mark.ra-hl.ra-core.ra-draw{background:linear-gradient(rgba(15,157,110,.45),rgba(15,157,110,.45)) 0 100%/0% 2px no-repeat,linear-gradient(#c9f7e5,#c9f7e5) 0 0/0% 100% no-repeat;box-shadow:none;animation-name:ra-draw2}
+@keyframes ra-draw{to{background-size:100% 100%}}@keyframes ra-draw2{to{background-size:100% 2px,100% 100%}}
+.ra-in{animation:ra-in .35s ease var(--d) both}@keyframes ra-in{from{opacity:0}}
+.ra-pnote,sup.ra-note{cursor:pointer}
+@media (prefers-reduced-motion:reduce){mark.ra-hl.ra-draw,.ra-in{animation-duration:.01s;animation-delay:0s}}
+</style>
+<body>
+<div class="top"><span>별 보는 노트</span><button id="go" type="button">📖 AI로 밑줄 긋기</button></div>
+<article>
+<h1>밤하늘은 왜 어두울까</h1>
+<p>해가 졌으니까. 대부분은 이렇게 답하고 넘어간다. 그런데 하늘을 채운 별의 수를 떠올리면 이 답은 금방 이상해진다. 별도 저마다 하나의 해이기 때문이다.</p>
+<h2>당연해 보이는 질문</h2>
+<p>우주가 끝없이 넓고, 별이 어디에나 고르게 있고, 처음부터 늘 그대로였다고 해 보자. 울창한 숲에서 어느 쪽을 보아도 나무줄기가 보이듯이, 어느 방향을 보아도 시선은 결국 어떤 별의 표면에 닿는다. 그러면 밤하늘은 해의 표면만큼 밝아야 한다.</p>
+<p>먼 별은 어두우니 괜찮다고 말하고 싶어진다. 별까지의 거리가 두 배가 되면 빛은 4분의 1로 줄어든다. 하지만 같은 두께의 공간에 들어가는 별의 수는 네 배로 늘어난다. 줄어든 만큼 늘어나니, 멀리 있는 별들도 가까운 별들과 똑같은 몫의 빛을 보낸다.</p>
+<p>이 모순은 1823년에 글로 정리한 천문학자의 이름을 따서 올베르스의 역설이라고 부른다. 비슷한 의문은 그보다 200년쯤 앞서 케플러도 적어 두었다.</p>
+<h2>흔한 답이 틀린 까닭</h2>
+<h3>먼지가 가린다는 설명</h3>
+<p>가장 먼저 나온 답은 먼지였다. 별 사이에 떠 있는 먼지가 먼 별빛을 막는다는 것이다. 그러나 빛을 받아 삼킨 먼지는 점점 뜨거워진다. 시간이 충분하다면 먼지도 별만큼 달아올라 받은 만큼 다시 빛을 낸다. 가리개가 등불이 되는 셈이다.</p>
+<h3>별이 드문드문하다는 설명</h3>
+<p>별이 드문드문해서 그렇다는 답도 있다. 드문드문해도 우주가 끝이 없고 시간이 넉넉하면 결과는 같다. 시선이 별에 닿기까지 더 멀리 가야 할 뿐이다.</p>
+<h2>빛에도 도착 시각이 있다</h2>
+<p>빠진 조각은 시간이었다. 빛은 빠르지만 한없이 빠르지는 않다. 그리고 우주에는 나이가 있다. 지금까지 알려진 값은 약 138억 년이다. 그보다 오래 달려와야 하는 빛은 아직 우리에게 도착하지 않았다. 우리가 볼 수 있는 별의 수에는 그래서 한계가 있다.</p>
+<p>이 생각을 일찍 글로 남긴 사람 가운데 한 명은 소설가 에드거 앨런 포였다. 그는 1848년에 낸 산문에서, 하늘의 빈 곳은 너무 멀어서 빛이 아직 닿지 못한 자리라고 썼다.</p>
+<h2>별빛 대신 남은 것</h2>
+<p>우주가 커지고 있다는 사실도 어둠을 거든다. 공간이 늘어나면 그 안을 지나는 빛의 파장도 함께 늘어난다. 아주 먼 곳에서 온 빛은 눈에 보이는 색을 지나 적외선이나 전파가 된다.</p>
+<p>가장 오래된 빛이 그렇다. 우주가 막 투명해졌을 때 나온 빛은 온 하늘을 고르게 채우고 있지만, 지금은 절대온도 3도가 안 되는 차가운 전파로만 잡힌다. 1965년에 이 빛을 찾았다고 알려졌을 때 우주에 시작이 있었다는 생각은 큰 힘을 얻었다.</p>
+<h2>어둠이 알려 주는 것</h2>
+<p>밤하늘이 어둡다는 것은 누구나 맨눈으로 할 수 있는 관측이다. 그 관측 하나가 우주가 늘 그대로이지는 않았다고 말해 준다. 별 사이의 검은 자리는 비어 있는 곳이 아니라, 아직 빛이 오고 있는 곳이다.</p>
+</article>
+<script>
+// 분석 서버 대신 답하는 자리. 글과 분석 모두 데모용으로 미리 썼다
+const RESULT={
+  highlights:[
+    {s:'그러면 밤하늘은 해의 표면만큼 밝아야 한다.',c:1,m:'글 전체가 답하려는 모순'},
+    {s:'줄어든 만큼 늘어나니, 멀리 있는 별들도 가까운 별들과 똑같은 몫의 빛을 보낸다.',m:'빛은 4분의 1, 별은 네 배라서 서로 지워진다'},
+    {s:'시간이 충분하다면 먼지도 별만큼 달아올라 받은 만큼 다시 빛을 낸다.',m:'먼지로는 풀리지 않는 까닭'},
+    {s:'시선이 별에 닿기까지 더 멀리 가야 할 뿐이다.'},
+    {s:'그보다 오래 달려와야 하는 빛은 아직 우리에게 도착하지 않았다.',c:1,m:'역설의 답'},
+    {s:'하늘의 빈 곳은 너무 멀어서 빛이 아직 닿지 못한 자리'},
+    {s:'공간이 늘어나면 그 안을 지나는 빛의 파장도 함께 늘어난다.',m:'두 번째 까닭, 우주의 팽창'},
+    {s:'지금은 절대온도 3도가 안 되는 차가운 전파로만 잡힌다.'},
+    {s:'그 관측 하나가 우주가 늘 그대로이지는 않았다고 말해 준다.',c:1,m:'결론'}],
+  gloss:[['해가 졌으니까','별도 저마다 해다'],['우주가 끝없이','가정 셋을 놓으면 밤도 밝아야 한다','우주가 끝없이'],['먼 별은','멀어서 어두운 몫은 별의 수가 채운다','별까지의 거리가'],['이 모순은','올베르스의 역설, 1823년'],
+    ['가장 먼저','먼지도 달아올라 빛난다','그러나 빛을'],['별이 드문드문해서','드물어도 결과는 같다'],['빠진 조각은','우주에는 나이가 있다'],['이 생각을','포가 먼저 적은 답'],['우주가 커지고','팽창이 빛을 늘여 색을 바꾼다'],['가장 오래된','가장 오래된 빛은 전파로 남았다'],['밤하늘이 어둡다는','어둠은 우주에 시작이 있었다는 증거']],
+  sections:[['밤하늘은 왜','누구나 아는 답이 틀린 까닭을 연다'],['당연해 보이는','끝없는 우주라면 밤도 밝아야 한다'],['먼지가 가린다는','먼지도 결국 빛난다'],['별이 드문드문하다는','더 멀리 갈 뿐 별에 닿는다'],['빛에도 도착','멀리서 오는 빛은 아직 오는 중이다'],['별빛 대신','팽창이 빛을 전파로 바꾼다'],['어둠이 알려','맨눈으로 하는 우주론']],
+  summary:[['별이 고르게 있는 끝없는 우주라면 밤하늘은 해처럼 밝아야 한다',0],['먼지나 별의 간격으로는 이 모순이 풀리지 않는다',2],['우주에 나이가 있어 먼 별빛은 아직 오는 중이다',4],['우주가 커지면서 오래된 빛은 전파로 바뀌었다',6]],
+  topics:['천문학','올베르스의 역설','우주론'],keywords:['우주','별빛','먼지','파장','올베르스'],
+  analysis:{difficulty:'중',thesis:'밤하늘이 어두운 것은 우주에 시작이 있었고 지금도 커지고 있기 때문이다',structure:'질문 → 틀린 답 둘 → 빛의 속도와 우주의 나이 → 팽창 → 결론'}};
+const chrome={runtime:{onMessage:{addListener:f=>{document.getElementById('go').onclick=()=>f({type:'ra:analyze'})}}},storage:{sync:{get:(d,f)=>f(d)}}};
+function fetch(url,o){
+  const B=JSON.parse(o.body).blocks,at=k=>(B.find(b=>b.x.startsWith(k))||{i:-1}).i,R=RESULT;
+  const r={highlights:R.highlights.map(h=>({sentence:h.s,core:!!h.c,memo:h.m||''})),paraGlosses:R.gloss.map(([k,gloss,anchor])=>({i:at(k),gloss,anchor})),sections:R.sections.map(([k,summary])=>({i:at(k),summary})),
+    summary:R.summary.map(([point,ref])=>({point,ref})),topics:R.topics,keywords:R.keywords,analysis:R.analysis,meta:{model:'데모용으로 미리 써 둔 분석'},cached:false};
+  return new Promise(ok=>setTimeout(()=>ok({ok:true,json:async()=>r}),1500));
+}
+</script>
+<script>
+/* Reading Assistant — content script.
+   AI가 먼저 핵심을 긋고, 마진 메모를 달고, 사이드 드러어에 분석을 띄운다. */
+(() => {
+  if (window.__RA_LOADED__) {
+    // already injected; toolbar click re-triggers via message listener below
+  } else {
+    window.__RA_LOADED__ = true;
+  }
+
+  const DEFAULTS = { serverUrl: "" };
+  let busy = false;
+  let lastUrl = null;
+  let lastResult = null;
+  let paraEls = [];
+  let activeKw = null;
+
+  chrome.runtime.onMessage.addListener((msg) => {
+    if (msg && msg.type === "ra:analyze") run();
+  });
+
+  function getSettings() {
+    return new Promise((resolve) => {
+      try {
+        chrome.storage.sync.get(DEFAULTS, (v) => resolve(v || DEFAULTS));
+      } catch {
+        resolve(DEFAULTS);
+      }
+    });
+  }
+
+  // ---------- article extraction ----------
+  function extractArticle() {
+    return { title: document.title, text: (document.body?.innerText || "").trim() };
+  }
+
+  // ---------- highlight matching ----------
+  const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  function sentenceRegex(sentence) {
+    const tokens = sentence.trim().split(/\s+/).filter(Boolean).map(escapeRe);
+    if (!tokens.length) return null;
+    return new RegExp(tokens.join("\\s+"));
+  }
+
+  function indexTextNodes(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = n.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (p.closest("script,style,noscript,textarea,.ra-ui,mark.ra-hl,mark.ra-kw"))
+          return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    const segs = [];
+    let text = "";
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      segs.push({ node, start: text.length, end: text.length + node.nodeValue.length });
+      text += node.nodeValue;
+    }
+    return { text, segs };
+  }
+
+  function wrapSlice(node, from, to, cls) {
+    let target = node;
+    if (from > 0) target = target.splitText(from);
+    if (to - from < target.nodeValue.length) target.splitText(to - from);
+    const mark = document.createElement("mark");
+    mark.className = cls;
+    target.parentNode.insertBefore(mark, target);
+    mark.appendChild(target);
+    return mark;
+  }
+
+  // Returns the first <mark> created (for scroll anchoring), or null if not found.
+  function highlight(root, sentence, { core, memo, id }) {
+    const re = sentenceRegex(sentence);
+    if (!re) return null;
+    const { text, segs } = indexTextNodes(root);
+    const m = re.exec(text);
+    if (!m) return null;
+    const start = m.index;
+    const end = start + m[0].length;
+    const cls = "ra-hl" + (core ? " ra-core" : "");
+    const marks = [];
+    for (const seg of segs) {
+      if (seg.end <= start || seg.start >= end) continue;
+      const from = Math.max(start, seg.start) - seg.start;
+      const to = Math.min(end, seg.end) - seg.start;
+      if (to <= from) continue;
+      marks.push(wrapSlice(seg.node, from, to, cls));
+    }
+    if (!marks.length) return null;
+    marks[0].dataset.raId = id;
+    if (memo) {
+      const badge = document.createElement("sup");
+      badge.className = "ra-ui ra-note";
+      badge.textContent = "📝";
+      badge.title = memo;
+      badge.onclick = () => toast(memo, "ok");
+      const last = marks[marks.length - 1];
+      last.after(badge);
+    }
+    return marks[0];
+  }
+
+  function clearHighlights() {
+    document.querySelectorAll(".ra-note").forEach((n) => n.remove());
+    document.querySelectorAll("mark.ra-hl").forEach((m) => {
+      const t = document.createTextNode(m.textContent);
+      m.replaceWith(t);
+    });
+  }
+
+  // ---------- per-paragraph margin glosses ----------
+  function collectBlocks() {
+    const out = [];
+    for (const el of document.querySelectorAll("h1,h2,h3,h4,h5,h6,p")) {
+      if (el.closest(".ra-ui")) continue;
+      const tag = el.tagName.toLowerCase();
+      const isH = tag.length === 2 && tag[0] === "h";
+      const text = (el.innerText || "").trim();
+      if (isH) {
+        if (text.length < 2 || text.length > 200) continue;
+      } else if (text.length < 45) continue;
+      if (!el.getClientRects().length) continue; // hidden
+      out.push({ el, type: isH ? "h" : "p", level: isH ? Number(tag[1]) : 0, text });
+    }
+    return out;
+  }
+
+  // vertical offset (px from paragraph top) of a phrase inside an element, or null
+  function phraseTopWithin(rootEl, phrase) {
+    const re = sentenceRegex(phrase);
+    if (!re) return null;
+    const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.nodeValue && n.nodeValue.length ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+    });
+    const segs = [];
+    let text = "";
+    while (walker.nextNode()) {
+      const n = walker.currentNode;
+      segs.push({ node: n, start: text.length, end: text.length + n.nodeValue.length });
+      text += n.nodeValue;
+    }
+    const m = re.exec(text);
+    if (!m) return null;
+    const seg = segs.find((s) => s.start <= m.index && m.index < s.end);
+    if (!seg) return null;
+    const off = m.index - seg.start;
+    const range = document.createRange();
+    range.setStart(seg.node, off);
+    range.setEnd(seg.node, Math.min(seg.node.nodeValue.length, off + 1));
+    const r = range.getBoundingClientRect();
+    if (!r.height && !r.width) return null;
+    return r.top - rootEl.getBoundingClientRect().top;
+  }
+
+  function attachParaGlosses(glosses) {
+    const byPara = new Map();
+    for (const g of glosses) {
+      if (!g || !g.gloss || !paraEls[g.i] || !paraEls[g.i].el) continue;
+      if (!byPara.has(g.i)) byPara.set(g.i, []);
+      byPara.get(g.i).push(g);
+    }
+    for (const [i, arr] of byPara) {
+      const el = paraEls[i].el;
+      if (getComputedStyle(el).position === "static") {
+        el.style.position = "relative";
+        el.dataset.raRel = "1";
+      }
+      el.classList.add("ra-pp");
+      const items = arr
+        .map((g) => {
+          let top = 0;
+          if (g.anchor) {
+            const t = phraseTopWithin(el, g.anchor);
+            if (t != null) top = Math.max(0, t);
+          }
+          return { gloss: g.gloss, top };
+        })
+        .sort((a, b) => a.top - b.top);
+      let lastBottom = -Infinity;
+      for (const it of items) {
+        const note = document.createElement("div");
+        note.className = "ra-ui ra-pnote";
+        note.textContent = it.gloss;
+        note.onmouseenter = () => el.classList.add("ra-pp-hi");
+        note.onmouseleave = () => el.classList.remove("ra-pp-hi");
+        note.onclick = () => gotoParagraph(i);
+        el.appendChild(note);
+        let top = it.top;
+        if (top < lastBottom + 6) top = lastBottom + 6; // avoid vertical overlap
+        note.style.top = top + "px";
+        lastBottom = top + note.offsetHeight;
+      }
+    }
+  }
+
+  function clearParaGlosses() {
+    document.querySelectorAll(".ra-pnote").forEach((n) => n.remove());
+    document.querySelectorAll(".ra-pp").forEach((el) => el.classList.remove("ra-pp", "ra-pp-hi"));
+    document.querySelectorAll("[data-ra-rel]").forEach((el) => {
+      el.style.position = "";
+      delete el.dataset.raRel;
+    });
+  }
+
+  // ---------- keyword highlighting (all occurrences) ----------
+  function highlightAllKeyword(term) {
+    clearKeywords();
+    const base = sentenceRegex(term);
+    if (!base) return { count: 0, first: null };
+    const re = new RegExp(base.source, "g");
+    const { text, segs } = indexTextNodes(document.body);
+    const matches = [];
+    let m;
+    while ((m = re.exec(text))) {
+      if (m.index === re.lastIndex) re.lastIndex++;
+      matches.push([m.index, m.index + m[0].length]);
+    }
+    // wrap descending so earlier offsets stay valid after splitText
+    for (let k = matches.length - 1; k >= 0; k--) {
+      const [start, end] = matches[k];
+      for (const seg of segs) {
+        if (seg.end <= start || seg.start >= end) continue;
+        const from = Math.max(start, seg.start) - seg.start;
+        const to = Math.min(end, seg.end) - seg.start;
+        if (to > from) wrapSlice(seg.node, from, to, "ra-kw");
+      }
+    }
+    return { count: matches.length, first: document.querySelector("mark.ra-kw") };
+  }
+
+  function clearKeywords() {
+    activeKw = null;
+    document.querySelectorAll("mark.ra-kw").forEach((m) => {
+      const t = document.createTextNode(m.textContent);
+      m.replaceWith(t);
+    });
+    document.querySelectorAll(".ra-chip.active").forEach((c) => c.classList.remove("active"));
+  }
+
+  function toggleKeyword(term, chipEl) {
+    if (activeKw === term) {
+      clearKeywords();
+      return;
+    }
+    const { count, first } = highlightAllKeyword(term);
+    activeKw = term;
+    document.querySelectorAll(".ra-chip.active").forEach((c) => c.classList.remove("active"));
+    if (chipEl) chipEl.classList.add("active");
+    if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+    toast(count ? `“${term}” · 본문 ${count}곳 강조` : `“${term}” 본문에서 못 찾음`, count ? "ok" : "error");
+  }
+
+  // ---------- UI: toast + drawer ----------
+  function toast(text, kind = "") {
+    let el = document.querySelector(".ra-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "ra-ui ra-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.dataset.kind = kind;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    if (kind !== "loading") el._t = setTimeout(() => el.classList.remove("show"), 3200);
+    return el;
+  }
+
+  function gotoHighlight(idx) {
+    const mark = document.querySelector(`mark.ra-hl[data-ra-id="${idx}"]`);
+    if (!mark) return;
+    mark.scrollIntoView({ behavior: "smooth", block: "center" });
+    mark.classList.add("flash");
+    setTimeout(() => mark.classList.remove("flash"), 1400);
+  }
+
+  function gotoParagraph(idx) {
+    const p = paraEls[idx];
+    if (!p || !p.el) return;
+    p.el.scrollIntoView({ behavior: "smooth", block: "center" });
+    p.el.classList.add("ra-pp-hi");
+    setTimeout(() => p.el.classList.remove("ra-pp-hi"), 1400);
+  }
+
+  function setDrawerOpen(open) {
+    const d = document.querySelector(".ra-drawer");
+    if (!d) return;
+    d.classList.toggle("open", open);
+    document.documentElement.classList.toggle("ra-pushed", open);
+  }
+
+  function ensureFab() {
+    if (document.querySelector(".ra-fab")) return;
+    const fab = document.createElement("button");
+    fab.className = "ra-ui ra-fab";
+    fab.title = "Reading Assistant 분석 열기";
+    fab.textContent = "📖";
+    fab.onclick = () => {
+      const d = document.querySelector(".ra-drawer");
+      if (d) setDrawerOpen(!d.classList.contains("open"));
+    };
+    document.body.appendChild(fab);
+  }
+
+  function renderDrawer(result, stats) {
+    document.querySelector(".ra-drawer")?.remove();
+    const d = document.createElement("aside");
+    d.className = "ra-ui ra-drawer";
+
+    const a = result.analysis || {};
+    const diff = a.difficulty
+      ? `<span class="ra-pill">난이도 ${escapeHtml(a.difficulty)}</span>`
+      : "";
+
+    const items = (result.highlights || [])
+      .map((h, i) => {
+        const found = stats.foundIds.has(i);
+        return `<li class="ra-item${h.core ? " core" : ""}${found ? "" : " missing"}" data-go="${i}">
+          <span class="ra-num">${i + 1}</span>
+          <div class="ra-itxt">
+            <p class="ra-sent">${escapeHtml(truncate(h.sentence, 140))}</p>
+            ${h.memo ? `<p class="ra-memo">${escapeHtml(h.memo)}</p>` : ""}
+          </div>
+        </li>`;
+      })
+      .join("");
+
+    const summaryHtml =
+      result.summary && result.summary.length
+        ? `<section class="ra-summary">
+            <p class="ra-lbl">요약 · 핵심 포인트</p>
+            <ul class="ra-points">${result.summary
+              .map((s) => {
+                const t = escapeHtml(s.point);
+                const hlOk = s.ref != null && stats.foundIds.has(s.ref);
+                const paraOk = s.para != null && paraEls[s.para] && paraEls[s.para].el;
+                const linked = hlOk || paraOk;
+                const attr = hlOk ? ` data-go="${s.ref}"` : paraOk ? ` data-para="${s.para}"` : "";
+                return `<li class="ra-point${linked ? " linked" : ""}"${attr}>${t}${
+                  linked ? `<span class="ra-jump">↪ 본문</span>` : ""
+                }</li>`;
+              })
+              .join("")}</ul>
+          </section>`
+        : "";
+
+    const kwHtml =
+      (result.keywords && result.keywords.length) || (result.topics && result.topics.length)
+        ? `<section class="ra-kwsec">
+            ${
+              result.topics && result.topics.length
+                ? `<p class="ra-lbl">주제</p><div class="ra-topics">${result.topics
+                    .map((t) => `<span class="ra-topic">${escapeHtml(t)}</span>`)
+                    .join("")}</div>`
+                : ""
+            }
+            ${
+              result.keywords && result.keywords.length
+                ? `<p class="ra-lbl">키워드 <span class="ra-hint">클릭 → 본문 강조</span></p><div class="ra-chips">${result.keywords
+                    .map((k) => `<button class="ra-chip" data-kw="${escapeHtml(k)}">${escapeHtml(k)}</button>`)
+                    .join("")}</div>`
+                : ""
+            }
+          </section>`
+        : "";
+
+    const headings = [];
+    (paraEls || []).forEach((b, i) => {
+      if (b && b.type === "h" && b.level <= 4) headings.push({ i, level: b.level, text: b.text });
+    });
+    let outlineHtml = "";
+    if (headings.length >= 2) {
+      const minL = Math.min(...headings.map((h) => h.level));
+      // assign each section summary to its nearest preceding heading (tolerant to index drift)
+      const summaryFor = {};
+      for (const s of result.sections || []) {
+        if (!s || typeof s.summary !== "string" || !s.summary.trim()) continue;
+        let owner = null;
+        for (const hh of headings) {
+          if (hh.i <= s.i) owner = hh.i;
+          else break;
+        }
+        if (owner != null && summaryFor[owner] == null) summaryFor[owner] = s.summary;
+      }
+      outlineHtml = `<section class="ra-outline">
+          <p class="ra-lbl">목차 <span class="ra-hint">클릭 → 해당 위치로</span></p>
+          <ul class="ra-toc">${headings
+            .map((h) => {
+              const summ = summaryFor[h.i];
+              return `<li class="ra-toc-item ra-sec" data-para="${h.i}" style="padding-left:${8 + (h.level - minL) * 13}px"><span class="ra-toc-h ra-l${h.level}">${escapeHtml(h.text)}</span>${
+                summ ? `<span class="ra-toc-s">${escapeHtml(summ)}</span>` : ""
+              }</li>`;
+            })
+            .join("")}</ul>
+        </section>`;
+    } else {
+      const map = new Map();
+      (result.paraGlosses || []).forEach((g) => {
+        if (!g || !g.gloss) return;
+        if (!map.has(g.i)) map.set(g.i, []);
+        map.get(g.i).push(g.gloss);
+      });
+      const arr = [...map.entries()].sort((a, b) => a[0] - b[0]);
+      if (arr.length)
+        outlineHtml = `<section class="ra-outline">
+          <p class="ra-lbl">목차 · 문단별 요약 <span class="ra-hint">클릭 → 문단으로</span></p>
+          <ol class="ra-toc">${arr
+            .map(
+              ([i, gs], n) =>
+                `<li class="ra-toc-item" data-para="${i}"><span class="ra-toc-n">${n + 1}</span><span class="ra-toc-gs">${gs
+                  .map((g) => `<span class="ra-toc-g">${escapeHtml(g)}</span>`)
+                  .join("")}</span></li>`
+            )
+            .join("")}</ol>
+        </section>`;
+    }
+
+    d.innerHTML = `
+      <header class="ra-head">
+        <span class="ra-logo">📖 Reading Assistant</span>
+        <div class="ra-actions">
+          <button class="ra-redo" title="재분석 (캐시 무시하고 다시 분석)">↻</button>
+          <button class="ra-x" title="닫기">×</button>
+        </div>
+      </header>
+      <div class="ra-scroll">
+        ${outlineHtml}
+        ${summaryHtml}
+        ${kwHtml}
+        <section class="ra-analysis">
+          <div class="ra-arow">${diff}</div>
+          ${a.thesis ? `<p class="ra-lbl">핵심 논점</p><p class="ra-val">${escapeHtml(a.thesis)}</p>` : ""}
+          ${a.structure ? `<p class="ra-lbl">전개 구조</p><p class="ra-val">${escapeHtml(a.structure)}</p>` : ""}
+        </section>
+        <p class="ra-lbl ra-hlbl">핵심 하이라이트 · ${stats.foundIds.size}/${(result.highlights || []).length}개 표시</p>
+        <ul class="ra-list">${items || "<li class='ra-empty'>하이라이트를 찾지 못했습니다.</li>"}</ul>
+      </div>
+      <footer class="ra-foot">${escapeHtml(result.meta?.model || "")}${result.cached ? " · 캐시" : result.meta?.durationMs ? ` · ${(result.meta.durationMs / 1000).toFixed(1)}s` : ""}</footer>`;
+
+    d.querySelector(".ra-x").onclick = () => setDrawerOpen(false);
+    d.querySelector(".ra-redo").onclick = () => run(true);
+    d.querySelectorAll(".ra-point.linked").forEach((li) => {
+      li.onclick = () =>
+        li.dataset.go != null
+          ? gotoHighlight(Number(li.dataset.go))
+          : gotoParagraph(Number(li.dataset.para));
+    });
+    d.querySelectorAll(".ra-chip").forEach((chip) => {
+      chip.onclick = () => toggleKeyword(chip.dataset.kw, chip);
+    });
+    d.querySelectorAll(".ra-toc-item").forEach((li) => {
+      li.onclick = () => gotoParagraph(Number(li.dataset.para));
+    });
+    d.querySelectorAll(".ra-item").forEach((li) => {
+      li.onclick = () => gotoHighlight(Number(li.dataset.go));
+    });
+    document.body.appendChild(d);
+    ensureFab();
+    requestAnimationFrame(() => setDrawerOpen(true));
+  }
+
+  const escapeHtml = (s) =>
+    String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const truncate = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+
+  // ---------- orchestration ----------
+  function applyResult(result) {
+    clearHighlights();
+    clearParaGlosses();
+    clearKeywords();
+    const foundIds = new Set();
+    (result.highlights || []).forEach((h, i) => {
+      const mark = highlight(document.body, h.sentence, { core: h.core, memo: h.memo, id: i });
+      if (mark) foundIds.add(i);
+    });
+    attachParaGlosses(result.paraGlosses || []);
+    drawInTurn();
+    renderDrawer(result, { foundIds });
+    return foundIds;
+  }
+
+  // 데모: 글 순서대로 밑줄을 긋고, 문단에 닿을 때 그 요지를 띄운다
+  function drawInTurn() {
+    let t = 0.35;
+    document.querySelectorAll("mark.ra-hl").forEach((el) => {
+      const d = Math.max(0.18, el.textContent.length * 0.013);
+      el.style.setProperty("--t", d + "s");
+      el.style.setProperty("--d", t + "s");
+      el.classList.add("ra-draw");
+      el.addEventListener("animationend", () => el.classList.remove("ra-draw"), { once: true });
+      const note = el.nextElementSibling;
+      t += d;
+      if (note && note.classList.contains("ra-note")) { note.style.setProperty("--d", t + "s"); note.classList.add("ra-in"); }
+      t += 0.16;
+    });
+    let last = 0.2;
+    document.querySelectorAll(".ra-pp").forEach((p) => {
+      const m = p.querySelector("mark.ra-draw");
+      if (m) last = parseFloat(m.style.getPropertyValue("--d"));
+      p.querySelectorAll(".ra-pnote").forEach((n) => { n.style.setProperty("--d", last + "s"); n.classList.add("ra-in"); n.addEventListener("animationend", () => n.classList.remove("ra-in"), { once: true }); });
+    });
+  }
+
+  async function run(force = false) {
+    if (busy) return;
+    // 같은 페이지를 이미 분석했으면 재요청 없이 즉시 열기. 새로 분석하려면 ↻(force).
+    if (!force && lastResult && lastUrl === location.href) {
+      if (document.querySelector("mark.ra-hl")) setDrawerOpen(true);
+      else applyResult(lastResult);
+      toast("분석 열기 · 캐시", "ok");
+      return;
+    }
+    busy = true;
+    toast(force ? "다시 분석 중…" : "본문 분석 중…", "loading");
+    try {
+      const { serverUrl } = await getSettings();
+      const { title, text } = extractArticle();
+      const blocks = collectBlocks();
+      paraEls = blocks;
+      if ((!text || text.length < 80) && !blocks.length) {
+        toast("분석할 본문을 찾지 못했습니다", "error");
+        return;
+      }
+      const payload = blocks.length
+        ? {
+            url: location.href,
+            title,
+            blocks: blocks.map((b, i) => ({ i, t: b.type, l: b.level, x: b.text.slice(0, 800) })),
+            force,
+          }
+        : { url: location.href, title, text, force };
+      const res = await fetch(serverUrl.replace(/\/$/, "") + "/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || `서버 오류 ${res.status}`);
+      }
+      const result = await res.json();
+      lastUrl = location.href;
+      lastResult = result;
+
+      const foundIds = applyResult(result);
+      toast(
+        `${result.cached ? "캐시" : "완료"} · ${foundIds.size}/${(result.highlights || []).length}개 하이라이트`,
+        "ok"
+      );
+    } catch (e) {
+      console.error("RA:", e);
+      toast(
+        "오류: " + e.message,
+        "error"
+      );
+    } finally {
+      busy = false;
+    }
+  }
+})();
+
+</script>
+<script>if(parent!==window)parent.postMessage({type:'ready'},'*');</script>
+</body>
+</html>
