@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>메모</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#1C1E23;font:13px/1.4 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;position:relative}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+textarea{flex:1;width:100%;min-height:0;border:0;outline:0;resize:none;padding:14px 18px 70px;background:#fff;color:inherit;font:15px/1.75 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;caret-color:#2F6BFF}
+textarea::placeholder{color:#9AA0A8}
+footer{flex:none;height:48px;display:flex;align-items:center;gap:12px;padding:0 10px 0 12px;background:#F4F5F7}
+.seg{display:flex;flex:none;padding:2px;border-radius:8px;background:#E4E6EA}.seg button{height:28px;padding:0 10px 1px;border-radius:6px;color:#6B7079;font-size:12px;white-space:nowrap}.seg .on{background:#fff;color:#1C1E23;font-weight:700}
+#hint{flex:1;min-width:0;color:#6B7079;font-size:12px;line-height:16px;max-height:32px;overflow:hidden}
+#esc{flex:none;height:32px;padding:0 10px 1px;border-radius:8px;color:#6B7079}#esc:hover{background:#E4E6EA}
+#rec{flex:none;display:flex;align-items:center;gap:7px;height:34px;padding:0 14px 1px;border-radius:17px;background:#1C1E23;color:#fff;font-weight:700;white-space:nowrap}#rec i{width:8px;height:8px;border-radius:50%;background:#FF6B64}#rec.on i{border-radius:2px}#rec:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:2px solid #2F6BFF;outline-offset:2px}
+/* 알약. 치수와 색은 실제 앱과 같다 */
+#pill{--bg:rgba(20,21,25,.93);--edge:rgba(255,255,255,.14);--ink:#F4F5F7;--recording:#FF6B64;--transcribing:#86A8FF;--done:#5FD08A;--failed:#FF7A6E;position:absolute;left:50%;bottom:58px;transform:translateX(-50%);height:42px;padding:0 15px;border:1px solid var(--edge);border-radius:21px;background:var(--bg);background-clip:padding-box;color:var(--ink);display:flex;align-items:center;gap:9px;font-size:14.7px;line-height:1;white-space:nowrap;pointer-events:none}
+#pill.light{--bg:rgba(244,244,242,.97);--edge:rgba(28,30,35,.16);--ink:#1C1E23;--recording:#E53935;--transcribing:#2F6BFF;--done:#1E7A48;--failed:#C8372D}
+#dot{width:7px;height:7px;border-radius:50%;background:var(--c)}#pill svg{display:block;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.050;stroke-linecap:round;stroke-linejoin:round}
+#say{padding-bottom:1px}#wave{display:flex;align-items:center;gap:3px;height:26px}#wave u{width:2px;height:3px;background:var(--c)}
+</style>
+<body>
+<textarea id="t" spellcheck="false" aria-label="메모" placeholder="여기를 누르고 녹음을 누르면 말한 글이 커서 자리에 들어가요"></textarea>
+<div id="pill" hidden role="status"><span id="dot"></span><svg id="ico" viewBox="0 0 15 15"><path/></svg><span id="say"></span><span id="wave"></span></div>
+<footer><div class="seg" role="group" aria-label="알약 바탕"><button data-v="dark" class="on">어두운</button><button data-v="light">밝은</button></div><span id="hint"></span><button id="esc" hidden>취소</button><button id="rec"><i></i><span>녹음</span></button></footer>
+<script>
+const $=id=>document.getElementById(id),post=m=>{if(parent!==window)parent.postMessage(m,'*')};
+// 마이크는 켜지 않는다. 아래 문장이 말한 것으로 차례로 들어간다
+const SAY=['내일 아침 회의는 열 시로 옮길게요.','장 볼 것. 우유랑 달걀, 그리고 대파 한 단.','이 문단은 뒤로 빼고 결론부터 적자.','비 그치면 저녁 먹고 한 바퀴 걷고 오기.','버튼은 오른쪽 아래에 둘 때 손이 덜 간다.'];
+const ICON={phone:'M4.200.5h6.600a1.300 1.300 0 0 1 1.300 1.300v11.400a1.300 1.300 0 0 1-1.300 1.300H4.200a1.300 1.300 0 0 1-1.300-1.300V1.800A1.300 1.300 0 0 1 4.200.5zM6.400 12h2.200',pc:'M1.500 1h12a1 1 0 0 1 1 1v8.200a1 1 0 0 1-1 1h-12a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM5.500 11.300v2.500M9.500 11.300v2.500M3.500 13.900h8'};
+const BARS=10,FLOOR=.06,REST='실제 앱에서는 Win+Space, 말은 폰에 대고';
+let state='idle',n=0,levels=Array(BARS).fill(FLOOR),tm=0,beat=0,t0=0;
+$('wave').innerHTML='<u></u>'.repeat(BARS);
+function pill(mood,label,icon,wave){
+  $('pill').hidden=!mood;if(!mood)return;
+  $('pill').style.setProperty('--c',`var(--${mood})`);$('say').textContent=label;$('ico').style.display=icon?'':'none';if(icon)$('ico').firstElementChild.setAttribute('d',ICON[icon]);$('wave').style.display=wave?'':'none';
+}
+function ui(){const r=state==='recording';$('rec').classList.toggle('on',r);$('rec').lastElementChild.textContent=r?'끝내기':'녹음';$('rec').disabled=state==='transcribing';$('esc').hidden=!r;$('hint').textContent=r?'말하는 중: '+SAY[n]:REST}
+function linger(ms){clearTimeout(tm);tm=setTimeout(()=>pill(''),ms)}
+// 말소리처럼 음절마다 오르내리고 낱말 사이에서 잦아드는 크기
+function level(){const s=(performance.now()-t0)/1000,syl=Math.abs(Math.sin(s*Math.PI*2.600)),word=Math.sin(s*2.100)+Math.sin(s*3.700+1)>-.9?1:.08;return Math.min(1,(.08+.75*syl*(.5+Math.random()*.7))*word)}
+function start(){
+  if(state!=='idle')return;state='recording';clearTimeout(tm);t0=performance.now();levels.fill(FLOOR);pill('recording','녹음 중','phone',true);
+  clearInterval(beat);beat=setInterval(()=>{levels=levels.slice(1).concat(Math.max(FLOOR,Math.sqrt(level())));levels.forEach((l,i)=>{$('wave').children[i].style.height=Math.max(3,l*26)+'px'})},60);ui();
+}
+function finish(){
+  clearInterval(beat);state='transcribing';pill('transcribing','전사 중','pc');ui();
+  tm=setTimeout(()=>{
+    const t=$('t'),a=t.selectionStart,b=t.selectionEnd,before=t.value.slice(0,a);
+    t.setRangeText((before&&!/\s$/.test(before)?' ':'')+SAY[n]+(/^\S/.test(t.value.slice(b))?' ':''),a,b,'end');t.focus({preventScroll:true});t.scrollTop=before.length+90>t.value.length?t.scrollHeight:t.scrollTop;
+    n=(n+1)%SAY.length;state='idle';pill('done','완료');ui();linger(1200);
+  },1100);
+}
+function cancel(){if(state!=='recording')return;clearInterval(beat);state='idle';pill('failed','취소됨');ui();linger(2000)}
+const toggle=()=>state==='idle'?start():state==='recording'?finish():0;
+// 단추를 눌러도 커서는 메모에 남는다
+document.querySelectorAll('footer button').forEach(b=>b.addEventListener('pointerdown',e=>e.preventDefault()));document.querySelectorAll('footer button').forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
+$('rec').onclick=toggle;$('esc').onclick=cancel;
+document.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.seg button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});$('pill').classList.toggle('light',b.dataset.v==='light');if(state==='idle'){pill('done','완료');linger(1200)}};
+addEventListener('keydown',e=>{if(e.code==='Space'&&(e.altKey||e.ctrlKey||e.metaKey)&&!e.repeat){e.preventDefault();toggle()}else if(e.key==='Escape')cancel()});
+ui();post({type:'ready'});
+</script>
+</body>
+</html>

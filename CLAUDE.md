@@ -19,6 +19,7 @@ src/components/ToolGroups.astro  도구 목록의 갈래와 도구 카드. 갈�
 src/styles/motion.css     도구 목록과 한 편의 움직임. 동작은 src/scripts/motion.ts
 src/content/{why,making}/   개발기 전체(/tools/<슬러그>/log). 옛 부품은 src/legacy/
 src/content/notes/          노트 (/notes)
+src/pages/demo.astro        앱 데모 (/demo). 목록은 src/data/demo.ts, 앱 화면은 public/demo/apps/. 쓰는 법은 docs/demo.md
 public/p/<슬러그>/          도구의 그림. tools/pull-<슬러그>.py 가 앱 저장소에서 가져온다
 src/components/Nav.astro    모든 화면의 위 메뉴. 왼쪽은 만든 것, 오른쪽은 나
 src/layouts/Front.astro     홈, 소개, 이력서, 활동이 같이 쓰는 틀(⌘K, 글꼴과 색). 모양은 src/styles/home.css
@@ -41,6 +42,7 @@ main 에 머지하면 `.github/workflows/deploy.yml` 이 빌드해 GitHub Pages 
 - 도구 글에는 소스 저장소 링크를 달지 않는다. 집과 회사 동네, 사람 이름, 금액이 그림에 드러나지 않게 가린다.
 - 약 관리(`pillbox`)의 그림과 시안은 여기 사본을 직접 고친다. 앱 저장소에서 다시 복사하지 않는다.
 - `src/legacy/styles/site.css` 는 옛 개발기에만 쓴다. 새 화면은 `shell.css`, `tool.css`, `note.css` 에 접두어(`sx-`, `tl-`, `nt-`)를 붙여 쓴다.
+- 앱 데모(`public/demo/`)의 자료는 모두 지어낸 것이다. 앱 저장소의 실제 자료, 역과 동네, 이름을 옮기지 않는다.
 - 카공 개인정보 안내(`/kagong/privacy/`)는 크롬 웹 스토어가 가리키는 주소다. 옮기거나 지우지 않는다.
 - 이력서 내용은 본인 확인 없이 바꾸지 않는다. `resume-studio` 의 master 데이터가 더 최신이어도 항목별로 묻는다.
 - 이력서는 한국어와 영문을 같이 고친다. `src/data/cv.ts` 에 나란히 있다. 경력 개월 수(`duration`)는 손으로 적는다.

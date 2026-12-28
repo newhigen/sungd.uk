@@ -1,0 +1,83 @@
+---
+// 앱 데모 — 카드에서 고르면 가상의 폰, 태블릿, 시계, 노트북에서 그 앱을 눌러 쓴다.
+// 기기는 src/scripts/demo.js 가 그리고, 앱 화면은 public/demo/apps/ 의 한 장짜리 HTML 이다. 쓰는 법은 docs/demo.md
+import { getEntry } from 'astro:content';
+import Shell from '../layouts/Shell.astro';
+import { APPS, GROUPS } from '../data/demo';
+import '../styles/demo.css';
+
+const keys = Object.keys(APPS);
+const icons: Record<string, string> = {};
+for (const k of keys) {
+  const t = (await getEntry('tools', k.replace(/-ext$/, '')))!.data;
+  icons[k] = t.icon.startsWith('/')
+    ? t.icon
+    : `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#fff"/><text x="50" y="69" font-size="54" text-anchor="middle">${t.icon}</text></svg>`)}`;
+}
+---
+<Shell title="앱 데모" description={`직접 만든 앱 ${keys.length}개를 가상의 폰, 태블릿, 시계, 노트북에서 눌러 써 본다.`} here="tools" wide>
+  <div class="dm all">
+    <div class="wallg">
+      <h1 class="hd">눌러 써 보는 앱 {keys.length}개</h1>
+      {GROUPS.map((g) => (
+        <>
+          <h2 class="sx-sh"><span>$</span> ls <b>{g.cmd}/</b><i># {g.name} {g.apps.length}</i></h2>
+          <div class="wr0">
+            {g.apps.map((k) => (
+              <a href={`#${k}`} class={`cd0 q${APPS[k][2]}`} data-a={`go2:${k}`}>
+                <i><img src={`/demo/t/${k}.webp`} alt="" loading="lazy" /></i>
+                <span><img src={icons[k]} alt="" /><b>{APPS[k][0]}</b></span>
+              </a>
+            ))}
+          </div>
+        </>
+      ))}
+    </div>
+
+    <div class="run">
+      <div class="strip"></div>
+      <div class="stage">
+        <div class="dv td" data-d="t">
+          <div class="sz tb"><div class="sc">
+            <button class="key pw" data-a="tpow" aria-label="태블릿 전원"></button>
+            <div class="tab"><div class="tbg"></div><div class="app"></div><div class="to"></div><div class="tst"></div><i class="cam"></i><i class="gl"></i></div>
+          </div></div>
+          <p>태블릿, 아래 단추로 홈과 뒤로</p>
+        </div>
+        <div class="dv pd" data-d="p">
+          <div class="sz pb"><div class="sc">
+            <i class="key vo"></i><button class="key pw" data-a="power" aria-label="폰 전원"></button>
+            <div class="ph"><div class="hm0"></div><div class="pa"></div><div class="po"></div><i class="dim" style="opacity:0"></i><div class="tst"></div><i class="cam"></i><i class="gl"></i></div>
+          </div></div>
+          <p>폰, 옆 단추로 화면을 끄고 켜기</p>
+        </div>
+        <div class="dv wd" data-d="w">
+          <div class="sz wt">
+            <div class="sc">
+              <i class="st a"></i><i class="st b"><i style="top:86px"></i><i style="top:128px"></i></i>
+              <button class="key h" data-a="whome" aria-label="시계 홈"></button><button class="key b" data-a="wback" aria-label="시계 뒤로"></button>
+              <div class="wr"><div class="wv"><div class="app"></div><div class="wl" hidden></div></div><i class="gl"></i></div>
+            </div>
+            <button class="kl h" data-a="whome">홈</button><button class="kl b" data-a="wback">뒤로</button>
+          </div>
+          <p>시계, 화면을 누르면 앱 목록</p>
+          <div class="wm"></div>
+        </div>
+        <div class="dv cd" data-d="c">
+          <div class="sz lt"><div class="sc">
+            <div class="lid"><div class="cs"><div class="cbg"></div><div class="dk"></div><div class="wins"></div><div class="tk0"></div><div class="tst"></div><i class="gl"></i></div></div><div class="bs"></div>
+          </div></div>
+          <p>노트북, 창을 끌어 옮기고 키우기</p>
+        </div>
+      </div>
+      <div class="ctl">
+        <div class="tm"></div>
+        <div class="sl"><div class="bn"></div><input type="range" min="0" max="1439" aria-label="시각" /></div>
+        <div class="c"><button data-a="rain:1">비</button><button data-a="rain:0">맑음</button></div>
+      </div>
+      <p class="nt0">오늘 뭐 써볼까, 내 책장, 블로그는 실제 사이트입니다. 나머지 화면의 일정, 할 일, 장소, 날씨는 지어낸 예시이고 입력한 것은 저장되지 않습니다.</p>
+    </div>
+  </div>
+  <script type="application/json" id="dm-icons" set:html={JSON.stringify(icons)} />
+  <script src="../scripts/demo.js"></script>
+</Shell>

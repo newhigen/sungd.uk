@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import Shell from '../../../layouts/Shell.astro';
 import ToolIcon from '../../../components/ToolIcon.astro';
 import ToolMotion from '../../../components/ToolMotion.astro';
+import { APPS } from '../../../data/demo';
 import '../../../styles/tool.css';
 
 export async function getStaticPaths() {
@@ -49,6 +50,7 @@ const log = await Promise.all(d.log.map(async (x) => {
         <span class="m">{d.since}{d.until ? ` – ${d.until}` : d.status === '사용 중' ? '부터' : ''}</span>
         {d.status !== '사용 중' && <span>{d.status}{d.ended && ` — ${d.ended}`}</span>}
         {d.link && <a href={d.link.href}>{d.link.label}</a>}
+        {APPS[slug] && <a href={`/demo/#${slug}`}>데모 열기</a>}
       </div>
     </div>
   </header>

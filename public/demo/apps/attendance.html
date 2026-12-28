@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>출퇴근</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#fff;color:#1D2126;font-family:Figtree,"One UI Sans KR",Pretendard,sans-serif;word-break:keep-all;user-select:none}
+svg.a{position:absolute;inset:0;width:100%;display:block}
+svg.a text{font-family:inherit}
+[data-a]{cursor:pointer}[data-a]:active>.p{filter:brightness(.93)}
+.col{transition:transform .26s cubic-bezier(.3,.7,.2,1)}
+.in{animation:in .28s cubic-bezier(.3,.7,.2,1)}@keyframes in{from{transform:translateX(var(--dx));opacity:0}}
+.pop{animation:pop .16s ease-out;filter:drop-shadow(0 6px 16px #1D212633)}@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+#set{position:absolute;inset:0;background:#fff;padding:36px 14px 50px;overflow:auto;scrollbar-width:none;transition:opacity .18s,visibility .18s;opacity:0;visibility:hidden}
+#set.on{opacity:1;visibility:visible}
+#set header{display:flex;align-items:center;height:48px;font-size:17px;font-weight:700}#set header button{width:40px;height:40px;margin-left:-10px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+#set h3{font-size:12.5px;font-weight:500;color:#7C8085;margin:16px 6px 7px}
+.g{background:#EFF1F3;border-radius:14px;padding:2px 14px}
+.r{display:flex;align-items:center;min-height:52px;font-size:14px;font-weight:600;gap:10px}.r span{flex:1}.r small{display:block;font-size:11.5px;font-weight:400;color:#7C8085;margin-top:2px}
+.st{display:flex;align-items:center;gap:4px;font-weight:700}.st button{width:34px;height:34px;border:0;border-radius:10px;background:#fff;font-weight:600;font-size:17px;color:#1D2126;cursor:pointer;font-family:inherit}.st b{min-width:78px;text-align:center}
+.sg{display:flex;gap:4px}.sg button{height:34px;padding:0 11px;border:0;border-radius:10px;background:#fff;font-weight:600;font-size:13px;font-family:inherit;color:#1D2126;cursor:pointer}.sg .on{background:#2B3138;color:#fff}
+.sw{width:34px;height:20px;border-radius:10px;border:0;background:#C9CDD2;position:relative;cursor:pointer;transition:background .16s}.sw::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .16s}.sw.on{background:#2B3138}.sw.on::after{left:17px}
+</style></head><body>
+<svg class="a" id="s" viewBox="0 0 900 1870"></svg><div id="set"></div>
+<script>
+const $=i=>document.getElementById(i),post=m=>{if(parent!==window)parent.postMessage(m,'*')},toast=text=>post({type:'toast',text});
+const INK='#1D2126',BAR='#2B3138',GRN='#2E9E61',YEL='#F6B436',OFF='#DCE0E6',PLATE='#EFF1F3',G1='#0B7F3F',G2='#4A8568',GR='#7C8085';
+const DW='일월화수목금토',DAY=864e5,D=(y,m,d)=>Date.UTC(y,m-1,d),dt=n=>new Date(n),mo=n=>dt(n).getUTCMonth()+1,da=n=>dt(n).getUTCDate(),wd=n=>dt(n).getUTCDay(),monday=n=>n-((wd(n)+6)%7)*DAY;
+const TODAY=D(2026,12,29),FIRST=D(2026,11,2);
+let t=470,view='week',sel=TODAY,at=monday(TODAY),ym=[2026,12],pop=null,leave=null,rec=true,froze=null,goal=480,lunchStd=60,srcs={loc:true,wifi:true,noti:true},done=false,from=null,xs={},mv='';
+/* 기록. 지난 날은 씨앗이 고정된 지어낸 값 */
+const DB={},HOL={[D(2026,12,25)]:'휴일',[D(2027,1,1)]:'휴일'},ofs={...HOL};
+let sd=20261117;const rnd=(a,b)=>{sd=(sd*1103515245+12345)&0x7fffffff;return a+Math.floor(sd/0x7fffffff*(b-a+1))};
+for(let d=FIRST;d<D(2026,12,28);d+=DAY){if(wd(d)%6===0)continue;const i=528+rnd(0,28),l=720+rnd(-6,10),ll=rnd(44,58),ov=[rnd(2,8),rnd(24,54),rnd(38,60),rnd(20,72)][rnd(0,3)],g=[[l,l+ll,'점심']];
+  if(rnd(0,2)===0){const a=rnd(605,660);g.unshift([a,a+7,'화장실'])}if(rnd(0,2)>0){const a=rnd(905,985);g.push([a,a+rnd(9,17),'휴식'])}DB[d]={i,o:i+480+ll+ov,g}}
+DB[D(2026,12,28)]={i:535,o:1102,g:[[723,772,'점심'],[911,929,'']]};
+function day(d){
+  if(ofs[d])return{off:ofs[d]};
+  if(d===TODAY){const n=Math.min(1080,froze==null?t:Math.min(t,froze));if(n<540)return null;return{i:540,o:n,g:n>720?[[720,Math.min(780,n),'점심']]:[],live:n<1080,lunching:n>=720&&n<780}}
+  return DB[d]||null;
+}
+const cut=(r,to=r.o)=>r.g.filter(g=>g[2]==='점심'||g[2]==='외출').reduce((s,g)=>s+Math.max(0,Math.min(g[1],to)-g[0]),0);
+const net=r=>r.o-r.i-cut(r),over=r=>net(r)-goal;
+const over1=r=>{const l=r.g.find(g=>g[2]==='점심');return over(r)-(l?Math.max(0,lunchStd-(l[1]-l[0])):0)};
+const dur=m=>{m=Math.abs(m);const h=m/60|0,x=m%60;return(h?h+'시간':'')+(h&&x?' ':'')+(x||!h?x+'분':'')},sg=m=>(m<0?'-':m?'+':'')+dur(m),ck=m=>((m/60|0)%12||12)+':'+String(m%60).padStart(2,'0');
+const word=m=>!m?'목표 채움':m<0?dur(m)+' 부족':dur(m)+' 초과';
+const open=()=>Object.keys(DB).flatMap(d=>DB[d].g.map((g,i)=>[+d,i]).filter(([,i])=>!DB[d].g[i][2]&&!ofs[d]));
+/* 그리기. 좌표는 900 폭 화면 그대로 */
+const cv=document.createElement('canvas').getContext('2d'),wid=(s,z,w)=>{cv.font=`${w} ${z}px Figtree,"One UI Sans KR",Pretendard,sans-serif`;return cv.measureText(s).width};
+const T=(s,x,y,z,w=400,c=INK,a='start',o='')=>`<text x="${x}" y="${(y+z*.355).toFixed(1)}" font-size="${z}" font-weight="${w}" fill="${c}" text-anchor="${a}" ${o}>${s}</text>`;
+const R=(x,y,w,h,r,c,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${o}/>`;
+const H0=515,HS=64,Y=m=>H0+(m-480)/60*HS;
+function piece(x,w,a,b,c,rt,rb){const y=Y(a),h=Math.max(0,Y(b)-y);if(h<.5)return'';rt=Math.min(rt,h);rb=Math.min(rb,h);return`<path fill="${c}" d="M${x} ${y+rt}${rt?`a${rt} ${rt} 0 0 1 ${rt} ${-rt}`:''}H${x+w-rt}${rt?`a${rt} ${rt} 0 0 1 ${rt} ${rt}`:''}V${y+h-rb}${rb?`a${rb} ${rb} 0 0 1 ${-rb} ${rb}`:''}H${x+rb}${rb?`a${rb} ${rb} 0 0 1 ${-rb} ${-rb}`:''}Z"/>`}
+function bar(x,w,r,rad){
+  if(r.off)return R(x,Y(540),w,Y(1020)-Y(540),rad,OFF);
+  let h=R(x-1,Y(r.i),w+2,Y(r.o)-Y(r.i),0,'#fff'),p=r.i,seg=[];
+  for(const[a,b,k]of r.g){seg.push([p,a,1]);if(!k)seg.push([a,b,YEL]);else if(k==='화장실'||k==='기타')seg.push([a,b,OFF]);p=b}
+  seg.push([p,r.o,1]);
+  let g=r.o,acc=0;for(const[a,b]of r.g.filter(g=>g[2]==='점심'||g[2]==='외출').concat([[r.o,r.o]]).reduce((o,[a,b])=>{o.push([o.p,a]);o.p=b;return o},Object.assign([],{p:r.i}))){if(acc+b-a>=goal){g=a+goal-acc;break}acc+=b-a}
+  for(const[a,b,c]of seg){const rt=a===r.i?rad:0,rb=b===r.o&&(g>=b||Y(b)-Y(Math.max(a,g))>3)?rad:0;if(c!==1){h+=piece(x,w,a,b,c,0,0);continue}
+    if(g>=b)h+=piece(x,w,a,b,BAR,rt,rb);else if(g<=a)h+=piece(x,w,a,b,GRN,rt,rb);else h+=piece(x,w,a,g,BAR,rt,0)+piece(x,w,g,b,GRN,0,rb)}
+  return h;
+}
+const mixc=v=>{const k=Math.min(1,Math.max(0,(v-2)/73)),a=[210,219,219],b=[52,160,101];return`rgb(${a.map((p,i)=>Math.round(p+(b[i]-p)*k))})`};
+const mini=(x,w,v,rad)=>{const h=Math.max(4,Math.min(56,v*.74));return v<=0?'':`<path fill="${mixc(v)}" d="M${x} 1339v${-h+Math.min(rad,h)}q0 ${-Math.min(rad,h)} ${rad} ${-Math.min(rad,h)}h${w-2*rad}q${rad} 0 ${rad} ${Math.min(rad,h)}V1339Z"/>`};
+const hours=(xr,x0,x1)=>{let h='';for(let i=0;i<12;i++){const m=480+i*60,y=Y(m);h+=T((m/60-1)%12+1,xr,y,26,400,GR,'end')+`<path d="M${x0} ${y}H${x1}" stroke="#D3D6D9" stroke-width="2" stroke-dasharray="4 9"/>`}return h};
+const btn=(a,x,y,w,h,r,bg,c,s,z=32,o='')=>`<g data-a="${a}" ${o}>${R(x,y,w,h,r,bg,'class="p"')}${T(s,x+w/2,y+h/2,z,600,c,'middle')}</g>`;
+const arrow=(a,x,y,dir,on)=>`<g ${on?`data-a="${a}"`:''}>${R(x-42,y-42,84,84,0,'#0000')}<path d="M${x+6*dir} ${y-12}l${-12*dir} 12l${12*dir} 12" transform="translate(${-1*dir} 0)" fill="none" stroke="${on?'#4A4F55':'#D3D6D9'}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+function head(title,l,r,tot,ov,ov1,note){
+  const w=view==='week';let h=R(35,88,266,79,20,'#ECEEF0')+R(w?42:163,94,w?122:131,66,15,'#fff')+T('주',103,127,27,600,INK,'middle')+T('월',228,127,27,600,INK,'middle')+`<g data-a="week">${R(35,80,128,96,0,'#0000')}</g><g data-a="month">${R(163,80,138,96,0,'#0000')}</g>`;
+  h+=`<g data-a="set">${R(684,82,90,90,0,'#0000')}<g fill="none" stroke="#4A4F55" stroke-width="3.5" stroke-linecap="round"><path d="M713 117h15M746 117h0M713 137h1M731 137h14"/><path d="M713 117h13M741 117h4M713 137h0M729 137h16" /><circle cx="735" cy="117" r="5.5"/><circle cx="722" cy="137" r="5.5"/></g></g>`;
+  h+=`<g data-a="rec" role="switch" aria-checked="${rec}" aria-label="자동 기록">${R(770,82,110,90,0,'#0000')}${R(784,103,83,48,24,rec?BAR:'#C9CDD2')}<circle cx="${rec?842:809}" cy="127" r="17.5" fill="#fff"/></g>`;
+  h+=T(title,45,230,34,700)+arrow('prev',754,230,1,l)+arrow('next',845,230,-1,r);
+  const pt=tot.split(/(시간|분)/),ox=46+pt.reduce((q,x)=>q+wid(x,/[시분]/.test(x)?50:72,700),0)+20;h+=T(pt.map(x=>/[시분]/.test(x)?`<tspan font-size="50">${x}</tspan>`:x).join(''),46,324,72,700);
+  if(ov!=null){const s=word(ov);h+=T(s,ox,325,35,700,ov<0?GR:G1);if(note){const nx=ox+wid(s,35,700)+16;if(nx+wid(note,26,400)<880)h+=T(note,nx,326,26,400,GR)}
+    if(ov1!=null)h+=T(`${dur(lunchStd)} 점심 <tspan font-weight="700" fill="${ov1<0?GR:G1}">${word(ov1)}</tspan>`,46,390,28,400,GR)}
+  else if(note)h+=T(note,ox,325,30,600,GR);
+  return h;
+}
+const sums=ds=>{const r=ds.map(day).filter(x=>x&&!x.off),f=r.filter(x=>!x.live);return{tot:r.reduce((s,x)=>s+net(x),0),ov:f.length?f.reduce((s,x)=>s+over(x),0):null,ov1:f.length&&lunchStd?f.reduce((s,x)=>s+over1(x),0):null}};
+function week(){
+  const ds=[0,1,2,3,4].map(i=>at+i*DAY),s=sums(ds),e=ds[4],title=`${mo(at)}월 ${da(at)}일~${mo(e)===mo(at)?'':mo(e)+'월 '}${da(e)}일`;
+  let h=head(title,at>monday(FIRST),at<monday(TODAY),dur(s.tot),s.ov,s.ov1),x=92;
+  h+=hours(74,88,865)+`<path d="M92 1339.5H877" stroke="#C7CCCD" stroke-width="2.5"/>`;
+  let info='',cols='',nx={},ti='';
+  for(const d of ds){
+    const r=day(d),on=d===sel,wide=on&&r&&!r.off;nx[d]=x;let c='',b='';
+    ti+=`<g class="col" data-x="${d}">`+T(DW[wd(d)],0,444,26,on?500:400,on?INK:GR)+T(da(d),0,479,30,700,on?INK:'#6C7176')+`</g>`;
+    if(r){b+=bar(0,61,r,14);if(!r.off){const v=over(r);if(!r.live)b+=mini(0,61,v,12);
+      if(!wide)c+=T(r.live?'지금':sg(v),0,1367,24,r.live||v<10?400:700,r.live||v<10?GR:G2)}else c+=T(r.off,0,1367,24,400,GR)}
+    cols+=`<g class="col" data-x="${d}"><g ${mv?`class="in" style="--dx:${mv}px"`:''}>${b}</g>${c}<g data-a="day" data-d="${d}">${R(-22,410,105,1010,0,'#0000')}</g>`;
+    if(r&&!r.off)r.g.forEach((g,i)=>{if(g[2]==='점심')return;const y0=Y(g[0]),y1=Y(g[1]),p=Math.max(0,(44-(y1-y0))/2);cols+=`<g data-a="gap" data-d="${d}" data-i="${i}">${R(-10,y0-p,81,y1-y0+2*p,0,'#0000')}</g>`});
+    cols+='</g>';
+    if(wide){const X=x+79,L=(b,s,y,c=INK)=>{const w=wid(b,26,700)+wid(' '+s,26,400);return R(X-8,y-16,w+16,32,0,'#fff')+T(b?`<tspan font-weight="700">${b}</tspan> ${s}`:s,X,y,26,400,c)};
+      let y=Y(r.i);info+=L('출근',ck(r.i),y);const l=r.g.find(g=>g[2]==='점심');
+      if(l){y=Math.max(y+38,Y(l[0])+9);info+=L('점심',dur(l[1]-l[0]),y)+(r.lunching?'':L('',ck(l[0])+'~'+ck(l[1]),y+=38,GR))}
+      if(!r.lunching)info+=L(r.live?'지금':'퇴근',ck(r.o),Math.max(Y(r.o),y+38));
+      const v=over(r),v1=over1(r);info+=T(dur(net(r)),X,1372,32,700)+(r.live?T(dur(goal-net(r))+' 남음',X,1410,27,400,GR):T(word(v),X,1410,27,500,v<=0?GR:G2)+(lunchStd?T(`${dur(lunchStd)} 점심 <tspan font-weight="600" fill="${v1<=0?GR:G2}">${sg(v1)}</tspan>`,X,1448,25,400,GR):''));
+      x+=257}
+    x+=105;
+  }
+  h+=ti+cols+`<g style="pointer-events:none">${info}</g>`;
+  if(sel===TODAY&&at===monday(TODAY)&&!day(TODAY))h+=T('아직 출근 전',nx[TODAY],1372,28,600,GR);
+  const n=open().length;
+  if(pop){const r=DB[pop.d],g=r.g[pop.i],cy=(Y(g[0])+Y(g[1]))/2,L=nx[pop.d]+88+388>880,X=L?nx[pop.d]-27-388:nx[pop.d]+88,by=Math.min(1180,cy-148);
+    h+=`<g class="pop"><g data-a="none">${R(X,by,388,297,30,'#fff')}<path d="M${L?X+386:X+2} ${cy-17}l${L?16:-16} 17l${L?-16:16} 17Z" fill="#fff"/></g>${T(`<tspan font-weight="700">${ck(g[0])}~${ck(g[1])}</tspan> <tspan fill="${GR}">${dur(g[1]-g[0])}</tspan>`,X+27,by+44,29)}`+
+    ['화장실','휴식','외출','기타'].map((k,i)=>btn('cls',X+17+(i%2)*184,by+83+(i>>1)*105,170,91,20,g[2]===k?BAR:PLATE,g[2]===k?'#fff':INK,k,31,`data-k="${k}"`)).join('')+'</g>'}
+  if(n){const w=Math.max(200,wid('분류 '+n,34,600)+96);h+=btn('review',865-w,1645,w,100,28,pop?'#ECEEF0':BAR,pop?'#8E9297':'#fff','분류 '+n,33)}
+  else if(at===monday(TODAY)&&t>=1080&&!done&&!pop)h+=btn('done',865-241,1645,241,100,28,BAR,'#fff','오늘 확정',33);
+  draw2(h,nx);
+}
+const mdays=()=>{const a=[];for(let d=D(ym[0],ym[1],1);mo(d)===ym[1];d+=DAY)if(wd(d)%6)a.push(d);return a};
+function month(){
+  const ds=mdays(),s=sums(ds),cur=ym[1]===12,last=ds.filter(d=>d<=TODAY).pop();
+  let h=head(`${ym[0]}년 ${ym[1]}월`,cur,!cur,dur(s.tot),s.ov,s.ov1,cur?`${ym[1]}월 ${da(day(TODAY)&&!day(TODAY).off&&!day(TODAY).live?TODAY:TODAY-DAY)}일까지`:'');
+  h+=hours(50,66,873)+`<path d="M83 1339.5H873" stroke="#C7CCCD" stroke-width="2.5"/>`;
+  let x=87.5,b='',lab='',pw=null,wk=[],sx=null;
+  for(const d of ds){const w=monday(d);if(pw!=null&&w!==pw)x+=15.7;if(w!==pw){wk.push({x,l:[]});pw=w}wk[wk.length-1].l.push(d);if(d===sel)sx=x+12;const r=day(d);
+    if(r){b+=bar(x,24,r,6);if(r.off)b+=T([...r.off].join(' '),0,0,24,500,'#5E646A','middle',`transform="translate(${x+12} ${Y(780)}) rotate(90)"`);else if(!r.live)b+=mini(x,24,over(r),5)}
+    lab+=`<g data-a="mday" data-d="${d}">${R(x-4,480,32,940,0,'#0000')}</g>`;x+=31.4}
+  if(sx!=null)h+=R(sx-1.5,490,3,935,0,'#8B8F90');
+  h+=`<g ${mv?`class="in" style="--dx:${mv}px"`:''}>${b}</g>`+lab;
+  if(sx!=null){const X=Math.min(835,Math.max(93,sx));h+=R(X-58,451,116,39,12,BAR)+T(`${da(sel)}일 ${DW[wd(sel)]}`,X,470.5,25,600,'#fff','middle')}
+  for(const w of wk){const q=sums(w.l),a=da(w.l[0]),z=da(w.l[w.l.length-1]);h+=T(a===z?a:a+'~'+z,w.x+1,1455,25,600,'#4A4F55')+(q.ov!=null?T(sg(q.ov),Math.min(w.x+1,873-wid(sg(q.ov),24,700)),1489,24,700,q.ov<0?GR:G1):'')}
+  const r=day(sel);h+=R(31,1536,838,209,34,PLATE)+T(`${mo(sel)}월 ${da(sel)}일 ${DW[wd(sel)]}요일`,57,1583,32,600);
+  if(r&&!r.off){const v=r.live?dur(goal-net(r))+' 남음':word(over(r)),w=wid(v,31,500);h+=T(v,843,1583,31,500,r.live||over(r)<0?GR:G2,'end')+T(dur(net(r)),843-w-16,1583,32,600,INK,'end')}else h+=T(r?r.off:sel<=TODAY?(sel===TODAY?'아직 출근 전':'기록 없음'):'예정',843,1583,31,500,GR,'end');
+  h+=btn('leave',57,1623,190,96,26,'#fff',INK,'휴가',32)+btn('open',695,1623,148,96,26,BAR,'#fff','열기',32);
+  if(leave){
+    const[y,m]=leave.ym,first=D(y,m,1),n0=monday(first)+(wd(first)===6||wd(first)===0?7*DAY:0),lo=Math.min(...leave.r),hi=Math.max(...leave.r),X=c=>97+c*116,rows=[];
+    for(let d=n0;(mo(d)===m&&dt(d).getUTCFullYear()===y)||d<first;d+=7*DAY)rows.push(d);
+    const top=1518-(642+90*(rows.length-5)+180);
+    h+=`<g class="pop"><g data-a="none">${R(31,top,634,1518-top,30,'#fff')}<path d="M110 1516l17 17l17 -17Z" fill="#fff"/></g>`+T(`${y}년 ${m}월`,65,top+65,32,700)+arrow('lp',506,top+65,1,!(y===2026&&m===11))+arrow('ln',597,top+65,-1,!(y===2027&&m===3));
+    [1,2,3,4,5].forEach((w,i)=>h+=T(DW[w],X(i)+18,top+131,26,400,GR,'middle'));
+    rows.forEach((w,j)=>{for(let i=0;i<5;i++){const d=w+i*DAY,cx=X(i)+18,cy=top+197+j*90,o=mo(d)!==m,on=!o&&d>=lo&&d<=hi,f=!o&&ofs[d];h+=`<g ${o?'':`data-a="ld" data-d="${d}"`}>${R(cx-55,cy-41.5,110,83,24,on?BAR:f?PLATE:'#0000')}${T(da(d),cx,f?cy-9:cy,31,600,o?'#C3C7CB':on?'#fff':INK,'middle')}${f?T(f,cx,cy+19,21,500,on?'#fff':INK,'middle'):''}</g>`}});
+    const cnt=[];for(let d=lo;d<=hi;d+=DAY)if(wd(d)%6)cnt.push(d);const by=1518-122,all=cnt.every(d=>ofs[d]);
+    h+=T(`<tspan font-weight="600">${mo(lo)}월 ${da(lo)}일 ${DW[wd(lo)]}요일${hi>lo?`~${da(hi)}일`:''}</tspan>  <tspan fill="${GR}" dx="8">${cnt.length}일</tspan>`,65,by-49,29)+btn('ls',57,by,281,95,26,PLATE,INK,all?'근무일로':'공휴일',32,`data-k="${all?'':'휴일'}"`)+btn('ls',356,by,283,95,26,BAR,'#fff','연차',32,'data-k="연차"')+'</g>';
+  }
+  draw2(h,{});
+}
+function draw2(h,nx){
+  const s=$('s');if(s._h===h)return;s._h=h;s.innerHTML=h;const g=[...s.querySelectorAll('.col')];
+  for(const e of g){const o=xs[e.dataset.x];e.style.transition='none';e.style.transform=`translateX(${o==null?nx[e.dataset.x]:o}px)`}
+  if(g.length){s.getBoundingClientRect();for(const e of g){e.style.transition='';e.style.transform=`translateX(${nx[e.dataset.x]}px)`}}xs=nx;mv='';
+}
+const draw=()=>view==='week'?week():month();
+/* 설정 */
+function sets(){$('set').innerHTML=`<header><button data-s="x" aria-label="뒤로"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2126" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>설정</header>
+<h3>근무 시간</h3><div class="g"><div class="r"><span>하루 목표</span><div class="st"><button data-s="g-">−</button><b>${dur(goal)}</b><button data-s="g+">+</button></div></div><div class="r"><span>점심 기준</span><div class="sg">${[[0,'안 봄'],[30,'30분'],[60,'1시간']].map(([v,s])=>`<button data-s="l${v}" class="${lunchStd===v?'on':''}">${s}</button>`).join('')}</div></div></div>
+<h3>출퇴근을 아는 방법</h3><div class="g">${[['loc','회사 위치','등록됨, 반경 안에 들면 출근'],['wifi','회사 와이파이','등록됨, 끊기면 자리 비움']].map(([k,a,b])=>`<div class="r"><span>${a}<small>${b}</small></span><button class="sw ${srcs[k]?'on':''}" data-s="${k}" aria-label="${a}"></button></div>`).join('')}</div>
+<h3>알림</h3><div class="g"><div class="r"><span>근무 중 알림<small>출근 시각과 목표까지 남은 시간</small></span><button class="sw ${srcs.noti?'on':''}" data-s="noti" aria-label="근무 중 알림"></button></div></div>`}
+$('set').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s;if(k==='x')return $('set').classList.remove('on');
+  if(k==='g-')goal=Math.max(240,goal-30);else if(k==='g+')goal=Math.min(600,goal+30);else if(k[0]==='l'&&k!=='loc')lunchStd=+k.slice(1);else srcs[k]=!srcs[k];sets();draw()};
+const go=(d,v)=>{sel=d;at=monday(d);ym=[dt(d).getUTCFullYear(),mo(d)];if(v)view=v};
+const okm=d=>d>=D(2026,11,1)&&d<=D(2026,12,31);
+$('s').onclick=e=>{
+  const b=e.target.closest('[data-a]'),a=b&&b.dataset.a,d=b&&+b.dataset.d;
+  if(a==='none')return;
+  if(pop&&a!=='cls'){pop=null;if(a!=='day'&&a!=='gap'&&a!=='set'&&a!=='rec'&&a!=='month'&&a!=='prev'&&a!=='next')return draw()}
+  if(leave&&!['lp','ln','ld','ls','set','rec','mday','week','prev','next'].includes(a)){leave=null;return draw()}
+  if(!a)return;
+  if(a==='set'){sets();$('set').classList.add('on')}
+  if(a==='rec'){rec=!rec;froze=rec?null:t;toast(rec?'자동 기록 켬':'자동 기록 끔')}
+  if(a==='week'){leave=null;if(view!=='week'){view='week';at=monday(sel);from=null}}
+  if(a==='month'&&view!=='month'){view='month';if(!okm(sel))sel=TODAY;ym=[2026,mo(sel)]}
+  if(a==='prev'||a==='next'){const k=a==='next'?1:-1;mv=k*90;leave=null;if(view==='week'){at+=k*7*DAY;const l=[4,3,2,1,0].map(i=>at+i*DAY);sel=at===monday(TODAY)?TODAY:l.find(x=>DB[x]&&!ofs[x])||l[0]}else{ym=[2026,ym[1]+k];sel=ym[1]===12?TODAY:D(2026,11,30)}}
+  if(a==='day'){const same=sel===d;sel=d;if(same&&DB[d]&&!ofs[d]){const i=DB[d].g.findIndex(g=>!g[2]);if(i>=0)pop={d,i}}}
+  if(a==='gap'){sel=d;pop={d,i:+b.dataset.i}}
+  if(a==='cls'){DB[pop.d].g[pop.i][2]=b.dataset.k;pop=null}
+  if(a==='review'){const[q,i]=open()[0];go(q);pop={d:q,i}}
+  if(a==='done'){done=true;toast('오늘 근무 '+dur(net(day(TODAY)))+'으로 확정')}
+  if(a==='mday')sel=d,leave&&(leave.r=[d,d]);
+  if(a==='open'){from='month';go(sel,'week')}
+  if(a==='leave')leave={ym:[...ym],r:[sel,sel],n:0};
+  if(a==='lp'||a==='ln'){let[y,m]=leave.ym;m+=a==='ln'?1:-1;if(m>12){m=1;y++}if(m<1){m=12;y--}leave.ym=[y,m]}
+  if(a==='ld'){if(leave.n===1&&d>leave.r[0]){leave.r=[leave.r[0],d];leave.n=0}else{leave.r=[d,d];leave.n=1}if(okm(d)&&mo(d)===ym[1])sel=leave.r[0]}
+  if(a==='ls'){const k=b.dataset.k;for(let x=leave.r[0];x<=leave.r[1];x+=DAY)if(wd(x)%6){if(k)ofs[x]=k;else delete ofs[x]}leave=null}
+  draw();
+};
+addEventListener('message',e=>{const m=e.data||{};if(m.type==='ctx'){if(m.t<1080)done=false;t=m.t;draw()}
+  if(m.type==='back'){if($('set').classList.contains('on'))$('set').classList.remove('on');else if(pop){pop=null;draw()}else if(leave){leave=null;draw()}else if(from&&view==='week'){from=null;view='month';ym=[2026,mo(sel)===11?11:12];if(!okm(sel))sel=TODAY;draw()}else post({type:'exit'})}});
+draw();Promise.all([document.fonts.load('700 20px Figtree','12'),document.fonts.load('700 20px Pretendard','시간')]).catch(()=>{}).then(()=>{$('s')._h='';draw();post({type:'bar',fg:'#1D2126',nav:'#FFFFFF',navfg:'#1D2126'});post({type:'ready'})});
+</script></body></html>

@@ -9,14 +9,15 @@ interface Props {
   description: string;
   image?: string;
   here: 'tools' | 'notes';
+  wide?: boolean;       // 앱 데모처럼 흰 판 없이 넓게 쓰는 화면
 }
-const { title, description, image, here } = Astro.props;
+const { title, description, image, here, wide } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 
 const pal = [
   ...(await getCollection('tools')).map((x) => [x.data.name, '도구', `/tools/${x.id}/`]),
   ...(await getCollection('notes')).map((x) => [x.data.title, '노트', `/notes/${x.id}/`]),
-  ['이력서', '페이지', '/cv/'], ['소개', '페이지', '/about/'], ['활동', '페이지', '/activity/'],
+  ['이력서', '페이지', '/cv/'], ['소개', '페이지', '/about/'], ['활동', '페이지', '/activity/'], ['앱 데모', '페이지', '/demo/'],
 ];
 ---
 <!doctype html>
@@ -66,9 +67,9 @@ const pal = [
   <slot name="head" />
 </head>
 <body>
-  <div class="sx-w">
+  <div class:list={['sx-w', { wide }]}>
     <Nav here={here} />
-    <div class="sx-p"><slot /></div>
+    {wide ? <slot /> : <div class="sx-p"><slot /></div>}
   </div>
 
   <div class="sx-pal" id="sx-pal"><div><input placeholder="도구, 노트, 페이지 찾기" aria-label="찾기" /><ul></ul></div></div>
