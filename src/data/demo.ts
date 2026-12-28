@@ -18,8 +18,7 @@ export const APPS: Record<string, [string, string, 'p' | 't' | 'w' | 'c']> = {
   'watch-workout': ['워치 운동', '세트와 쉬는 시간', 'w'],
   'watch-face': ['워치 페이스', '해와 비가 도는 하늘', 'w'],
   'witcher3-guide': ['위쳐 3 길잡이', '게임 옆에 켜 두는 판', 't'],
-  'now-web': ['Now', '세션과 할 일을 한 화면에', 'c'],
-  'session-tabs': ['Now 대화창', 'AI 세션을 말풍선으로', 'c'],
+  'now-web': ['Now', 'AI 세션 지도와 대화창', 'c'],
   'claude-code-tracking': ['오늘 뭐 써볼까', 'AI 모델 점수와 비용', 'c'],
   books: ['내 책장', '흩어진 책을 한 장에', 'c'],
   'blog-operation': ['블로그', '책과 생각', 'c'],
@@ -41,7 +40,6 @@ export const APPS: Record<string, [string, string, 'p' | 't' | 'w' | 'c']> = {
 // 주소가 *.sungd.uk 면 공개 사이트를 그대로 띄운다
 export const DESK: Record<string, ['web' | 'ext' | 'app', string]> = {
   'now-web': ['web', 'now'],
-  'session-tabs': ['web', 'now/chat'],
   'claude-code-tracking': ['web', 'ai.sungd.uk'],
   books: ['web', 'books.sungd.uk'],
   'blog-operation': ['web', 'writing.sungd.uk'],
@@ -58,6 +56,9 @@ export const DESK: Record<string, ['web' | 'ext' | 'app', string]> = {
   'claude-watch': ['app', ''],
   'mac-like': ['app', ''],
 };
+
+// 다른 도구의 데모 안에 들어 있는 도구. 대화창은 Now 를 열고 대화를 하나 띄운다
+export const INSIDE: Record<string, string> = { 'session-tabs': 'now-web' };
 
 const keys = Object.keys(APPS);
 export const GROUPS = [

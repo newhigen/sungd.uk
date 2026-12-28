@@ -36,3 +36,4 @@ public/demo/t/           카드 그림 (webp)
 1. `public/demo/apps/<슬러그>.html` 을 만든다. 자료는 지어낸다. 실제 역, 동네, 회사, 사람, 약, 금액, 내부 주소가 없는지 검색한다.
 2. `src/data/demo.ts` 에 한 줄 넣는다. 폰 앱은 `demo.js` 의 `HOME` 이나 `DOCK` 에도 넣어야 폰 홈에 선다.
 3. 카드 그림을 `public/demo/t/<슬러그>.webp` 로 넣는다.
+4. 다른 앱 안에 든 도구는 카드를 따로 두지 않고 `demo.ts` 의 `INSIDE` 에 넣는다. 「Now 대화창」이 그렇다. 「데모 열기」가 그 앱을 연다.
