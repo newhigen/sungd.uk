@@ -174,6 +174,3 @@
   .tl-all i { font-size: 11.5px; }
 }
 
-/* 도구 목록 머리의 앱 데모 링크 */
-.tl-bar a { font: 500 12.5px/28px var(--sans); color: var(--ac); }
-.tl-bar a:hover { text-decoration: underline; }
