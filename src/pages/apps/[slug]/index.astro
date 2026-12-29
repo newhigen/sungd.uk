@@ -40,9 +40,9 @@ const log = await Promise.all(d.log.map(async (x) => {
   return { ...x, shots, cut: half(shots) };
 }));
 ---
-<Shell title={d.name} description={d.line} image={s?.src} here="tools">
+<Shell title={d.name} description={d.line} image={s?.src} here="apps">
   <ToolMotion slot="head" />
-  <p class="sx-crumb"><a href="/tools/">~/tools</a>/{slug}</p>
+  <p class="sx-crumb"><a href="/apps/">~/apps</a>/{slug}</p>
   <header class="tl-hd">
     <ToolIcon icon={d.icon} pad={d.iconPad} />
     <div>
@@ -124,7 +124,7 @@ const log = await Promise.all(d.log.map(async (x) => {
       <ol class="tl-big">{d.lessons.map((l) => <li><b>{l.t}</b>{l.s && <span>{l.s}</span>}</li>)}</ol>
     </>
   )}
-  {d.log.length === 0 && long && <a class="tl-all" href={`/tools/${slug}/log/`}>$ git log --all<i># 개발기 전체 →</i></a>}
+  {d.log.length === 0 && long && <a class="tl-all" href={`/apps/${slug}/log/`}>$ git log --all<i># 개발기 전체 →</i></a>}
 
   {d.log.length > 0 && (
     <>
@@ -156,7 +156,7 @@ const log = await Promise.all(d.log.map(async (x) => {
         </>
       )}
 
-      {long && <a class="tl-all" href={`/tools/${slug}/log/`}>$ git log --all<i># 개발기 전체 →</i></a>}
+      {long && <a class="tl-all" href={`/apps/${slug}/log/`}>$ git log --all<i># 개발기 전체 →</i></a>}
     </>
   )}
   <dialog class="tl-zoom" aria-label="그림 크게 보기"><img alt="" /><p></p></dialog>

@@ -12,11 +12,15 @@ export default defineConfig({
   site: 'https://sungd.uk',
   redirects: {
     '/resume': '/cv',
-    // 옛 프로젝트 쪽. 2026-12 에 /tools 로 합쳤다
-    '/projects': '/tools/',
+    // 2026-12-29 에 /tools 를 /apps 로 옮겼다. 공유된 주소와 검색 결과가 끊기지 않게 넘긴다
+    '/tools': '/apps/',
+    '/tools/[slug]': '/apps/[slug]',
+    '/tools/[slug]/log': '/apps/[slug]/log',
+    // 옛 프로젝트 쪽
+    '/projects': '/apps/',
     ...Object.fromEntries(
       ['blog-operation', 'book-analysis', 'career-radar', 'claude-code-tracking', 'claude-dashboard-patches', 'claude-warmup', 'claude-watch', 'election', 'switch2-buying', 'travel', 'whooing-tools']
-        .map((s) => [`/projects/${s}`, `/tools/${s}/`]),
+        .map((s) => [`/projects/${s}`, `/apps/${s}/`]),
     ),
   },
   vite: {

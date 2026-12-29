@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// 도구 한 편 = 파일 하나(YAML). 화면은 src/pages/tools/[slug]/index.astro 가 그린다. 쓰는 법은 docs/tools.md
+// 도구 한 편 = 파일 하나(YAML). 화면은 src/pages/apps/[slug]/index.astro 가 그린다. 쓰는 법은 docs/tools.md
 // strictObject — 따옴표 없는 쉼표로 글이 잘리면 모르는 키가 생기니 빌드에서 잡는다
 const pair = z.strictObject({ t: z.string(), s: z.string().optional() });
 const tools = defineCollection({
@@ -43,7 +43,7 @@ const tools = defineCollection({
   }),
 });
 
-// 개발기 전체(/tools/<슬러그>/log/). dev.sungd.uk 에서 그대로 옮긴 글이다
+// 개발기 전체(/apps/<슬러그>/log/). dev.sungd.uk 에서 그대로 옮긴 글이다
 const long = (dir: string) => defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: `./src/content/${dir}` }),
   schema: z.object({ tagline: z.string() }),

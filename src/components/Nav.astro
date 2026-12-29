@@ -4,12 +4,12 @@
 // 색은 틀의 토큰(--t1, --t3)을 쓰고, 토큰이 다른 소개 화면은 뒤의 값을 쓴다.
 interface Props {
   lang?: string;
-  here?: 'tools' | 'notes' | 'about' | 'cv' | 'activity';  // 홈은 비운다
+  here?: 'apps' | 'notes' | 'about' | 'cv' | 'activity';  // 홈은 비운다
   alt?: string;   // 다른 언어 주소. 한국어만 있는 화면은 비운다
 }
 const { lang = 'ko', here, alt } = Astro.props;
 const en = lang === 'en';
-const made = [['tools', '/tools/'], ['notes', '/notes/'], ['writing', 'https://writing.sungd.uk']];
+const made = [['apps', '/apps/'], ['notes', '/notes/'], ['writing', 'https://writing.sungd.uk']];
 const me = [['about', en ? '/en/about/' : '/about/'], ['cv', en ? '/cv/en/' : '/cv/']];
 const cur = (n: string) => (n === here ? 'page' : undefined);
 ---

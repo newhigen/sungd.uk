@@ -1,7 +1,8 @@
 ---
-// 도구 목록. 위에는 대표 여섯을 작은 앱 화면과 함께, 아래에는 나머지를 갈래마다 이름만. 안 쓰는 것은 옅게
+// 내가 쓰려고 만든 것. 위에는 대표 여섯을 작은 앱 화면과 함께, 아래에는 나머지를 갈래마다 이름만. 안 쓰는 것은 옅게
 import ToolIcon from './ToolIcon.astro';
 import { GROUPS, TOP } from '../data/toolGroups';
+import { RELEASED } from '../data/released';
 import { APPS } from '../data/demo';
 import '../styles/tool-cards.css';
 
@@ -11,13 +12,13 @@ const { tools } = Astro.props;
 const off = (t: Item) => t.status !== '사용 중';
 const top = TOP.map((id) => tools.find((t) => t.id === id)!);
 const groups = GROUPS.map((g) => {
-  const list = tools.filter((t) => t.group === g.id && !top.includes(t));
+  const list = tools.filter((t) => t.group === g.id && !top.includes(t) && !RELEASED.some((r) => r.slug === t.id));
   return { ...g, list: [...list.filter((t) => !off(t)), ...list.filter(off)] };
 }).filter((g) => g.list.length);
 ---
 <div class="tl-top">
   {top.map((t) => (
-    <a href={`/tools/${t.id}/`} class={APPS[t.id][2] === 'c' ? 'pc' : ''}>
+    <a href={`/apps/${t.id}/`} class={APPS[t.id][2] === 'c' ? 'pc' : ''}>
       <span><b>{t.name}</b><small>{t.short}</small></span>
       <i><img src={`/demo/t/${t.id}.webp`} alt="" /></i>
     </a>
@@ -28,7 +29,7 @@ const groups = GROUPS.map((g) => {
     <div class="tl-gl"><b>{g.name.ko}</b></div>
     <div class="tl-names">
       {g.list.map((t) => (
-        <a href={`/tools/${t.id}/`} title={off(t) ? `${t.short} (${t.status})` : t.short} class:list={[{ off: off(t) }]}>
+        <a href={`/apps/${t.id}/`} title={off(t) ? `${t.short} (${t.status})` : t.short} class:list={[{ off: off(t) }]}>
           <ToolIcon icon={t.icon} pad={t.pad} />
           <b>{t.name}</b>
         </a>

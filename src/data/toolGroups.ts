@@ -13,4 +13,4 @@ export const GROUPS = [
 ] as const;
 
 // 목록 맨 위에 작은 앱 화면과 함께 서는 대표 여섯. 데모가 있는 도구만 된다
-export const TOP = ['pack-up', 'subway-seat', 'galaxy-voice-bridge', 'kagong', 'listen-study', 'attendance'];
+export const TOP = ['pack-up', 'subway-seat', 'galaxy-voice-bridge', 'todo-app', 'listen-study', 'attendance'];

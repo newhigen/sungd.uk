@@ -51,11 +51,11 @@ const years = (x: (typeof EXPERIENCE)[number]) => `${x.from.slice(0, 4)}–${x.t
 
     <section class="pn">
       <p>{en
-        ? <><b>I build the tools I use.</b> These are the ones I still use. The full list is in <a href="/tools/">tools</a> and what I learned building them is in <a href="/notes/">notes</a>, both in Korean.</>
-        : <><b>쓸 도구를 직접 만듭니다.</b> 만들어 보고 지금도 쓰는 것만 골랐습니다. 전체는 <a href="/tools/">tools</a>에, 만들며 배운 것은 <a href="/notes/">notes</a>에 있습니다.</>}</p>
+        ? <><b>I build the tools I use.</b> These are the ones I still use. The full list is in <a href="/apps/">apps</a> and what I learned building them is in <a href="/notes/">notes</a>, both in Korean.</>
+        : <><b>쓸 도구를 직접 만듭니다.</b> 만들어 보고 지금도 쓰는 것만 골랐습니다. 전체는 <a href="/apps/">apps</a>에, 만들며 배운 것은 <a href="/notes/">notes</a>에 있습니다.</>}</p>
       <dl class="ab-dy">
         {DAY.map(([when, text]) => (
-          <div><dt>{when}</dt><dd>{text.split(/\[(.+?)\]/).map((x, i) => (i % 2 ? <a href={`/tools/${x}/`} title={en ? undefined : face[x].line}><ToolIcon icon={face[x].icon} pad={face[x].iconPad} /><b>{en ? face[x].nameEn : face[x].name}</b></a> : x))}</dd></div>
+          <div><dt>{when}</dt><dd>{text.split(/\[(.+?)\]/).map((x, i) => (i % 2 ? <a href={`/apps/${x}/`} title={en ? undefined : face[x].line}><ToolIcon icon={face[x].icon} pad={face[x].iconPad} /><b>{en ? face[x].nameEn : face[x].name}</b></a> : x))}</dd></div>
         ))}
       </dl>
     </section>

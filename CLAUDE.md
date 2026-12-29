@@ -1,6 +1,6 @@
 # sungd.uk
 
-대표 사이트. 홈(경력, 만든 도구, 노트), 도구(/tools), 노트(/notes), 소개(/about), 이력서(/cv), 활동(/activity). Astro.
+대표 사이트. 홈(경력, 만든 도구, 노트), 앱(/apps), 노트(/notes), 소개(/about), 이력서(/cv), 활동(/activity). Astro.
 
 ## 실행
 
@@ -15,9 +15,10 @@ npm run cv-pdf    # 이력서 PDF 다시 굽기 (public/cv/sungduk-cho-cv.pdf)
 ```
 src/components/Home.astro   홈. 내용은 src/data/home.ts (경력, 학력, 고른 도구)
 src/content/tools/          도구 한 편 = YAML 하나. 쓰는 법은 docs/tools.md
-src/components/ToolGroups.astro  도구 목록. 위에 대표 여섯, 아래에 갈래마다 이름. 갈래와 대표는 src/data/toolGroups.ts. 홈의 도구 줄은 src/data/home.ts 의 HOME_ROWS
+src/components/ToolGroups.astro  /apps 의 personal 목록. 위에 대표 여섯, 아래에 갈래마다 이름. 갈래와 대표는 src/data/toolGroups.ts. 홈의 도구 줄은 src/data/home.ts 의 HOME_ROWS
+src/data/released.ts        정식으로 낸 앱(/apps 맨 위 released). 받기 주소와 그림
 src/styles/motion.css     도구 목록과 한 편의 움직임. 동작은 src/scripts/motion.ts
-src/content/{why,making}/   개발기 전체(/tools/<슬러그>/log). 옛 부품은 src/legacy/
+src/content/{why,making}/   개발기 전체(/apps/<슬러그>/log). 옛 부품은 src/legacy/
 src/content/notes/          노트 (/notes)
 src/pages/demo.astro        앱 데모 (/demo). 목록은 src/data/demo.ts, 앱 화면은 public/demo/apps/. 쓰는 법은 docs/demo.md
 public/p/<슬러그>/          도구의 그림. tools/pull-<슬러그>.py 가 앱 저장소에서 가져온다
@@ -38,6 +39,7 @@ main 에 머지하면 `.github/workflows/deploy.yml` 이 빌드해 GitHub Pages 
 
 ## ⚠ 경고
 
+- 옛 주소 `/tools/…` 는 `astro.config.mjs` 가 `/apps/…` 로 넘긴다. 공유된 링크가 있으니 지우지 않는다.
 - `feat` 커밋은 본문에 `EN: <영어 제목>` 한 줄을 적는다(32자 안쪽). 영문 홈의 로그가 읽고, 없으면 그 커밋은 영문에 안 나온다.
 - 노트를 쓰면 머리에 `titleEn` 도 적는다. 없으면 빌드가 멈춘다.
 - 도구 글에는 소스 저장소 링크를 달지 않는다. 집과 회사 동네, 사람 이름, 금액이 그림에 드러나지 않게 가린다.

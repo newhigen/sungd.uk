@@ -1,0 +1,23 @@
+---
+// 정식으로 낸 앱. 하나가 한 판이고 받기 단추가 있다. 내용은 src/data/released.ts
+import ToolIcon from './ToolIcon.astro';
+import { RELEASED } from '../data/released';
+import '../styles/tool-cards.css';
+
+interface Props { tools: { id: string; icon: string; pad?: boolean; name: string }[] }
+const list = RELEASED.map((r) => ({ ...r, t: Astro.props.tools.find((t) => t.id === r.slug)! }));
+---
+{list.map(({ t, line, tag, image, get, page }) => (
+  <article class="tl-rel">
+    <div>
+      <a class="nm" href={`/apps/${t.id}/`}><ToolIcon icon={t.icon} pad={t.pad} /><h3>{t.name}</h3></a>
+      <p>{line}</p>
+      <small>{tag}</small>
+      <div class="go">
+        <a class="p" href={get.href} target="_blank" rel="noopener noreferrer">{get.label}</a>
+        <a href={page}>소개 보기</a>
+      </div>
+    </div>
+    <a class="im" href={page} tabindex="-1" aria-hidden="true"><img src={image} alt="" width="1200" height="630" /></a>
+  </article>
+))}
