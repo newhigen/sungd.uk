@@ -14,7 +14,7 @@ const en = lang === 'en';
 const LOG = await recent(en);
 const L = (v: { ko: string; en: string }) => (en ? v.en : v.ko);
 const nd = (d: Date) => d.toISOString().slice(2, 10).replaceAll('-', '.');
-// 아이콘과 전체 개수는 /tools, /notes 와 같은 자료에서 읽는다
+// 아이콘과 전체 개수는 /apps, /notes 와 같은 자료에서 읽는다
 const tools = await getCollection('tools');
 const face = Object.fromEntries(tools.map((x) => [x.id, x.data]));
 const short = Object.fromEntries(HOME_TOOLS.map((x) => [x.slug, x.short]));
@@ -71,16 +71,16 @@ const t = {
     </div>
 
     <div class="pn">
-      <div class="sec"><h2><i>$</i> ls <b>tools/</b></h2><a href="/tools/">all {tools.length} →</a></div>
+      <div class="sec"><h2><i>$</i> ls <b>apps/</b></h2><a href="/apps/">all {tools.length} →</a></div>
       {HOME_ROWS.map((r) => (
         <section class="tl-gr">
           <div class="tl-gl"><b>{L(r.name)}</b></div>
-          <div class="tl-tg">{pick(r.tools).map((x) => <a href={`/tools/${x.id}/`} title={x.short}><ToolIcon icon={x.icon} pad={x.pad} /><b>{x.name}</b></a>)}</div>
+          <div class="tl-tg">{pick(r.tools).map((x) => <a href={`/apps/${x.id}/`} title={x.short}><ToolIcon icon={x.icon} pad={x.pad} /><b>{x.name}</b></a>)}</div>
         </section>
       ))}
       <section class="tl-gr">
         <div class="tl-gl"><b>{en ? 'More' : '그 밖에'}</b></div>
-        <div class="tl-tg mo">{pick(HOME_MORE).map((x) => <a href={`/tools/${x.id}/`} title={x.name} aria-label={x.name}><ToolIcon icon={x.icon} pad={x.pad} /></a>)}</div>
+        <div class="tl-tg mo">{pick(HOME_MORE).map((x) => <a href={`/apps/${x.id}/`} title={x.name} aria-label={x.name}><ToolIcon icon={x.icon} pad={x.pad} /></a>)}</div>
       </section>
     </div>
 

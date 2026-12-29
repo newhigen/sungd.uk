@@ -8,7 +8,20 @@
 .tl-tg .sx-ic { width: 36px; height: 36px; font-size: 18px; }
 .tl-tg > a > span:last-child { min-width: 0; flex: 1; }
 .tl-tg b { display: block; font-size: 13.5px; line-height: 1.4; font-weight: 600; }
-/* 도구 목록: 대표 여섯 */
+/* 정식으로 낸 앱: 하나가 한 판 */
+.tl-rel { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: center; margin: 14px 0 28px; padding: 20px; border-radius: 16px; background: var(--bg2); }
+.tl-rel + .tl-rel { margin-top: -18px; }
+.tl-rel .nm { display: block; width: fit-content; }
+.tl-rel .sx-ic { width: 48px; height: 48px; font-size: 24px; }
+.tl-rel h3 { margin-top: 12px; font-size: 22px; line-height: 30px; font-weight: 700; }
+.tl-rel p { font-size: 14px; line-height: 21px; color: var(--t2); }
+.tl-rel small { display: block; margin-top: 4px; font-size: 12.5px; line-height: 18px; color: var(--t3); }
+.tl-rel .go { display: flex; gap: 6px; margin-top: 14px; }
+.tl-rel .go a { display: inline-flex; align-items: center; height: 34px; padding: 0 13px; border-radius: 10px; background: var(--bg3); font-size: 13px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+.tl-rel .go .p { background: var(--ac); color: #fff; }
+.tl-rel .go a:hover { filter: brightness(.95); }
+.tl-rel .im img { display: block; width: 100%; height: auto; border-radius: 12px; }
+/* 대표 여섯 */
 .tl-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 12px; }
 .tl-top a { display: flex; align-items: center; gap: 10px; height: 96px; padding-left: 14px; border-radius: 16px; background: var(--bg2); overflow: hidden; }
 .tl-top a:hover { background: var(--bg3); }
@@ -38,7 +51,10 @@
   .tl-tg .sx-ic { width: 28px; height: 28px; font-size: 14px; }
   .tl-tg b { font-size: 12.5px; }
   .tl-tg b:lang(en) { letter-spacing: -.02em; }
-    .tl-top { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tl-rel { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
+  .tl-rel .im { order: -1; }
+  .tl-rel h3 { margin-top: 10px; }
+  .tl-top { grid-template-columns: 1fr 1fr; gap: 6px; }
   .tl-top a { height: 78px; padding-left: 10px; gap: 6px; border-radius: 14px; }
   .tl-top b { font-size: 13px; line-height: 18px; }
   .tl-top small { font-size: 11.5px; line-height: 15px; }

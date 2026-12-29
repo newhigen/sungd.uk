@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Shell from '../../layouts/Shell.astro';
+import Released from '../../components/Released.astro';
 import ToolGroups from '../../components/ToolGroups.astro';
 import ToolMotion from '../../components/ToolMotion.astro';
 import '../../styles/tool.css';
@@ -8,13 +9,14 @@ import '../../styles/tool.css';
 const all = (await getCollection('tools')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'ko'));
 const active = (t: (typeof all)[number]) => t.data.status === '사용 중';
 const nOn = all.filter(active).length;
+const tools = all.map((t) => ({ ...t.data, id: t.id, pad: t.data.iconPad }));
 ---
-<Shell title="tools" description={`직접 만든 도구 ${all.length}개. 지금 쓰는 것은 ${nOn}개.`} here="tools">
+<Shell title="apps" description={`직접 만든 앱과 도구 ${all.length}개. 지금 쓰는 것은 ${nOn}개.`} here="apps">
   <ToolMotion slot="head" />
   <div id="tl-list">
-    <div class="tl-bar">
-      <h1 class="sx-sh"><span>$</span> ls <b>tools/</b></h1>
-    </div>
-    <ToolGroups tools={all.map((t) => ({ ...t.data, id: t.id, pad: t.data.iconPad }))} />
+    <div class="tl-bar"><h1 class="sx-sh"><span>$</span> ls <b>apps/released/</b></h1></div>
+    <Released tools={tools} />
+    <div class="tl-bar"><h2 class="sx-sh"><span>$</span> ls <b>apps/personal/</b></h2></div>
+    <ToolGroups tools={tools} />
   </div>
 </Shell>

@@ -28,7 +28,7 @@ const activity = en ? ['Activity', '/activity/en/'] : ['활동', '/activity/'];
 const names = Object.fromEntries((await getCollection('tools')).map((x) => [x.id, en ? x.data.nameEn : x.data.name]));
 const notes = (await getCollection('notes')).sort((a, b) => +b.data.pubDate - +a.data.pubDate);
 const pal = {
-  tools: HOME_TOOLS.map((x) => ({ n: names[x.slug], u: `/tools/${x.slug}/` })),
+  tools: HOME_TOOLS.map((x) => ({ n: names[x.slug], u: `/apps/${x.slug}/` })),
   notes: notes.map((n) => ({ n: en ? n.data.titleEn : n.data.title, u: `/notes/${n.id}/` })),
   pages: [en ? ['CV', '/cv/en/'] : ['이력서', '/cv/'], en ? ['About', '/en/about/'] : ['소개', '/about/'], activity],
   en,
@@ -92,7 +92,7 @@ const pal = {
       try { again = home && sessionStorage.hm; if (home) sessionStorage.hm = 1; } catch (e) {}
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || how === 'back_forward') return;
       if (navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2 || navigator.connection?.saveData) return;
-      if (home && ((again && how !== 'reload') || document.referrer.startsWith(location.origin + '/tools/'))) return;
+      if (home && ((again && how !== 'reload') || document.referrer.startsWith(location.origin + '/apps/'))) return;
       document.documentElement.classList.add('hm-hold');
     })();
   </script>
@@ -105,13 +105,13 @@ const pal = {
     <slot />
   </div>
 
-  <div class="pal" id="pal"><div><input placeholder={en ? 'Find tools, notes, pages' : '도구, 노트, 페이지 찾기'} aria-label={en ? 'Search' : '찾기'} /><ul></ul></div></div>
+  <div class="pal" id="pal"><div><input placeholder={en ? 'Find apps, notes, pages' : '앱, 노트, 페이지 찾기'} aria-label={en ? 'Search' : '찾기'} /><ul></ul></div></div>
 
   <script is:inline define:vars={{ T: pal }}>
     const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     // ⌘K 찾기
     const P = document.getElementById('pal'), pin = P.querySelector('input'), ul = P.querySelector('ul');
-    const items = T.tools.map((x) => [x.n, T.en ? 'Tool' : '도구', x.u]).concat(T.notes.map((x) => [x.n, T.en ? 'Note' : '노트', x.u]), T.pages.map((x) => [x[0], T.en ? 'Page' : '페이지', x[1]]));
+    const items = T.tools.map((x) => [x.n, T.en ? 'App' : '앱', x.u]).concat(T.notes.map((x) => [x.n, T.en ? 'Note' : '노트', x.u]), T.pages.map((x) => [x[0], T.en ? 'Page' : '페이지', x[1]]));
     let found = [];
     const draw = () => {
       const q = pin.value.trim().toLowerCase();

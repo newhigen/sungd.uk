@@ -1,11 +1,12 @@
 # 도구 한 편 쓰는 법
 
-`src/content/tools/<슬러그>.yaml` 파일 하나가 `/tools/<슬러그>/` 한 장이다. 본보기는 `pack-up.yaml`(폰 앱).
-자료 형식은 `src/content.config.ts` 의 `tools`, 그리는 쪽은 `src/pages/tools/[slug]/index.astro`.
+`src/content/tools/<슬러그>.yaml` 파일 하나가 `/apps/<슬러그>/` 한 장이다. 본보기는 `pack-up.yaml`(폰 앱).
+자료 형식은 `src/content.config.ts` 의 `tools`, 그리는 쪽은 `src/pages/apps/[slug]/index.astro`.
 그림은 `public/p/<슬러그>/` 에 둔다.
 `nameEn` 은 영문 홈에 뜨는 이름이다.
 목록에는 갈래마다 `name` 만 뜨고 `short`(열여섯 자까지 한 줄)는 마우스를 올리면 보인다. `status` 가 「사용 중」이 아니면 갈래의 뒤쪽에 옅게 선다.
-맨 위 대표 여섯은 `src/data/toolGroups.ts` 의 `TOP` 이고, 여기에는 `short` 와 데모 그림(`public/demo/t/`)이 같이 뜬다.
+남이 받아 쓸 수 있게 정식으로 낸 것은 `src/data/released.ts` 에 적으면 목록 맨 위 `apps/released/` 에 받기 단추와 함께 크게 선다. 나머지는 `apps/personal/` 이다.
+`apps/personal/` 의 대표 여섯은 `src/data/toolGroups.ts` 의 `TOP` 이고, 여기에는 `short` 와 데모 그림(`public/demo/t/`)이 같이 뜬다.
 
 ## 절마다 답하는 질문
 
@@ -33,7 +34,7 @@
 
 `pins` 의 `y` 와 `x` 는 그림 높이와 폭에 대한 %. `phone` 은 `y` 만 쓰고 순서는 위에서 아래로,
 이웃한 `y` 는 8 이상 벌린다. `wide` 는 둘 다 쓰고 가리키는 것 바로 옆 빈 자리에 놓는다(글자를 덮지 않게).
-개발기 원문은 `src/content/{why,making}/<슬러그>.mdx` 에 있고 `/tools/<슬러그>/log/` 로 따로 열린다.
+개발기 원문은 `src/content/{why,making}/<슬러그>.mdx` 에 있고 `/apps/<슬러그>/log/` 로 따로 열린다.
 
 ## 개발 과정의 그림
 

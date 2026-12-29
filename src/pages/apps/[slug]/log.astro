@@ -21,11 +21,11 @@ const parts = [];
 if (why) parts.push({ id: 'why', cmd: ['cat', 'why.md'], name: '왜 만들었나', tag: why.data.tagline, ...(await render(why)) });
 if (making) parts.push({ id: 'making', cmd: ['git log', '--all'], name: '개발기', tag: making.data.tagline, ...(await render(making)) });
 ---
-<Shell title={`${entry.data.name} 개발기`} description={making?.data.tagline ?? why?.data.tagline ?? entry.data.line} here="tools">
-  <p class="sx-crumb"><a href="/tools/">~/tools</a>/<a href={`/tools/${slug}/`}>{slug}</a>/log</p>
+<Shell title={`${entry.data.name} 개발기`} description={making?.data.tagline ?? why?.data.tagline ?? entry.data.line} here="apps">
+  <p class="sx-crumb"><a href="/apps/">~/apps</a>/<a href={`/apps/${slug}/`}>{slug}</a>/log</p>
   <header class="tl-hd">
     <ToolIcon icon={entry.data.icon} pad={entry.data.iconPad} />
-    <div><h1 class="sx-h1">{entry.data.name} 개발기</h1><div class="tl-meta"><span>만들 때 적은 기록이다</span><a href={`/tools/${slug}/`}>요약 보기</a></div></div>
+    <div><h1 class="sx-h1">{entry.data.name} 개발기</h1><div class="tl-meta"><span>만들 때 적은 기록이다</span><a href={`/apps/${slug}/`}>요약 보기</a></div></div>
   </header>
   <div class="lg-body">
     {parts.map((p) => (

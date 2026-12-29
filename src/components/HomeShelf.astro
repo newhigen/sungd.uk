@@ -38,7 +38,7 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
         <div class="hs-nm" aria-hidden="true">
           <span class="hs-nb"><svg viewBox="0 0 16 16"><path d={BK} /></svg>books</span>
           <span class="hs-ng"><svg viewBox="0 0 16 16"><path d={GH} /></svg>code</span>
-          <span class="hs-nt" style={`--r3:${Math.ceil(most / 3)};--r2:${Math.ceil(most / 2)}`}><svg viewBox="0 0 16 16"><path d={TL} /></svg>tools</span>
+          <span class="hs-nt" style={`--r3:${Math.ceil(most / 3)};--r2:${Math.ceil(most / 2)}`}><svg viewBox="0 0 16 16"><path d={TL} /></svg>apps</span>
         </div>
         <div class="hs-pc" style={`--tc:${cols}`} role="group" aria-label={en ? 'Commits, books read and tools started over the last twelve months' : '최근 열두 달의 커밋과 읽은 책, 만든 도구'}>
           {months.map((m) => (
@@ -46,7 +46,7 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
               <span class="hs-c">{m.b.map((b) => <i style={`background:${b.c};height:${(17 + Math.min(b.p, 520) / 520 * 17).toFixed(1)}px`} data-t={b.t} />)}</span>
               <span class="hs-g">{m.l.map(([, k], i) => <i class={`k${k}`} style={i ? undefined : `grid-row:${m.off + 1}`} />)}</span>
               <span class="hs-m">{m.m}</span>
-              {m.t.length > 0 && <span class="hs-a">{m.t.map((x) => <a href={`/tools/${x.id}/`} aria-label={x.n} data-t={x.n}><ToolIcon icon={x.icon} pad={x.pad} /></a>)}</span>}
+              {m.t.length > 0 && <span class="hs-a">{m.t.map((x) => <a href={`/apps/${x.id}/`} aria-label={x.n} data-t={x.n}><ToolIcon icon={x.icon} pad={x.pad} /></a>)}</span>}
             </div>
           ))}
         </div>
@@ -108,7 +108,7 @@ const TL = 'M5.433 2.304A4.49 4.49 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.
         const row = add(read, 'p', 'hs-pb', x.dataset.t);
         add(row, 'i', '').style.background = x.style.background;
       });
-      group(make, 'tools', made?.childElementCount ?? 0);
+      group(make, 'apps', made?.childElementCount ?? 0);
       made?.querySelectorAll('a').forEach((x) => x.append(x.dataset.t!));
       if (made) make.append(made);
       const w = pc.parentElement!.getBoundingClientRect(), m = on.getBoundingClientRect();
