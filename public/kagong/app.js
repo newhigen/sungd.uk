@@ -1,5 +1,6 @@
 // 같은 곡을 원래 소리와 카페 소리로 견준다. 카페 소리는 확장(offscreen.js)의 「카페」 스피커와 「오후」 분위기를 옮긴 것
 const $=q=>document.querySelector(q),halves=[...document.querySelectorAll('.half')];
+const EN=document.documentElement.lang==='en',W=EN?['Listen','Stop','Copied']:['들어 보기','멈추기','복사했어요'],HERE=document.querySelector('link[rel=canonical]').href;
 let ctx,raw,wet,bed,ready,on='',sleep;
 const SRC={song:'snd/song.mp3?v=2',cafe:'snd/cafe.mp3'},load=n=>fetch(SRC[n]).then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b));
 // 방 울림(좌우 따로, 에너지 1)
@@ -35,6 +36,6 @@ async function go(k){
   for(const [g,v] of [[raw,on==='raw'&&1.3],[wet,on==='cafe'&&.68],[bed,on==='cafe'&&.85]])g.gain.setTargetAtTime(v||0,ctx.currentTime,.12);
   if(!on)sleep=setTimeout(()=>ctx.suspend(),900);
 }
-function draw(){halves.forEach(h=>{const o=h.dataset.go===on,b=h.querySelector('.play');h.classList.toggle('on',o);b.setAttribute('aria-pressed',o);b.querySelector('path').setAttribute('d',o?'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z':'M8 5v14l11-7z');b.lastElementChild.textContent=o?'멈추기':'들어 보기'})}
+function draw(){halves.forEach(h=>{const o=h.dataset.go===on,b=h.querySelector('.play');h.classList.toggle('on',o);b.setAttribute('aria-pressed',o);b.querySelector('path').setAttribute('d',o?'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z':'M8 5v14l11-7z');b.lastElementChild.textContent=W[+o]})}
 halves.forEach(h=>h.querySelector('.play').onclick=()=>go(h.dataset.go));
-$('#copy').onclick=async e=>{const b=e.currentTarget.lastElementChild;try{await navigator.clipboard.writeText('https://sungd.uk/kagong/');b.textContent='복사했어요'}catch{b.textContent='sungd.uk/kagong'}};
+$('#copy').onclick=async e=>{const b=e.currentTarget.lastElementChild;try{await navigator.clipboard.writeText(HERE);b.textContent=W[2]}catch{b.textContent=HERE.slice(8,-1)}};
