@@ -42,6 +42,7 @@ export const HOME_TOOLS = [
   { slug: 'watch-face', line: 'One face with hands over large digits, one where the sun crosses the sky', short: 'Two faces I drew' },
   { slug: 'mac-like', line: 'One Mac shortcut table that Windows, Ubuntu and a tablet all follow', short: 'Mac keys everywhere' },
   { slug: 'listen-study', line: 'Pictures and captions follow the audio, then it returns as a quiz', short: 'Pictures follow along' },
+  { slug: 'library-loan', line: 'Pick a book, find it in shelf order, and let the phone track the due date', short: 'Borrow and return' },
   { slug: 'books', line: 'Paper books and four e-book stores, searched on one page', short: 'Every book, one page' },
   { slug: 'japanese-kana', line: 'A phone app for hiragana and katakana with pictures, sound and writing', short: 'One kana set a day' },
   { slug: 'claude-watch', line: 'Tells which open AI session is waiting on me', short: 'Which AI waits on me' },
