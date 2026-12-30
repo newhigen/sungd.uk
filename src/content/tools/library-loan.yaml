@@ -1,0 +1,151 @@
+name: 내 책방
+nameEn: My Bookshop
+line: 추천 책을 고르고, 서가 순서로 찾아 빌리고, 반납일은 폰이 챙긴다
+short: 고르고 빌리고 반납까지
+kind: 안드로이드 앱
+since: '2026. 12'
+status: 사용 중
+group: reading
+icon: /p/library-loan/icon.png
+problem:
+  t: 책 한 권 빌리는 데 세 군데를 봤다
+  s: 고른 책은 PC 페이지에, 청구기호는 대화에, 반납일은 할 일 앱에 있었다.
+did:
+  t: 고르기, 찾기, 반납을 앱 하나에 모았다
+  s: 도서관에 로그인하지 않는다. 대출은 14일, 연기는 7일로 정해져 있어 빌린 날만 알면 반납일이 나온다.
+result:
+  t: 폰만 들고 서가로 간다
+  s: 책방에서 담은 책이 서가 번호 순서로 서고, 회원증 바코드도 같은 화면에 있다.
+screen:
+  src: /p/library-loan/now.png
+  alt: 내 책방 첫 화면. 지갑처럼 겹친 회원증, 빌릴 책, 빌린 책 카드
+  shape: phone
+  pins:
+    - { y: 6.5, t: 대출기 앞에서는 회원증, s: 누르면 바코드가 크게 뜬다 }
+    - { y: 14.5, t: 더 빌릴 수 있는 권수, s: 빌린 책을 빼고 센다 }
+    - { y: 24, t: 가장 큰 글자는 반납일, s: 남은 날은 옆에 작게 }
+    - { y: 39, t: 번호대끼리 묶은 책, s: '000, 100, 300, 800. 도서관 서가와 같은 순서' }
+    - { y: 86.5, t: 연기는 한 번, s: 이미 썼으면 단추가 흐려진다 }
+    - { y: 95, t: '지갑, 책방, 기록', s: 떠 있는 탭으로 오간다 }
+day:
+  - when: 읽을 책을 고를 때
+    t: 책방에서 바로 담는다
+    s: 어느 도서관에 있는지, 중고는 얼마인지 한 장에 나온다
+    img: /p/library-loan/pick.png
+    fit: true
+  - when: 서가 앞에서
+    t: 위에서부터 찾아 체크한다
+    s: 대출 중인 책은 아래로 내려가 있다
+    img: /p/library-loan/shelf.png
+    fit: true
+  - when: 반납 이틀 전
+    time: 19:00
+    t: 알림이 온다
+    s: 반납하는 날에는 오전 7시에 한 번 더
+    notice: { app: 내 책방, time: '19:00', title: '모레 12/28 (월)까지 반납, 2권', line: '못 가면 한 번, 7일 연기할 수 있어' }
+dayNote: 화면의 도서관 이름과 회원 번호는 예시다.
+span: 12월 25일부터 엿새, 방 한 칸에서 폰 앱으로
+log:
+  - d: 12/25
+    t: 방처럼 둘러보는 책방
+    minus: 추천 책 표지를 격자로 늘어놓으니 그냥 목록이었다
+    plus: PC 화면에 방을 만들고 책장과 추천 벽을 세웠다
+    shots:
+      - { src: /p/library-loan/log/pc-first.webp, label: 목록 시안 }
+      - { src: /p/library-loan/log/pc-space.webp, label: 공간 시안 }
+      - { src: /p/library-loan/log/pc-room.webp, label: 고른 방 }
+  - d: 12/26
+    t: 빌리는 일은 폰으로
+    minus: 고른 책, 청구기호, 반납일이 세 군데에 흩어져 있었다
+    plus: 빌릴 책, 회원증, 빌린 책을 앱 하나에 담았다
+    lesson: 규칙이 정해진 일은 로그인 없이도 셈으로 풀린다
+    shots:
+      - { src: /p/library-loan/log/plan.webp, label: 만들기 전 그림 }
+      - { src: /p/library-loan/log/first-wants.webp, label: 빌릴 책 }
+      - { src: /p/library-loan/log/first-card.webp, label: 회원증 }
+      - { src: /p/library-loan/log/first-loans.webp, label: 빌린 책 }
+      - { src: /p/library-loan/log/notice.webp, label: 반납 알림, size: small }
+  - d: 12/26
+    t: 없는 책을 찾으면 나오는 책
+    minus: 도서관 검색은 없는 책을 물으면 아무 책 열 권을 준다
+    plus: 책 번호(ISBN)와 지은이가 맞는 것만 남겼다
+    lesson: 결과가 왔다고 찾은 것은 아니다
+  - d: 12/26
+    t: 한 번에 뜨는 청구기호
+    minus: 앱을 열면 제목만 먼저 뜨고 청구기호는 한참 뒤에 왔다
+    plus: 켜자마자 조회를 시작하고, 다 모아 한 번에 넣었다
+    shots:
+      - { src: /p/library-loan/log/blank.webp, label: 기다리던 화면 }
+      - { src: /p/library-loan/log/at-once.webp, label: 한 번에 뜬 화면 }
+  - d: 12/26
+    t: 카드 지갑
+    minus: 반납일을 보려면 탭을 옮겨야 했고, 글자뿐이었다
+    plus: 카드 셋을 지갑처럼 겹치고 책마다 표지를 붙였다
+    lesson: 표지는 줄 자리가 아니라 책 번호에 묶어야 섞이지 않는다
+    shots:
+      - { src: /p/library-loan/log/wallet-ideas.webp, label: 표지를 넣은 시안 }
+      - { src: /p/library-loan/log/wallet.webp, label: 겹친 카드 }
+      - { src: /p/library-loan/log/wallet-wants.webp, label: 빌릴 책을 편 때 }
+  - d: 12/26
+    t: 서가끼리 묶기
+    minus: 청구기호를 첫 줄에 크게 올렸더니 번호만 빽빽했다
+    plus: 100번대, 300번대끼리 묶고 큰 번호를 앞에 세웠다
+    lesson: 서가에서는 책 이름보다 어느 줄로 갈지가 먼저다
+    shots:
+      - { src: /p/library-loan/log/number-first.webp, label: 번호를 키운 판 }
+      - { src: /p/library-loan/log/number-ideas.webp, label: 번호 보이는 시안 }
+      - { src: /p/library-loan/log/by-shelf.webp, label: 묶은 빌린 책 }
+      - { src: /p/library-loan/log/by-shelf-wants.webp, label: 묶은 빌릴 책 }
+  - d: 12/29
+    t: 방에서 목록으로
+    minus: 3D 방은 처음엔 재미있었는데 잘 안 열게 됐다
+    plus: 한 화면에 다 보이는 목록으로 바꾸고 구할 곳을 태그로 달았다
+    lesson: 구경할 화면과 날마다 쓸 화면은 다르다
+    shots:
+      - { src: /p/library-loan/log/pc-flat.webp, label: 목록이 된 책방 }
+  - d: 12/29
+    t: 책방을 폰 안으로
+    minus: 추천은 PC, 빌릴 책은 폰이라 손으로 옮겨 담았다
+    plus: 앱에 책방 탭을 넣고, 이름도 「도서관 대출」에서 「내 책방」으로 바꿨다
+    shots:
+      - { src: /p/library-loan/log/merge-ideas.webp, label: 합치는 시안 }
+      - { src: /p/library-loan/log/shop-sheet.webp, label: 책방 탭 }
+      - { src: /p/library-loan/log/icon-1226.webp, label: 옛 아이콘, size: icon }
+      - { src: /p/library-loan/log/icon-ideas.webp, label: 아이콘 시안 }
+      - { src: /p/library-loan/log/icon-1229.webp, label: 회원증 아이콘, size: icon }
+  - d: 12/29
+    t: 옆으로 미는 카드
+    minus: 다음 책을 보려면 창을 닫고 다시 눌러야 했다
+    plus: 책을 가운데 카드로 띄우고, 밀면 다음 책이 나오게 했다
+    shots:
+      - { src: /p/library-loan/log/card-ideas.webp, label: 책 여는 시안 }
+      - { src: /p/library-loan/log/center.webp, label: 가운데 카드 }
+  - d: 12/29
+    t: 독서 트로피
+    minus: 10권, 50권, 100권은 숫자일 뿐 뜻이 없었다
+    plus: 한 해 52권은 매주 한 권처럼, 단계마다 뜻을 붙였다
+    lesson: 단계는 숫자보다 뜻이 먼저다
+    shots:
+      - { src: /p/library-loan/log/trophy-ideas.webp, label: 트로피 모양 }
+      - { src: /p/library-loan/log/step-ideas.webp, label: 단계 시안 }
+      - { src: /p/library-loan/log/trophy.webp, label: 뜻을 붙인 단계 }
+      - { src: /p/library-loan/log/trophy-steps.webp, label: 받은 날 }
+      - { src: /p/library-loan/log/read.webp, label: 읽은 책 }
+  - d: 12/30
+    t: PC가 잠든 아침
+    minus: 새 판을 깔고 켜기 전에 PC가 잠들어 화면이 텅 비었다
+    plus: 설치할 때 자료를 미리 받고, 언제 것인지 적었다
+    lesson: 새 판을 처음 켜는 순간이 가장 비기 쉽다
+    shots:
+      - { src: /p/library-loan/log/offline-before.webp, label: 비어 있던 화면 }
+      - { src: /p/library-loan/log/offline-after.webp, label: 미리 받아 둔 화면 }
+  - d: 12/30
+    t: 지갑 순서와 떠 있는 탭
+    minus: 바코드가 첫 화면의 반을 차지해 빌린 책이 밀렸다
+    plus: 회원증은 맨 위에 접고 빌린 책을 다 펴고, 탭은 띄웠다
+    shots:
+      - { src: /p/library-loan/log/order-ideas.webp, label: 카드 순서 시안 }
+      - { src: /p/library-loan/log/tab-ideas.webp, label: 떠 있는 탭 시안 }
+      - { src: /p/library-loan/now.png, label: 지금 첫 화면 }
+      - { src: /p/library-loan/shop.png, label: 지금 책방 }
+      - { src: /p/library-loan/record.png, label: 지금 기록 }
