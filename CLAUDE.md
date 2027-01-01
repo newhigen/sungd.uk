@@ -46,7 +46,7 @@ main 에 머지하면 `.github/workflows/deploy.yml` 이 빌드해 GitHub Pages 
 - 약 관리(`pillbox`)의 그림과 시안은 여기 사본을 직접 고친다. 앱 저장소에서 다시 복사하지 않는다.
 - `src/legacy/styles/site.css` 는 옛 개발기에만 쓴다. 새 화면은 `shell.css`, `tool.css`, `note.css` 에 접두어(`sx-`, `tl-`, `nt-`)를 붙여 쓴다.
 - 앱 데모(`public/demo/`)의 자료는 모두 지어낸 것이다. 앱 저장소의 실제 자료, 역과 동네, 이름을 옮기지 않는다.
-- 카공 개인정보 안내(`/kagong/privacy/`)는 크롬 웹 스토어가 가리키는 주소다. 옮기거나 지우지 않는다.
+- 카공 개인정보 안내(`/kagong/privacy/`)는 크롬 웹 스토어가 가리키는 주소다. 옮기거나 지우지 않는다. 안드로이드 앱용은 `/kagong/android/privacy/` 이고 구글 플레이가 가리킬 주소라 같다.
 - 이력서 내용은 본인 확인 없이 바꾸지 않는다. `resume-studio` 의 master 데이터가 더 최신이어도 항목별로 묻는다.
 - 이력서는 한국어와 영문을 같이 고친다. `src/data/cv.ts` 에 나란히 있다. 경력 개월 수(`duration`)는 손으로 적는다.
 - 변천사는 `HISTORY.md`, 재편 배경은 `docs/reorg/`.
